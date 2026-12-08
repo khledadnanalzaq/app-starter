@@ -144,9 +144,6 @@
   <data name="AddNewBanner" xml:space="preserve">
     <value>إضافة بانر جديد</value>
   </data>
-  <data name="AddNewRole" xml:space="preserve">
-    <value>إضافة دور جديد</value>
-  </data>
   <data name="AddNewUser" xml:space="preserve">
     <value>إضافة مستخدم جديد</value>
   </data>
@@ -569,5 +566,20 @@
   </data>
   <data name="LearningGuide" xml:space="preserve">
     <value>دليل التعلّم</value>
+  </data>
+  <data name="AddNewCategory" xml:space="preserve">
+    <value>اضافة تصنيف جديد</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>التصنيفات</value>
+  </data>
+  <data name="AddNewRole" xml:space="preserve">
+    <value>إضافة دور جديد</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>تعديل تصنيف</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>تصنيف</value>
   </data>
 </root>

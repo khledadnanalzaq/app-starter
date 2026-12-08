@@ -1,0 +1,103 @@
+@using AppStarter.Domain.Constants
+@{
+    ViewData["Title"] = Global.Categories;
+
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title fw-bolder fs-2">
+            <span class="card-icon">
+                <span class="svg-icon svg-icon-1 text-dark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M11.2166 8.50002L10.5166 7.80007C10.1166 7.40007 10.1166 6.80005 10.5166 6.40005L13.4166 3.50002C15.5166 1.40002 18.9166 1.50005 20.8166 3.90005C22.5166 5.90005 22.2166 8.90007 20.3166 10.8001L17.5166 13.6C17.1166 14 16.5166 14 16.1166 13.6L15.4166 12.9C15.0166 12.5 15.0166 11.9 15.4166 11.5L18.3166 8.6C19.2166 7.7 19.1166 6.30002 18.0166 5.50002C17.2166 4.90002 16.0166 5.10007 15.3166 5.80007L12.4166 8.69997C12.2166 8.89997 11.6166 8.90002 11.2166 8.50002ZM11.2166 15.6L8.51659 18.3001C7.81659 19.0001 6.71658 19.2 5.81658 18.6C4.81658 17.9 4.71659 16.4 5.51659 15.5L8.31658 12.7C8.71658 12.3 8.71658 11.7001 8.31658 11.3001L7.6166 10.6C7.2166 10.2 6.6166 10.2 6.2166 10.6L3.6166 13.2C1.7166 15.1 1.4166 18.1 3.1166 20.1C5.0166 22.4 8.51659 22.5 10.5166 20.5L13.3166 17.7C13.7166 17.3 13.7166 16.7001 13.3166 16.3001L12.6166 15.6C12.3166 15.2 11.6166 15.2 11.2166 15.6Z" fill="currentColor" />
+                        <path opacity="0.3" d="M5.0166 9L2.81659 8.40002C2.31659 8.30002 2.0166 7.79995 2.1166 7.19995L2.31659 5.90002C2.41659 5.20002 3.21659 4.89995 3.81659 5.19995L6.0166 6.40002C6.4166 6.60002 6.6166 7.09998 6.5166 7.59998L6.31659 8.30005C6.11659 8.80005 5.5166 9.1 5.0166 9ZM8.41659 5.69995H8.6166C9.1166 5.69995 9.5166 5.30005 9.5166 4.80005L9.6166 3.09998C9.6166 2.49998 9.2166 2 8.5166 2H7.81659C7.21659 2 6.71659 2.59995 6.91659 3.19995L7.31659 4.90002C7.41659 5.40002 7.91659 5.69995 8.41659 5.69995ZM14.6166 18.2L15.1166 21.3C15.2166 21.8 15.7166 22.2 16.2166 22L17.6166 21.6C18.1166 21.4 18.4166 20.8 18.1166 20.3L16.7166 17.5C16.5166 17.1 16.1166 16.9 15.7166 17L15.2166 17.1C14.8166 17.3 14.5166 17.7 14.6166 18.2ZM18.4166 16.3L19.8166 17.2C20.2166 17.5 20.8166 17.3 21.0166 16.8L21.3166 15.9C21.5166 15.4 21.1166 14.8 20.5166 14.8H18.8166C18.0166 14.8 17.7166 15.9 18.4166 16.3Z" fill="currentColor" />
+                    </svg>
+                </span>
+            </span>
+            @ViewData["Title"]
+        </div>
+    </div>
+
+    <form id="SearchForm" onsubmit="return(false);">
+        <!--begin::Wrapper Search -->
+        <div class="card-header border-0 pt-5">
+            <!--begin::Search-->
+            <div class="card-title">
+                <!--begin::Search Input-->
+                @await Html.PartialAsync("_SearchInputPartial")
+                <!--end::Search Input-->
+            </div>
+
+            <!--begin::Card toolbar-->
+            <div class="card-toolbar flex-row-fluid justify-content-end gap-2">
+                <!--begin::Filter-->
+
+                <div class="w-150px">
+                    <!--begin::Select2-->
+                    <select name="IsActive"
+                            class="form-select form-select-solid fs-5"
+                            data-dropdown-css-class="fs-5"
+                            data-control="select2"
+                            data-hide-search="true"
+                            data-allow-clear="true"
+                            data-placeholder="@Global.SelectStatus">
+                        <option></option>
+                        <option value="true">@Global.Active</option>
+                        <option value="false">@Global.Inactive</option>
+                    </select>
+                </div>
+                <!--end::Filter-->
+                <!-- Button submit Search-->
+                <button type="submit" class="btnSearch btn btn-sm btn-icon btn-success fs-5 ms-1">
+                    <span class="svg-icon svg-icon-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="currentColor"></rect>
+                            <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="currentColor"></path>
+                        </svg>
+                    </span>
+                </button>
+                <!-- Button Create -->
+                @if (userPermissions.Contains(PermissionNames.Categories.Create))
+                {
+                    <button type="button" class="openModal btnAdd-hk btn btn-sm btn-icon btn-primary fs-5">
+                        <i class="bi bi-plus fs-1"></i>
+                    </button>
+                }
+            </div>
+            <!--end::Card toolbar-->
+        </div>
+        <!--end::Wrapper Search-->
+    </form>
+
+    <div class="card-body pt-2">
+        <div class="table-responsive">
+            <!--begin::DataTable-->
+            <table id="Categories" class="table table-hover table-striped table-row-bordered table-rounded border gy-5 gs-5 dataTable">
+                <thead>
+                    <tr class="fw-bold fs-6 text-gray-800 border-bottom border-gray-200">
+                        <th class="fw-bolder fs-4">#</th>
+                        <th class="fw-bolder fs-4">@Global.Name</th>
+                        <th class="fw-bolder fs-4">@Global.Description</th>
+                        <th class="fw-bolder fs-4">@Global.Status</th>
+                        <th class="fw-bolder fs-4">@Global.Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-5">
+                </tbody>
+            </table>
+            <!--end::DataTable-->
+        </div>
+    </div>
+</div>
+
+
+@section scripts
+{
+    <script src="~/js/Categories.js" asp-append-version="true"></script>
+}
+
+@section onReadyScript {
+    categories.init();
+}

@@ -144,9 +144,6 @@
   <data name="AddNewBanner" xml:space="preserve">
     <value>Add New Banner</value>
   </data>
-  <data name="AddNewRole" xml:space="preserve">
-    <value>Add New Role</value>
-  </data>
   <data name="AddNewUser" xml:space="preserve">
     <value>Add New User</value>
   </data>
@@ -569,5 +566,23 @@
   </data>
   <data name="LearningGuide" xml:space="preserve">
     <value>Learning guide</value>
+  </data>
+  <data name="AddNewCategory" xml:space="preserve">
+    <value>Add New Category</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="String1" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AddNewRole" xml:space="preserve">
+    <value>Add New Role</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>Edit Category</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
   </data>
 </root>

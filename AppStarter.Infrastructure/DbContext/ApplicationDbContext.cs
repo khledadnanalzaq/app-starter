@@ -13,6 +13,7 @@ namespace AppStarter.Infrastructure.DbContext
         public DbSet<Permission> Permissions { get; set; }
         public DbSet<RolePermission> RolePermissions { get; set; }
         public DbSet<Banner> Banners { get; set; }
+        public DbSet<Category> Categories { get; set; }
         public DbSet<SiteSetting> SiteSettings { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
 
