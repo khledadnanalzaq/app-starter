@@ -1,0 +1,142 @@
+﻿/* Project styles on top of Metronic.
+   One font for both languages: IBM Plex Sans Arabic (its Latin letters are IBM Plex Sans), loaded in _Styles.cshtml.
+   To change the font: change the Google Fonts link in _Styles.cshtml and the name below. */
+:root {
+    --app-font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+    --bs-font-sans-serif: var(--app-font);
+}
+
+body, input, select, textarea, button, .btn, .form-control, .form-select, .menu-title, .swal2-popup, .toast, .tooltip {
+    font-family: var(--app-font);
+}
+
+/* Bootstrap keeps email/url/phone/number inputs left-to-right (correct for typing them),
+   but in Arabic they should still line up on the right like the other inputs. */
+[dir="rtl"] input[type="email"], [dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="tel"], [dir="rtl"] input[type="number"] {
+    text-align: right;
+}
+
+.text-success * {
+    color: #50CD89 !important;
+}
+
+.text-info * {
+    color: #7239EA !important;
+}
+
+.text-warning * {
+    color: #FFC700 !important;
+}
+
+.text-primary * {
+    color: #009EF7 !important;
+}
+
+.text-danger * {
+    color: #F1416C !important;
+}
+
+.text-dark * {
+    color: #181C32 !important;
+}
+.input-type-number::-webkit-outer-spin-button,
+.input-type-number::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+
+}
+
+
+kbd {
+    background-color: #f1f1f1;
+    border: 1px solid #ccc;
+    border-radius: 0px;
+    padding: 3px 7px;
+    font-size: 15px;
+    border-bottom-width: initial;
+    color: dimgrey;
+    margin-left: 20px; /* Default margin for LTR text */
+    margin-right: 20px; /* Default margin for RTL text */
+}
+
+/* Specific style for RTL text */
+[dir="rtl"] kbd {
+    margin-left: 20px;
+    margin-right: 0; /* Reset right margin for RTL text */
+}
+
+/* Specific style for LTR text */
+[dir="ltr"] kbd {
+    margin-left: 0; /* Reset left margin for LTR text */
+    margin-right: 20px;
+}
+
+html[dir="rtl"] input[type="number"] {
+    direction: ltr;
+    text-align: right;
+}
+
+html[dir="ltr"] input[type="number"] {
+    direction: ltr;
+    text-align: left;
+}
+
+/* لمتصفح Chrome و Safari */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* لمتصفح Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+
+/* Image input for wide images (banners): show the whole empty placeholder instead of cropping it. */
+.image-input.image-input-contain {
+    background-size: contain;
+    background-position: center;
+    background-color: #f5f8fa;
+}
+
+
+/* The user's picture in the header and in the user menu: a soft shadow so a pale picture
+   (like the default grey person) doesn't melt into the white page. On hover the shadow grows a little. */
+.app-avatar img {
+    border-radius: .475rem;
+    object-fit: cover;
+    background-color: #eef3f7;
+    box-shadow: 0 2px 6px rgba(24, 28, 50, .14);
+    transition: box-shadow .15s ease;
+}
+
+.app-avatar:hover img {
+    box-shadow: 0 4px 12px rgba(24, 28, 50, .24);
+}
+
+/* The default picture itself is very pale: darken it a little. */
+.app-avatar img[src$="blank.svg"] {
+    filter: brightness(.9) contrast(1.35);
+}
+
+/* ---------- Public home page (Views/Home/Index.cshtml) ---------- */
+.home-hero {
+    min-height: 100vh;
+    background: url('/assets/media/auth/bg10.jpeg') center / cover no-repeat fixed;
+}
+
+.home-illustration {
+    animation: home-float 5s ease-in-out infinite;
+}
+
+@keyframes home-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-illustration { animation: none; }
+}

@@ -1,0 +1,256 @@
+# Every request of the API, ready to run.
+# Visual Studio: open this file and press the green "Send request" arrow above each request.
+# VS Code: install the "REST Client" extension, then click "Send Request".
+# Start AppStarter.Api first (profile "http" = http://localhost:5200). Run AppStarter.Web once before, so the database exists.
+# A page with a form for every endpoint: Scalar http://localhost:5200/scalar/v1  or  Swagger http://localhost:5200/swagger
+
+@host = http://localhost:5200
+@email = demo@example.com
+@password = Secret1x
+
+# Accept-Language: en  or  ar  -> the messages come in that language (default: en)
+
+
+### 0. Is the API alive and is the database reachable? (the standard "health check" address: answers Healthy or Unhealthy)
+GET {{host}}/health
+
+
+### 1. Register (creates an account with the "User" role and signs it in)
+# @name register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Demo User",
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "phoneNumber": "+970 59 123 4567"
+}
+
+
+### 2. Sign in. The answer has an accessToken (15 minutes) and a refreshToken (30 days)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "{{email}}",
+  "password": "{{password}}"
+}
+
+# The next requests read the tokens from the answer of "login" above (run it first).
+@accessToken = {{login.response.body.$.data.accessToken}}
+@refreshToken = {{login.response.body.$.data.refreshToken}}
+
+
+### 3. Who am I? (needs the access token: "Authorization: Bearer ...")
+GET {{host}}/api/account/me
+Authorization: Bearer {{accessToken}}
+
+
+### 4. The access token expired? Trade the refresh token for a new pair (the old refresh token stops working)
+# @name refresh
+POST {{host}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+
+### 5. Sign out this device
+POST {{host}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+
+### 6. Sign out EVERY device (all tokens stop at once)
+POST {{host}}/api/auth/logout-all
+Authorization: Bearer {{accessToken}}
+
+
+# ------------------------------------------------------------------ My account
+
+### 7. My account
+GET {{host}}/api/account/me
+Authorization: Bearer {{accessToken}}
+
+
+### 8. Change my name, gender and phone
+PUT {{host}}/api/account/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "fullName": "Demo User",
+  "gender": "Male",
+  "phoneNumber": "+970 59 123 4567"
+}
+
+
+### 9. Replace my picture (multipart: the field is called "file")
+PUT {{host}}/api/account/me/photo
+Authorization: Bearer {{accessToken}}
+Content-Type: multipart/form-data; boundary=----AppStarter
+
+------AppStarter
+Content-Disposition: form-data; name="file"; filename="me.jpg"
+Content-Type: image/jpeg
+
+< ./me.jpg
+------AppStarter--
+
+
+### 10. Remove my picture
+DELETE {{host}}/api/account/me/photo
+Authorization: Bearer {{accessToken}}
+
+
+### 11. Change my password (other devices are signed out, this device gets new tokens)
+PUT {{host}}/api/account/password
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "{{password}}",
+  "newPassword": "Newer2pass"
+}
+
+
+# ------------------------------------------------------------------ Forgot password (3 steps)
+# The identifier is an EMAIL (code by email) or a PHONE number (code by SMS).
+# In development nothing is really sent: read the code in the console of AppStarter.Api ("[DEV EMAIL]" / "[DEV SMS]").
+
+### 12a. Step 1: send the code (by email)
+POST {{host}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "identifier": "{{email}}"
+}
+
+
+### 12b. Step 1: send the code (by SMS)
+POST {{host}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "identifier": "+970 59 123 4567"
+}
+
+
+### 13. Step 2: send the code back; you get a reset token (valid 15 minutes)
+# @name verify
+POST {{host}}/api/auth/verify-code
+Content-Type: application/json
+
+{
+  "identifier": "{{email}}",
+  "code": "123456"
+}
+
+@resetToken = {{verify.response.body.$.data.resetToken}}
+
+
+### 14. Step 3: choose the new password
+POST {{host}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "identifier": "{{email}}",
+  "resetToken": "{{resetToken}}",
+  "newPassword": "Fresh3pass"
+}
+
+
+# ------------------------------------------------------------------ Banners (the REST example)
+# Reading is open to everyone. Creating, changing and deleting need a staff account with the permission
+# (Banners.Create / Edit / Delete). Sign in with the admin account first and use its token below.
+
+### 15. Sign in as staff (the account made by the seeder; its password is in your user-secrets)
+# @name staff
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "superadmin@dev.local",
+  "password": "<the Seed:SuperAdminPassword you set>"
+}
+
+@staffToken = {{staff.response.body.$.data.accessToken}}
+
+
+### 16. List: pages, search and sorting (everyone sees the active banners)
+GET {{host}}/api/banners?page=1&pageSize=10&search=&sort=title&dir=asc
+
+
+### 17. List including the inactive ones (staff with Banners.View)
+GET {{host}}/api/banners?includeInactive=true
+Authorization: Bearer {{staffToken}}
+
+
+### 18. One banner
+GET {{host}}/api/banners/1
+
+
+### 19. Upload the picture first (multipart, field "file"): you get its path
+# @name upload
+POST {{host}}/api/banners/image
+Authorization: Bearer {{staffToken}}
+Content-Type: multipart/form-data; boundary=----AppStarter
+
+------AppStarter
+Content-Disposition: form-data; name="file"; filename="banner.png"
+Content-Type: image/png
+
+< ./banner.png
+------AppStarter--
+
+@bannerImage = {{upload.response.body.$.data.path}}
+
+
+### 20. Create a banner -> 201 Created + a Location header
+# @name created
+POST {{host}}/api/banners
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "title": "Summer sale",
+  "description": "Up to 50% off",
+  "imagePath": "{{bannerImage}}",
+  "link": "https://example.com",
+  "isActive": true
+}
+
+@bannerId = {{created.response.body.$.data.id}}
+
+
+### 21. Replace a banner (PUT sends the whole banner)
+PUT {{host}}/api/banners/{{bannerId}}
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "title": "Summer sale (updated)",
+  "imagePath": "{{bannerImage}}",
+  "isActive": true
+}
+
+
+### 22. Change only one thing (PATCH): hide the banner
+PATCH {{host}}/api/banners/{{bannerId}}/status
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "isActive": false
+}
+
+
+### 23. Delete -> 204 No Content
+DELETE {{host}}/api/banners/{{bannerId}}
+Authorization: Bearer {{staffToken}}

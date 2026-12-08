@@ -1,0 +1,45 @@
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = Global.SignIn;
+}
+
+@* Sent with AJAX by wwwroot/js/Login.js (the page doesn't reload on a wrong password). *@
+<form asp-action="Login" method="post" class="form w-100" id="loginForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="ReturnUrl" value="@ViewData["ReturnUrl"]" />
+
+    <div class="text-center mb-10">
+        <h1 class="text-gray-800 fw-bolder mb-5">@Global.SignIn</h1>
+        <div class="text-gray-500 fs-6">@Global.SignInSubtitle</div>
+    </div>
+
+    @await Html.PartialAsync("_ValidationAlert")
+
+    <div class="fv-row mb-8">
+        <label class="form-label fs-6 fw-bolder text-dark" for="UserName">@Global.UserName</label>
+        <input type="text" id="UserName" placeholder="@Global.UserName" name="UserName" autocomplete="username" required class="form-control bg-transparent" />
+    </div>
+
+    <div class="fv-row mb-3">
+        <label class="form-label fs-6 fw-bolder text-dark" for="Password">@Global.Password</label>
+        <input type="password" id="Password" placeholder="@Global.Password" name="Password" autocomplete="current-password" required class="form-control bg-transparent" />
+    </div>
+
+    <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
+        <div></div>
+        <a asp-action="ForgotPassword" class="link-primary">@Global.ForgotPassword</a>
+    </div>
+
+    <div class="d-grid">
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary disabled" disabled>
+            <span class="fs-5 fw-bolder">
+                <span class="spinner-border spinner-border-sm align-middle me-2 d-none login-spinner" role="status" aria-hidden="true"></span>
+                <span class="login-button-text">@Global.SignIn</span>
+            </span>
+        </button>
+    </div>
+</form>
+
+@section scripts {
+    <script src="~/js/Login.js" asp-append-version="true"></script>
+}

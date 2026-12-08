@@ -1,0 +1,73 @@
+@*
+    Layout of the pages a visitor sees BEFORE signing in: sign in, forgot password, reset password.
+    Left: illustration + welcome text. Right: a card with the page's form (@RenderBody()).
+*@
+<!DOCTYPE html>
+<html lang="@LocalizationSetup.CurrentLanguage" dir="@(LocalizationSetup.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <base href="~/">
+    <title>@ViewData["Title"] | AppStarter</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="~/favicon.ico" />
+    <partial name="_Styles" />
+    <style>
+        body { background-image: url('/assets/media/auth/bg10.jpeg'); }
+    </style>
+</head>
+<body id="kt_body" class="app-blank bgi-size-cover bgi-attachment-fixed bgi-position-center">
+    <!-- Language switch (top corner) -->
+    <div class="position-fixed top-0 end-0 m-5 bg-body rounded shadow-sm" style="z-index: 10;"><partial name="_LanguageSwitch" /></div>
+
+    <div class="d-flex flex-column flex-root">
+        <div class="d-flex flex-column flex-lg-row flex-column-fluid">
+            <!--begin::Aside-->
+            <div class="d-flex flex-lg-row-fluid">
+                <div class="d-flex flex-column flex-center pb-0 pb-lg-10 p-10 w-100">
+                    <img class="mx-auto mw-100 w-150px w-lg-350px mb-10 mb-lg-20" src="~/assets/media/illustrations/sigma-1/agency.png" alt="" />
+                    <h1 class="text-gray-800 fs-3qx fw-bold text-center mb-7">@Global.WelcomeToAdminPanel</h1>
+                    <div class="text-gray-500 fs-6 text-center">@Global.LoginIntro</div>
+                </div>
+            </div>
+            <!--end::Aside-->
+            <!--begin::Card-->
+            <div class="d-flex flex-column-fluid flex-lg-row-auto justify-content-center justify-content-lg-end p-12">
+                <div class="bg-body d-flex flex-column flex-center rounded-4 w-md-600px p-10">
+                    <div class="d-flex flex-center flex-column align-items-stretch h-lg-100 w-md-400px">
+                        <div class="d-flex flex-center flex-column flex-column-fluid pb-15 pb-lg-20">
+                            <span class="mb-5">
+                                <img alt="Logo" src="~/assets/media/logo-1.svg" class="h-40px">
+                            </span>
+
+                            @RenderBody()
+
+                            <div class="text-gray-500 text-center fw-semibold fs-6 mt-10">
+                                <span class="text-gray-600 fw-bolder">AppStarter</span>
+                                <span class="text-muted fw-bold ms-1">&copy; @DateTime.UtcNow.Year</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end::Card-->
+        </div>
+    </div>
+
+    <div id="connection-toast-container" class="toast-container position-fixed top-0 p-3" style="inset-inline-start: 0;"></div>
+
+    <script src="~/assets/plugins/global/plugins.bundle.js" asp-append-version="true"></script>
+    <script src="~/assets/js/scripts.bundle.js" asp-append-version="true"></script>
+    <script src="~/js/General/ConnectionToaster.js" asp-append-version="true"></script>
+    <partial name="_LanguageScripts" />
+    @await RenderSectionAsync("scripts", required: false)
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>toastr.error(Messages.AlertMessage, @Json.Serialize(TempData["ErrorMessage"]));</script>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>toastr.success(Messages.AlertMessage, @Json.Serialize(TempData["SuccessMessage"]));</script>
+    }
+</body>
+</html>

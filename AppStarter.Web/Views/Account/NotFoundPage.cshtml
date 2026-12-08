@@ -1,0 +1,56 @@
+@{
+	Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="@LocalizationSetup.CurrentLanguage" dir="@(LocalizationSetup.IsRightToLeft ? "rtl" : "ltr")">
+<!--begin::Head-->
+<head>
+	<base href="../../../">
+	<title>Page Not Found | AppStarter</title>
+	<meta charset="utf-8" />
+	<meta name="description" content="AppStarter - admin panel" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Page Not Found" />
+	<meta property="og:site_name" content="AppStarter" />
+	<link rel="shortcut icon" href="~/favicon.ico" />
+	<!--begin::Fonts-->
+	<partial name="_Styles" />
+	<!--end::Fonts-->
+	<!--begin::Global Stylesheets Bundle(used by all pages)-->
+	<!--end::Global Stylesheets Bundle-->
+</head>
+<!--end::Head-->
+<!--begin::Body-->
+<body id="kt_body" class="auth-bg">
+	<!--begin::Main-->
+	<!--begin::Root-->
+	<div class="d-flex flex-column flex-root">
+		<!--begin::Authentication - 404 Page-->
+		<div class="d-flex flex-column flex-center flex-column-fluid p-10">
+			<!--begin::Illustration-->
+			<img src="assets/media/illustrations/sigma-1/unitedpalms18.png" alt="" class="mw-100 mb-10 h-lg-450px" />
+			<!--end::Illustration-->
+			<!--begin::Message-->
+				<h1 class="fw-bold mb-10" style="color: #A3A3C7">@Global.PageNotFound</h1>
+			<!--end::Message-->
+			<!--begin::Link-->
+				<a href="@Url.Action("Index", "Home")" class="btn btn-primary fw-bolder">@Global.GoToHomepage</a>
+			<!--end::Link-->
+		</div>
+		<!--end::Authentication - 404 Page-->
+	</div>
+	<!--end::Root-->
+	<!--end::Main-->
+	<!--begin::Javascript-->
+	<script>var hostUrl = "assets/";</script>
+	<!--begin::Global Javascript Bundle(used by all pages)-->
+	<script src="~/assets/plugins/global/plugins.bundle.js" asp-append-version="true"></script>
+	<script src="~/assets/js/scripts.bundle.js" asp-append-version="true"></script>
+	<!--end::Global Javascript Bundle-->
+	<!--end::Javascript-->
+</body>
+<!--end::Body-->
+</html>

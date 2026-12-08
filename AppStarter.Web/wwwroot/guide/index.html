@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AppStarter | دليل التعلّم</title>
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" />
+    <script>
+        // The language is chosen before the page is drawn: ?lang= , then the last choice, then the app's language cookie, then Arabic.
+        (function () {
+            var lang = null;
+            var match = /[?&]lang=(ar|en)\b/.exec(location.search);
+            if (match) lang = match[1];
+            if (!lang) { try { var saved = localStorage.getItem("guide-lang"); if (saved === "ar" || saved === "en") lang = saved; } catch (e) { } }
+            if (!lang) { var c = /\.AspNetCore\.Culture=([^;]+)/.exec(document.cookie); if (c) { var v = decodeURIComponent(c[1]); lang = /uic=en/.test(v) ? "en" : (/uic=ar/.test(v) ? "ar" : null); } }
+            if (!lang) lang = "ar";
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+            var rtl = lang === "ar" ? ".rtl" : "";
+            document.write(
+                '<link rel="stylesheet" href="../assets/plugins/global/plugins.bundle' + rtl + '.css" />' +
+                '<link rel="stylesheet" href="../assets/css/style.bundle' + rtl + '.css" />' +
+                '<link rel="stylesheet" href="../assets/plugins/custom/prismjs/prismjs.bundle' + rtl + '.css" />');
+        })();
+    </script>
+    <link rel="stylesheet" href="guide.css" />
+</head>
+<body data-bs-spy="scroll" class="position-relative">
+<div class="d-flex flex-column flex-root">
+<div class="docs-page d-flex flex-row flex-column-fluid">
+
+    <!--begin::Aside (same markup as the Metronic documentation)-->
+    <div id="kt_docs_aside" class="docs-aside" data-kt-drawer="true" data-kt-drawer-name="aside" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'240px', '300px': '280px'}" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_docs_aside_toggle">
+        <div class="docs-aside-logo flex-column-auto h-75px" id="kt_docs_aside_logo">
+            <a href="#intro"><img alt="Logo" src="../assets/media/logo-1.svg" class="h-25px" /></a>
+        </div>
+        <div class="docs-aside-menu flex-column-fluid">
+            <div class="hover-scroll-overlay-y mt-5 mb-5 mt-lg-0 mb-lg-5 pe-lg-n2 me-lg-2" id="kt_docs_aside_menu_wrapper" data-kt-scroll="true" data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_docs_aside_logo" data-kt-scroll-wrappers="#kt_docs_aside_menu" data-kt-scroll-offset="10px">
+                <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="guide-menu" data-kt-menu="true"></div>
+            </div>
+        </div>
+    </div>
+    <!--end::Aside-->
+
+    <div class="docs-wrapper d-flex flex-column flex-row-fluid" id="kt_docs_wrapper">
+        <!--begin::Header-->
+        <div id="kt_docs_header" class="docs-header align-items-stretch mb-2 mb-lg-10">
+            <div class="container">
+                <div class="d-flex align-items-stretch justify-content-between py-3 h-75px">
+                    <div class="d-flex align-items-center d-lg-none ms-n2 me-1" title="Menu">
+                        <div class="btn btn-icon btn-flex btn-active-color-primary" id="kt_docs_aside_toggle">
+                            <span class="svg-icon svg-icon-1 mt-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 7H3C2.4 7 2 6.6 2 6V4C2 3.4 2.4 3 3 3H21C21.6 3 22 3.4 22 4V6C22 6.6 21.6 7 21 7Z" fill="currentColor"/><path opacity="0.3" d="M21 14H3C2.4 14 2 13.6 2 13V11C2 10.4 2.4 10 3 10H21C21.6 10 22 10.4 22 11V13C22 13.6 21.6 14 21 14ZM22 20V18C22 17.4 21.6 17 21 17H3C2.4 17 2 17.4 2 18V20C2 20.6 2.4 21 3 21H21C21.6 21 22 20.6 22 20Z" fill="currentColor"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="d-flex d-lg-none align-items-center flex-grow-1 me-3">
+                        <a href="#intro"><img alt="Logo" src="../assets/media/logo-2.svg" class="h-30px" /></a>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between flex-lg-grow-1">
+                        <div class="d-flex align-items-center" id="kt_docs_header_title">
+                            <div class="docs-page-title d-flex flex-column flex-lg-row align-items-lg-center py-5 mb-lg-0" data-kt-swapper="true" data-kt-swapper-mode="prepend" data-kt-swapper-parent="{default: '#kt_docs_content_container', 'lg': '#kt_docs_header_title'}">
+                                <h1 class="d-flex align-items-center text-dark my-1 fs-4">
+                                    <span data-lang="ar">دليل التعلّم</span><span data-lang="en">Learning guide</span>
+                                    <span class="badge fw-bold fs-9 px-2 ms-2 badge-white shadow-sm">AppStarter</span>
+                                </h1>
+                                <span class="d-none d-lg-block bullet h-20px w-1px bg-secondary mx-4"></span>
+                                <ul class="breadcrumb breadcrumb-separatorless fw-bold fs-6 my-1" id="guide-breadcrumb"></ul>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <!--begin::Search-->
+                            <div class="position-relative w-lg-225px me-2 me-lg-3 d-none d-md-block" id="guide-search">
+                                <span class="svg-icon svg-icon-2 svg-icon-gray-700 position-absolute top-50 translate-middle-y ms-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="currentColor"/><path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="currentColor"/></svg></span>
+                                <input type="text" class="form-control form-control-solid h-40px bg-body ps-13 fs-7" id="guide-search-input" autocomplete="off" />
+                                <div class="guide-search-results menu-sub-dropdown" id="guide-search-results"></div>
+                            </div>
+                            <!--end::Search-->
+                            <a data-app="/Admin" class="btn btn-flex btn-color-gray-700 btn-active-color-primary bg-body h-40px border-0 fw-bolder px-4 px-lg-6 me-2 me-lg-3">
+                                <span class="svg-icon svg-icon-2 me-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17.5 11H6.5C4 11 2 9 2 6.5C2 4 4 2 6.5 2H17.5C20 2 22 4 22 6.5C22 9 20 11 17.5 11ZM15 6.5C15 7.9 16.1 9 17.5 9C18.9 9 20 7.9 20 6.5C20 5.1 18.9 4 17.5 4C16.1 4 15 5.1 15 6.5Z" fill="currentColor"/><path opacity="0.3" d="M17.5 22H6.5C4 22 2 20 2 17.5C2 15 4 13 6.5 13H17.5C20 13 22 15 22 17.5C22 20 20 22 17.5 22ZM4 17.5C4 18.9 5.1 20 6.5 20C7.9 20 9 18.9 9 17.5C9 16.1 7.9 15 6.5 15C5.1 15 4 16.1 4 17.5Z" fill="currentColor"/></svg></span><span data-lang="ar">لوحة التحكم</span><span data-lang="en">Admin panel</span>
+                            </a>
+                            <button type="button" id="guide-lang" class="btn btn-flex btn-primary h-40px border-0 fw-bolder px-4 px-lg-6">
+                                <span class="svg-icon svg-icon-2 me-2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.3" d="M18.4 5.59998C21.9 9.09998 21.9 14.8 18.4 18.3C14.9 21.8 9.2 21.8 5.7 18.3L18.4 5.59998Z" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2ZM19.9 11H13V8.8999C14.9 8.6999 16.7 8.00005 18.1 6.80005C19.1 8.00005 19.7 9.4 19.9 11ZM11 19.8999C9.7 19.6999 8.39999 19.2 7.39999 18.5C8.49999 17.7 9.7 17.2001 11 17.1001V19.8999ZM5.89999 6.90002C7.39999 8.10002 9.2 8.8 11 9V11.1001H4.10001C4.30001 9.4001 4.89999 8.00002 5.89999 6.90002ZM7.39999 5.5C8.49999 4.7 9.7 4.19998 11 4.09998V7C9.7 6.8 8.39999 6.3 7.39999 5.5ZM13 17.1001C14.3 17.3001 15.6 17.8 16.6 18.5C15.5 19.3 14.3 19.7999 13 19.8999V17.1001ZM13 4.09998C14.3 4.29998 15.6 4.8 16.6 5.5C15.5 6.3 14.3 6.80002 13 6.90002V4.09998ZM4.10001 13H11V15.1001C9.1 15.3001 7.29999 16 5.89999 17.2C4.89999 16 4.30001 14.6 4.10001 13ZM18.1 17.1001C16.6 15.9001 14.8 15.2 13 15V12.8999H19.9C19.7 14.5999 19.1 16.0001 18.1 17.1001Z" fill="currentColor"/></svg></span><span data-lang="ar">English</span><span data-lang="en">العربية</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end::Header-->
+
+        <div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+            <div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+                <div class="card card-docs flex-row-fluid mb-2">
+                    <div class="card-body fs-6 py-15 px-10 py-lg-15 px-lg-15 text-gray-700 guide-content">
+
+<!-- =====================================================================
+     BEGIN TOPICS. Every <section class="guide-topic"> becomes one page and one menu item, in this order.
+     data-part = the menu group, data-title-ar / data-title-en = the menu title, data-task = a task page.
+     Code goes in <textarea class="code" data-code="csharp|markup|javascript|powershell|json"> as plain text.
+     ===================================================================== -->
+
+<section class="guide-topic" id="intro" data-part="0" data-title-ar="كيف تستخدم هذا الدليل" data-title-en="How to use this guide">
+    <div data-lang="ar">
+        <h1>أهلاً بك في AppStarter</h1>
+        <p class="lead-text">قالب جاهز لأي مشروع: لوحة تحكم و REST API بيشاركوا نفس قاعدة البيانات والـ Services. الدليل بيعلّمك تشتغل عليه من البداية للنهاية، على مثال حقيقي من المشروع: <strong>البانرات</strong>.</p>
+        <h2>كيف الدليل مرتب</h2>
+        <ol class="guide-steps">
+            <li><strong>الجزء 1:</strong> الهيكل، وكرد البنر من الصفر بالترتيب. بعده التكليف 1.</li>
+            <li><strong>الجزء 2:</strong> المستخدمين والأدوار والصلاحيات وتسجيل الدخول. بعده التكليف 2.</li>
+            <li><strong>الجزء 3:</strong> تبديل اللغة وباقي الشاشات ونقاط سريعة. بعده التكليف 3.</li>
+            <li><strong>الجزء 4:</strong> الـ API والاختبارات. بعده التكليف 4.</li>
+        </ol>
+        <p>كل صفحة فيها: شرح قصير، <strong>كود حقيقي من المشروع</strong>، و<strong>مكان الملف</strong>، ورابط للصفحة الشغالة إذا في.</p>
+        <h2>قبل ما تبدأ</h2>
+        <ul>
+            <li><strong>.NET 10 SDK</strong> و<strong>SQL Server</strong> (Express بيكفي)، ومحرّر واحد من هدول: <strong>Visual Studio 2026</strong> (نسخة Community مجانية)، أو <strong>VS Code</strong> مع إضافة C# Dev Kit، أو <strong>Rider</strong>. Visual Studio 2022 ما بيقدر يبني مشاريع .NET 10.</li>
+            <li>شغّل <code>AppStarter.Web</code> مرة: بينشئ قاعدة البيانات ويزرع الأدوار والصلاحيات. التفاصيل بملف <span class="path">README.md</span>.</li>
+            <li>الدليل بيفتح من زر <strong>"دليل التعلّم"</strong> بأسفل القائمة بلوحة التحكم، أو مباشرة من الملف <span class="path">AppStarter.Web/wwwroot/guide/index.html</span> بدون تشغيل المشروع.</li>
+        </ul>
+        <h2>حساب الأدمن وكلمة السر</h2>
+        <p>أول تشغيل بينشئ حساب الـ Super Admin. <strong>الإيميل</strong> موجود بالمشروع بالملف <span class="path">AppStarter.Web/appsettings.Development.json</span> تحت <code>Seed:SuperAdminEmail</code>. أما <strong>كلمة السر</strong> فما بتنكتب داخل الملفات، بتحطها إنت على جهازك بـ User Secrets، من مجلد <code>AppStarter.Web</code>:</p>
+        <textarea class="code" data-code="powershell">
+dotnet user-secrets set "Seed:SuperAdminPassword" "ChooseAStrongPassword1"
+        </textarea>
+        <p>بعدها شغّل المشروع، وسجّل دخول بإيميل الملف وكلمة السر اللي حطيتها. بتقدر تغيّر الإيميل من نفس الملف، أو تحط الاثنين بالـ User Secrets (<code>Seed:SuperAdminEmail</code>) إذا بدك إيميلك الخاص. إذا ما حطيت كلمة سر، التشغيل بيوقف برسالة <code>No Super Admin account yet</code>.</p>
+        <div class="guide-tip"><p><strong>طريقة الشغل:</strong> اقرأ الصفحة، افتح الملف بالمشروع، شوف النتيجة بالشاشة، وبعدين طبّق بالتكليف على فرع منفصل مع Pull Request.</p></div>
+    </div>
+    <div data-lang="en">
+        <h1>Welcome to AppStarter</h1>
+        <p class="lead-text">A starter for any project: an admin panel and a REST API that share one database and one set of services. This guide teaches you to work with it from start to finish, on a real example from the project: <strong>Banners</strong>.</p>
+        <h2>How the guide is organised</h2>
+        <ol class="guide-steps">
+            <li><strong>Part 1:</strong> the structure, and the Banner CRUD from zero, step by step. Then task 1.</li>
+            <li><strong>Part 2:</strong> users, roles, permissions and signing in. Then task 2.</li>
+            <li><strong>Part 3:</strong> switching languages, the other screens and quick topics. Then task 3.</li>
+            <li><strong>Part 4:</strong> the API and tests. Then task 4.</li>
+        </ol>
+        <p>Every page has a short explanation, <strong>real code from the project</strong>, <strong>where the file lives</strong>, and a link to the running page when there is one.</p>
+        <h2>Before you start</h2>
+        <ul>
+            <li>The <strong>.NET 10 SDK</strong> and <strong>SQL Server</strong> (Express is enough), plus one editor: <strong>Visual Studio 2026</strong> (the Community edition is free), <strong>VS Code</strong> with the C# Dev Kit extension, or <strong>Rider</strong>. Visual Studio 2022 cannot build .NET 10 projects.</li>
+            <li>Run <code>AppStarter.Web</code> once: it creates the database and seeds roles and permissions. Details in <span class="path">README.md</span>.</li>
+            <li>Open this guide from the <strong>"Learning guide"</strong> button at the bottom of the admin menu, or straight from <span class="path">AppStarter.Web/wwwroot/guide/index.html</span> without running the project.</li>
+        </ul>
+        <h2>The admin account and password</h2>
+        <p>The first run creates the Super Admin account. The <strong>email</strong> is already in the project, in <span class="path">AppStarter.Web/appsettings.Development.json</span> under <code>Seed:SuperAdminEmail</code>. The <strong>password</strong> is never written inside the files: you set it on your machine with User Secrets, from the <code>AppStarter.Web</code> folder:</p>
+        <textarea class="code" data-code="powershell">
+dotnet user-secrets set "Seed:SuperAdminPassword" "ChooseAStrongPassword1"
+        </textarea>
+        <p>Then run the project and sign in with the file's email and the password you set. You can change the email in the same file, or put both values in User Secrets (<code>Seed:SuperAdminEmail</code>) if you want your own email. Without a password the start stops with the message <code>No Super Admin account yet</code>.</p>
+        <div class="guide-tip"><p><strong>How to work:</strong> read the page, open the file in the project, see the result on screen, then apply it in the task on its own branch with a Pull Request.</p></div>
+    </div>
+</section>
+
+<!-- ============================== PART 1 ============================== -->
+
+<section class="guide-topic" id="layers" data-part="1" data-title-ar="الـ Layers والـ Dependencies" data-title-en="Layers and dependencies">
+    <div data-lang="ar">
+        <h1>الـ Layers والـ Dependencies</h1>
+        <p class="lead-text">الحل مقسوم لمشاريع، كل مشروع إله شغلة وحدة، والـ Dependencies باتجاه واحد بس.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Layers and dependencies</h1>
+        <p class="lead-text">The solution is split into projects. Each project has one job, and dependencies go one way only.</p>
+    </div>
+    <!-- The real project references: Web/Api -> Application + Infrastructure, Infrastructure -> Application, Application -> Domain. -->
+    <div class="guide-arch">
+        <div class="arch-top">
+            <div class="layer web">AppStarter.Web<small data-lang="ar">لوحة التحكم</small><small data-lang="en">admin panel</small></div>
+            <div class="layer web">AppStarter.Api<small data-lang="ar">REST API</small><small data-lang="en">REST API</small></div>
+        </div>
+        <div class="arch-down a"><span class="arch-v">&#8595;</span><small data-lang="ar">الـ Services والـ DTOs</small><small data-lang="en">services and DTOs</small></div>
+        <div class="arch-down b"><span class="arch-v">&#8595;</span><small data-lang="ar">الإعداد بـ Program.cs و Identity</small><small data-lang="en">setup in Program.cs, Identity</small></div>
+        <div class="layer mid arch-app">AppStarter.Application<small data-lang="ar">الـ Service Interfaces والـ DTOs</small><small data-lang="en">service interfaces and DTOs</small></div>
+        <div class="arch-side"><svg width="28" height="14" viewBox="0 0 28 14" fill="none"><path d="M27 7H2M8 1L2 7l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><small data-lang="ar">Implementation للـ Interfaces</small><small data-lang="en">implements them</small></div>
+        <div class="layer infra arch-infra">AppStarter.Infrastructure<small data-lang="ar">قاعدة البيانات والـ Implementation تبع الـ Services</small><small data-lang="en">database and service code</small></div>
+        <div class="arch-down a2"><span class="arch-v">&#8595;</span></div>
+        <div class="layer core arch-domain">AppStarter.Domain<small data-lang="ar">الـ Entities والثوابت (ما بيعرف حدا)</small><small data-lang="en">entities and constants (knows nobody)</small></div>
+    </div>
+    <div data-lang="ar">
+        <table class="table">
+            <thead><tr><th>المشروع</th><th>شو فيه</th><th>يعتمد على</th></tr></thead>
+            <tbody>
+                <tr><td><code>AppStarter.Domain</code></td><td>الـ Entities مثل <code>Banner</code>، والثوابت مثل <code>PermissionNames</code></td><td>لا شي</td></tr>
+                <tr><td><code>AppStarter.Application</code></td><td>الـ DTOs، الـ Service Interfaces مثل <code>IBannersService</code>، و<code>OperationResult</code>، وملفات الترجمة</td><td>Domain</td></tr>
+                <tr><td><code>AppStarter.Infrastructure</code></td><td>الـ <code>DbContext</code> والـ Migrations، الـ <strong>Implementation</strong> تبع الـ Services مثل <code>BannersService</code>، و Identity</td><td>Application</td></tr>
+                <tr><td><code>AppStarter.Web</code></td><td>لوحة التحكم: Controllers و Views و JS</td><td>Application + Infrastructure</td></tr>
+                <tr><td><code>AppStarter.Api</code></td><td>الـ REST API: Controllers بترجّع JSON</td><td>Application + Infrastructure</td></tr>
+            </tbody>
+        </table>
+        <h2>ثلاث قواعد</h2>
+        <ol class="guide-steps">
+            <li><strong>الـ Layer الداخلية ما بتعرف الخارجية.</strong> لهيك الـ Interface <code>IBannersService</code> بـ Application، والـ Implementation تبعها بـ Infrastructure.</li>
+            <li><strong>Thin Controller:</strong> بيستقبل الـ Request، بيتحقق من الـ Permission، بينادي Service، وبيرجّع الـ Response.</li>
+            <li><strong>الـ Service ما بتعرف HTTP:</strong> نفس الـ Service بتخدم لوحة التحكم والـ API.</li>
+        </ol>
+        <div class="guide-note"><p>الويب والـ API بيستخدموا <code>Infrastructure</code> بمكانين بس: الإعداد بـ <code>Program.cs</code> (<code>AddInfrastructure</code> وIdentity والـ Seeder)، ومستخدم Identity (<code>ApplicationUser</code>) بشاشتي الدخول والمستخدمين. باقي الشاشات بتنادي الـ Interfaces تبع <code>Application</code> فقط، والـ Controller ما بيلمس <code>DbContext</code>.</p></div>
+    </div>
+    <div data-lang="en">
+        <table class="table">
+            <thead><tr><th>Project</th><th>What is inside</th><th>Depends on</th></tr></thead>
+            <tbody>
+                <tr><td><code>AppStarter.Domain</code></td><td>Entities such as <code>Banner</code>, constants such as <code>PermissionNames</code></td><td>nothing</td></tr>
+                <tr><td><code>AppStarter.Application</code></td><td>DTOs, service interfaces such as <code>IBannersService</code>, <code>OperationResult</code>, the translation files</td><td>Domain</td></tr>
+                <tr><td><code>AppStarter.Infrastructure</code></td><td><code>DbContext</code>, migrations, the service <strong>code</strong> such as <code>BannersService</code>, Identity</td><td>Application</td></tr>
+                <tr><td><code>AppStarter.Web</code></td><td>The admin panel: controllers, views, JS</td><td>Application + Infrastructure</td></tr>
+                <tr><td><code>AppStarter.Api</code></td><td>The REST API: controllers that return JSON</td><td>Application + Infrastructure</td></tr>
+            </tbody>
+        </table>
+        <h2>Three rules</h2>
+        <ol class="guide-steps">
+            <li><strong>An inner layer never knows an outer one.</strong> That is why <code>IBannersService</code> is in Application and its code is in Infrastructure.</li>
+            <li><strong>A thin controller:</strong> it receives the request, checks the permission, calls a service and returns the answer.</li>
+            <li><strong>A service knows nothing about HTTP:</strong> the same service serves the admin panel and the API.</li>
+        </ol>
+        <div class="guide-note"><p>Web and Api use <code>Infrastructure</code> in two places only: the setup in <code>Program.cs</code> (<code>AddInfrastructure</code>, Identity, the seeder) and the Identity user (<code>ApplicationUser</code>) on the sign-in and users screens. Every other screen calls <code>Application</code> interfaces only, and no controller touches the <code>DbContext</code>.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="folders" data-part="1" data-title-ar="المجلدات المهمة" data-title-en="Important folders">
+    <div data-lang="ar">
+        <h1>المجلدات المهمة: وين بحط شو؟</h1>
+        <p class="lead-text">أغلب أخطاء البداية: الكود صح بس بالمكان الغلط. هاد الجدول بيحسمها.</p>
+        <table class="table">
+            <thead><tr><th>بدي أضيف</th><th>وين</th></tr></thead>
+            <tbody>
+                <tr><td>جدول (Entity)</td><td><span class="path">AppStarter.Domain/Models</span></td></tr>
+                <tr><td>ثابت أو اسم صلاحية</td><td><span class="path">AppStarter.Domain/Constants</span></td></tr>
+                <tr><td>شكل البيانات (DTO)</td><td><span class="path">AppStarter.Application/Dtos/&lt;Feature&gt;</span></td></tr>
+                <tr><td>الـ Service Interface</td><td><span class="path">AppStarter.Application/Services/&lt;Feature&gt;</span></td></tr>
+                <tr><td>نص مترجم</td><td><span class="path">AppStarter.Application/Resources</span></td></tr>
+                <tr><td>إعداد جدول (طول، فلتر)</td><td><span class="path">AppStarter.Infrastructure/DbContext/Configurations</span></td></tr>
+                <tr><td>منطق العمل</td><td><span class="path">AppStarter.Infrastructure/Services/&lt;Feature&gt;</span></td></tr>
+                <tr><td>شاشة إدارة</td><td><span class="path">AppStarter.Web/Areas/Admin</span> + <span class="path">wwwroot/js</span></td></tr>
+                <tr><td>Endpoint للتطبيقات</td><td><span class="path">AppStarter.Api/Controllers</span> + <span class="path">Api/Models</span></td></tr>
+                <tr><td>اختبار</td><td><span class="path">AppStarter.Tests</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div data-lang="en">
+        <h1>Important folders: where does what go?</h1>
+        <p class="lead-text">Most beginner mistakes are correct code in the wrong place. This table settles it.</p>
+        <table class="table">
+            <thead><tr><th>I want to add</th><th>Where</th></tr></thead>
+            <tbody>
+                <tr><td>A table (entity)</td><td><span class="path">AppStarter.Domain/Models</span></td></tr>
+                <tr><td>A constant or permission name</td><td><span class="path">AppStarter.Domain/Constants</span></td></tr>
+                <tr><td>A data shape (DTO)</td><td><span class="path">AppStarter.Application/Dtos/&lt;Feature&gt;</span></td></tr>
+                <tr><td>A service interface</td><td><span class="path">AppStarter.Application/Services/&lt;Feature&gt;</span></td></tr>
+                <tr><td>A translated text</td><td><span class="path">AppStarter.Application/Resources</span></td></tr>
+                <tr><td>Table settings (length, filter)</td><td><span class="path">AppStarter.Infrastructure/DbContext/Configurations</span></td></tr>
+                <tr><td>Business rules</td><td><span class="path">AppStarter.Infrastructure/Services/&lt;Feature&gt;</span></td></tr>
+                <tr><td>An admin screen</td><td><span class="path">AppStarter.Web/Areas/Admin</span> + <span class="path">wwwroot/js</span></td></tr>
+                <tr><td>An endpoint for apps</td><td><span class="path">AppStarter.Api/Controllers</span> + <span class="path">Api/Models</span></td></tr>
+                <tr><td>A test</td><td><span class="path">AppStarter.Tests</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="guide-topic" id="web-anatomy" data-part="1" data-title-ar="تشريح مشروع الويب" data-title-en="Inside the web project">
+    <div data-lang="ar">
+        <h1>تشريح مشروع الويب</h1>
+        <p class="lead-text">وين الإعداد، وين الإطار العام للصفحة، ووين كل شاشة.</p>
+        <table class="table">
+            <thead><tr><th>شو فيه</th><th>وين</th></tr></thead>
+            <tbody>
+                <tr><td>الإعداد كله: Logging، Identity، الـ Cookie، الصلاحيات، اللغة، الـ Seeder، ترتيب الـ Pipeline</td><td><span class="path">AppStarter.Web/Program.cs</span></td></tr>
+                <tr><td>الإطار العام: <code>_Layout</code> و<code>_Aside</code> (القائمة) و<code>_Header</code> و<code>_Footer</code></td><td><span class="path">Web/Views/Shared</span></td></tr>
+                <tr><td>كل شاشات الإدارة: Controller و Views لكل ميزة</td><td><span class="path">Web/Areas/Admin</span></td></tr>
+                <tr><td>الدخول وتبديل اللغة والملفات</td><td><span class="path">Web/Controllers</span></td></tr>
+                <tr><td>JS لكل شاشة + دوال مشتركة</td><td><span class="path">Web/wwwroot/js</span> + <span class="path">js/General/General.js</span></td></tr>
+                <tr><td>قالب Metronic (ما بنعدّله)</td><td><span class="path">Web/wwwroot/assets</span></td></tr>
+            </tbody>
+        </table>
+        <h2>ترتيب الطلب بـ Program.cs</h2>
+        <p>الترتيب مهم: الملفات الثابتة، اللغة، المسار، <strong>من انت؟</strong> (Authentication)، <strong>مسموح؟</strong> (Authorization).</p>
+    </div>
+    <div data-lang="en">
+        <h1>Inside the web project</h1>
+        <p class="lead-text">Where the setup is, where the page frame is, and where every screen lives.</p>
+        <table class="table">
+            <thead><tr><th>What</th><th>Where</th></tr></thead>
+            <tbody>
+                <tr><td>All the setup: logging, Identity, the cookie, permissions, languages, the seeder, the pipeline order</td><td><span class="path">AppStarter.Web/Program.cs</span></td></tr>
+                <tr><td>The page frame: <code>_Layout</code>, <code>_Aside</code> (menu), <code>_Header</code>, <code>_Footer</code></td><td><span class="path">Web/Views/Shared</span></td></tr>
+                <tr><td>Every admin screen: a controller and views per feature</td><td><span class="path">Web/Areas/Admin</span></td></tr>
+                <tr><td>Sign in, language switch, files</td><td><span class="path">Web/Controllers</span></td></tr>
+                <tr><td>One JS file per screen + shared helpers</td><td><span class="path">Web/wwwroot/js</span> + <span class="path">js/General/General.js</span></td></tr>
+                <tr><td>The Metronic theme (we do not edit it)</td><td><span class="path">Web/wwwroot/assets</span></td></tr>
+            </tbody>
+        </table>
+        <h2>The request order in Program.cs</h2>
+        <p>The order matters: static files, language, routing, <strong>who are you?</strong> (authentication), <strong>are you allowed?</strong> (authorization).</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/Program.cs</span></div>
+    <textarea class="code" data-code="csharp">
+app.UseHttpsRedirection();
+
+app.UseStaticFiles(new StaticFileOptions { /* no-cache in development */ });
+app.UseUploadedFiles();        // "/uploads/..." from the shared uploads folder
+
+app.UseRequestLocalization();  // picks the language for this request (cookie, then browser)
+
+app.UseRouting();
+
+app.UseAuthentication();       // who are you?
+app.UseAuthorization();        // are you allowed?
+app.UseRateLimiter();
+    </textarea>
+</section>
+
+<section class="guide-topic" id="crud-steps" data-group="crud" data-part="1" data-title-ar="كرد البنر من الصفر: الخطوات" data-title-en="Banner CRUD from zero: the steps">
+    <div data-lang="ar">
+        <h1>كرد البنر من الصفر: الخطوات بالترتيب</h1>
+        <p class="lead-text">لو بدنا نبني البانرات من الصفر، هاي الخطوات بالترتيب. نفس الخطوات لأي ميزة جديدة (التصنيفات، المنتجات...).</p>
+        <table class="table">
+            <thead><tr><th>#</th><th>الخطوة</th><th>وين</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><a href="#step-entity">الـ Entity</a></td><td><span class="path">Domain/Models/Banner.cs</span></td></tr>
+                <tr><td>2</td><td><a href="#step-database">الإعداد والجدول والـ Migration</a></td><td><span class="path">Infrastructure/DbContext</span></td></tr>
+                <tr><td>3</td><td><a href="#step-dtos">الـ DTOs و AutoMapper</a></td><td><span class="path">Application/Dtos/Banners</span></td></tr>
+                <tr><td>4</td><td><a href="#step-service">الـ Service: الـ Interface والـ Implementation</a></td><td><span class="path">Application/Services</span> + <span class="path">Infrastructure/Services</span></td></tr>
+                <tr><td>5</td><td><a href="#step-register">تسجيل الـ Service والـ Permissions</a></td><td><span class="path">DependencyInjection.cs</span> + <span class="path">PermissionNames.cs</span></td></tr>
+                <tr><td>6</td><td><a href="#step-translation">الترجمة: وين تسجّل ووين تستخدم</a></td><td><span class="path">Application/Resources</span></td></tr>
+                <tr><td>7</td><td><a href="#step-controller">الـ Controller</a></td><td><span class="path">Web/Areas/Admin/Controllers</span></td></tr>
+                <tr><td>8</td><td><a href="#step-views">الـ Views</a></td><td><span class="path">Web/Areas/Admin/Views/Banner</span></td></tr>
+                <tr><td>9</td><td><a href="#step-js">ملف الـ JS والقائمة الجانبية</a></td><td><span class="path">wwwroot/js/Banners.js</span> + <span class="path">_Aside.cshtml</span></td></tr>
+                <tr><td>10</td><td><a href="#step-run">التشغيل والتجربة</a></td><td><a data-app="/Admin/Banner/Index">/Admin/Banner/Index</a></td></tr>
+            </tbody>
+        </table>
+        <div class="guide-tip"><p>اختبر كل خطوة قبل ما تنتقل للي بعدها: ابنِ المشروع بعد كل خطوة.</p></div>
+    </div>
+    <div data-lang="en">
+        <h1>Banner CRUD from zero: the steps in order</h1>
+        <p class="lead-text">If we built Banners from zero, these are the steps in order. The same steps work for any new feature (categories, products...).</p>
+        <table class="table">
+            <thead><tr><th>#</th><th>Step</th><th>Where</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><a href="#step-entity">The entity</a></td><td><span class="path">Domain/Models/Banner.cs</span></td></tr>
+                <tr><td>2</td><td><a href="#step-database">Configuration, table and migration</a></td><td><span class="path">Infrastructure/DbContext</span></td></tr>
+                <tr><td>3</td><td><a href="#step-dtos">DTOs and AutoMapper</a></td><td><span class="path">Application/Dtos/Banners</span></td></tr>
+                <tr><td>4</td><td><a href="#step-service">The service: interface and code</a></td><td><span class="path">Application/Services</span> + <span class="path">Infrastructure/Services</span></td></tr>
+                <tr><td>5</td><td><a href="#step-register">Register the service, permissions</a></td><td><span class="path">DependencyInjection.cs</span> + <span class="path">PermissionNames.cs</span></td></tr>
+                <tr><td>6</td><td><a href="#step-translation">Translations: where to add and use them</a></td><td><span class="path">Application/Resources</span></td></tr>
+                <tr><td>7</td><td><a href="#step-controller">The controller</a></td><td><span class="path">Web/Areas/Admin/Controllers</span></td></tr>
+                <tr><td>8</td><td><a href="#step-views">The views</a></td><td><span class="path">Web/Areas/Admin/Views/Banner</span></td></tr>
+                <tr><td>9</td><td><a href="#step-js">The JS file and the side menu</a></td><td><span class="path">wwwroot/js/Banners.js</span> + <span class="path">_Aside.cshtml</span></td></tr>
+                <tr><td>10</td><td><a href="#step-run">Run and try it</a></td><td><a data-app="/Admin/Banner/Index">/Admin/Banner/Index</a></td></tr>
+            </tbody>
+        </table>
+        <div class="guide-tip"><p>Check every step before the next one: build the project after each step.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-entity" data-group="crud" data-part="1" data-title-ar="الخطوة 1: الـ Entity" data-title-en="Step 1: The entity">
+    <div data-lang="ar">
+        <h1>الخطوة 1: الـ Entity</h1>
+        <p class="lead-text">الـ Entity هي class بيمثل جدول بقاعدة البيانات. كل خاصية فيه بتصير عمود.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 1: The entity</h1>
+        <p class="lead-text">An entity is a class that stands for a database table. Each property becomes a column.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Domain/Models/Banner.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public class Banner : BaseModel        // Id, DateCreated, IsDeleted, DateDeleted
+{
+    public string Title { get; set; }
+
+    public string? Description { get; set; }
+
+    public string? BannerImage { get; set; }
+
+    public string? OptionalLink { get; set; }
+
+    public bool IsActive { get; set; } = true;
+}
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>بترث <code>BaseModel</code> فبتاخد الحقول المشتركة بدون ما تكتبها.</li>
+            <li><code>string?</code> يعني العمود اختياري (يقبل فاضي). <code>string</code> بدون علامة استفهام يعني إجباري.</li>
+            <li><code>IsActive</code> للتفعيل والتعطيل، و<code>IsDeleted</code> (من BaseModel) للـ Soft Delete.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>It inherits <code>BaseModel</code>, so it gets the shared fields for free.</li>
+            <li><code>string?</code> means the column is optional. <code>string</code> without the question mark means required.</li>
+            <li><code>IsActive</code> switches it on and off; <code>IsDeleted</code> (from BaseModel) is the soft delete.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-database" data-group="crud" data-part="1" data-title-ar="الخطوة 2: الإعداد والجدول والـ Migration" data-title-en="Step 2: Configuration, table, migration">
+    <div data-lang="ar">
+        <h1>الخطوة 2: الإعداد والجدول والـ Migration</h1>
+        <p class="lead-text">الـ Entity بتقول <strong>شو</strong> البيانات. الإعداد (Configuration) بيقول <strong>كيف</strong> تنخزن. والـ Migration بيطبّق التغيير على قاعدة البيانات.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 2: Configuration, table and migration</h1>
+        <p class="lead-text">The entity says <strong>what</strong> the data is. The configuration says <strong>how</strong> it is stored. The migration applies the change to the database.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Infrastructure/DbContext/Configurations/BannerConfiguration.cs</span></div>
+    <textarea class="code" data-code="csharp">
+builder.Property(x => x.Title)
+    .HasMaxLength(ApplicationConstant.MaxStringName)
+    .IsRequired();
+
+builder.Property(x => x.Description)
+    .HasMaxLength(ApplicationConstant.MaxStringDescription);
+
+// Soft delete: a deleted banner disappears from every query automatically.
+builder.HasQueryFilter(x => !x.IsDeleted);
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الجدول:</span><span data-lang="en">The table:</span> <span class="path">AppStarter.Infrastructure/DbContext/ApplicationDbContext.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public DbSet<Banner> Banners { get; set; }
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الـ Migration (من مجلد الحل):</span><span data-lang="en">The migration (from the solution folder):</span></div>
+    <textarea class="code" data-code="powershell">
+dotnet ef migrations add AddBanners --project AppStarter.Infrastructure --startup-project AppStarter.Web
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>ما بتسجّل الإعداد بأي مكان: <code>ApplyConfigurationsFromAssembly</code> بالـ DbContext بيلقاه لحاله.</li>
+            <li><strong>افتح ملف الـ Migration واقرأه</strong> قبل ما تطبّقه: لازم تشوف بس اللي توقعته.</li>
+            <li>التطبيق: شغّل <code>AppStarter.Web</code>، الـ Seeder بينفّذ <code>MigrateAsync</code> عند كل تشغيل.</li>
+            <li>ما بنعدّل Migration انطبقت. الغلط بيتصلّح بـ Migration جديدة.</li>
+        </ul>
+        <div class="guide-note"><p>إذا ما اشتغل أمر <code>dotnet ef</code>: ثبّت الأداة مرة وحدة: <code>dotnet tool install --global dotnet-ef</code></p></div>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>You do not register the configuration anywhere: <code>ApplyConfigurationsFromAssembly</code> in the DbContext finds it.</li>
+            <li><strong>Open the migration file and read it</strong> before applying it: it must contain only what you expected.</li>
+            <li>To apply it, run <code>AppStarter.Web</code>: the seeder runs <code>MigrateAsync</code> on every start.</li>
+            <li>Never edit a migration that was applied. Fix a mistake with a new migration.</li>
+        </ul>
+        <div class="guide-note"><p>If <code>dotnet ef</code> is not found, install the tool once: <code>dotnet tool install --global dotnet-ef</code></p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-dtos" data-group="crud" data-part="1" data-title-ar="الخطوة 3: الـ DTOs و AutoMapper" data-title-en="Step 3: DTOs and AutoMapper">
+    <div data-lang="ar">
+        <h1>الخطوة 3: الـ DTOs و AutoMapper</h1>
+        <p class="lead-text">الـ DTO هو شكل البيانات اللي بتطلع للشاشة وبتدخل منها. مش نفس الـ Entity: ما بنكشف حقول مثل <code>IsDeleted</code>.</p>
+        <table class="table">
+            <tbody>
+                <tr><td><code>BannerDto</code></td><td>صف بالجدول، وفيه كمان فلاتر البحث (<code>Keyword</code> و<code>IsActive</code>)</td></tr>
+                <tr><td><code>CreateEditBannerDto</code></td><td>بيانات النافذة: الإضافة والتعديل بنفس الـ DTO</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div data-lang="en">
+        <h1>Step 3: DTOs and AutoMapper</h1>
+        <p class="lead-text">A DTO is the shape of the data that goes to and comes from the screen. It is not the entity: we do not expose fields such as <code>IsDeleted</code>.</p>
+        <table class="table">
+            <tbody>
+                <tr><td><code>BannerDto</code></td><td>One table row; it also carries the search filters (<code>Keyword</code>, <code>IsActive</code>)</td></tr>
+                <tr><td><code>CreateEditBannerDto</code></td><td>The form data: create and edit share it</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Application/Dtos/Banners/CreateEditBannerDto.cs</span></div>
+    <textarea class="code" data-code="csharp">
+[Display(Name = nameof(Global.Title), ResourceType = typeof(Global))]
+[Required(ErrorMessageResourceName = "Required", ErrorMessageResourceType = typeof(Global))]
+public string Title { get; set; }
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الربط:</span><span data-lang="en">Mapping:</span> <span class="path">AppStarter.Application/AutoMapper/MappingProfile.cs</span></div>
+    <textarea class="code" data-code="csharp">
+CreateMap<Banner, BannerDto>().ReverseMap()
+    .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
+CreateMap<CreateEditBannerDto, Banner>().ReverseMap()
+    .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>رسائل التحقق (<code>Required</code>...) بتجي من ملف الترجمة، فبتطلع بلغة المستخدم.</li>
+            <li>بعد الربط: <code>_mapper.Map&lt;BannerDto&gt;(banner)</code> بدل ما تنقل الحقول واحد واحد.</li>
+            <li>نسيان الربط بيطلع خطأ <strong>وقت التشغيل</strong>، مش وقت البناء.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>Validation messages (<code>Required</code>...) come from the translation file, so they show in the user's language.</li>
+            <li>After mapping: <code>_mapper.Map&lt;BannerDto&gt;(banner)</code> instead of copying fields one by one.</li>
+            <li>A missing map fails <strong>at run time</strong>, not at build time.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-service" data-group="crud" data-part="1" data-title-ar="الخطوة 4: الـ Service: الـ Interface والـ Implementation" data-title-en="Step 4: The service">
+    <div data-lang="ar">
+        <h1>الخطوة 4: الـ Service: الـ Interface والـ Implementation</h1>
+        <p class="lead-text">الـ Service هي المكان الوحيد اللي فيه الـ Business Rules. الشاشة والـ API بيستخدموها بدون ما يكرروا شي.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 4: The service: interface and code</h1>
+        <p class="lead-text">The service is the one place for business rules. The screen and the API both use it, so nothing is written twice.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الـ Interface:</span><span data-lang="en">Interface:</span> <span class="path">AppStarter.Application/Services/Banners/IBannersService.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public interface IBannersService
+{
+    Task<PagedResultDto<List<BannerDto>>> GetAllAsync(PagedResultRequestDto<BannerDto> input);
+    Task<CreateEditBannerDto> GetByIdOrDefaultAsync(int id);
+    Task<OperationResult> CreateAsync(CreateEditBannerDto input);
+    Task<OperationResult> UpdateAsync(CreateEditBannerDto input);
+    Task<OperationResult> ToggleActivationAsync(int id);
+    Task<OperationResult> DeleteAsync(int id);
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الـ Implementation:</span><span data-lang="en">Implementation:</span> <span class="path">AppStarter.Infrastructure/Services/Banners/BannersService.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public async Task<OperationResult> CreateAsync(CreateEditBannerDto input)
+{
+    try
+    {
+        // The image path comes from the form, so it must point to a real file in the banners folder.
+        if (!UploadPaths.IsInFolder(input.BannerImage, UploadPaths.BannersFolder))
+            return OperationResult.Failure(Global.InvalidFilePath);
+
+        var banner = _mapper.Map<Banner>(input);
+
+        await _context.Banners.AddAsync(banner);
+        await _context.SaveChangesAsync();
+
+        return OperationResult.Succeeded(returnId: banner.Id);
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error occurred while creating a banner.");
+        return OperationResult.Failure();
+    }
+}
+    </textarea>
+    <div data-lang="ar">
+        <h2>OperationResult: الـ Service بتحكي شو صار</h2>
+        <table class="table">
+            <thead><tr><th>الدالة</th><th>متى</th><th>بالـ API</th></tr></thead>
+            <tbody>
+                <tr><td><code>Succeeded()</code></td><td>نجحت</td><td>200 / 201 / 204</td></tr>
+                <tr><td><code>Failure(msg)</code></td><td>مدخل مرفوض</td><td>400</td></tr>
+                <tr><td><code>NotFound()</code></td><td>السجل مش موجود</td><td>404</td></tr>
+                <tr><td><code>Conflict(msg)</code></td><td>تعارض (مثلاً اسم مكرر)</td><td>409</td></tr>
+            </tbody>
+        </table>
+        <h2>نقاط مهمة بالـ Service</h2>
+        <ul>
+            <li><strong>الترتيب بعمود جاي من المتصفح:</strong> من Allow-list فقط (<code>SortableColumns</code>)، ما بنحطه بالاستعلام كما هو.</li>
+            <li><strong>Soft Delete:</strong> <code>IsDeleted = true</code> بدل الحذف الفعلي.</li>
+            <li><strong>الخطأ:</strong> بيتسجّل بالـ Log والمستخدم بيشوف رسالة عامة.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <h2>OperationResult: the service says what happened</h2>
+        <table class="table">
+            <thead><tr><th>Method</th><th>When</th><th>In the API</th></tr></thead>
+            <tbody>
+                <tr><td><code>Succeeded()</code></td><td>it worked</td><td>200 / 201 / 204</td></tr>
+                <tr><td><code>Failure(msg)</code></td><td>input refused</td><td>400</td></tr>
+                <tr><td><code>NotFound()</code></td><td>the row does not exist</td><td>404</td></tr>
+                <tr><td><code>Conflict(msg)</code></td><td>a clash (a duplicate name)</td><td>409</td></tr>
+            </tbody>
+        </table>
+        <h2>Points to notice</h2>
+        <ul>
+            <li><strong>Sorting by a column sent by the browser:</strong> only from an allow-list (<code>SortableColumns</code>); it never goes into the query as it is.</li>
+            <li><strong>Soft delete:</strong> <code>IsDeleted = true</code> instead of removing the row.</li>
+            <li><strong>Errors:</strong> logged, and the user gets a general message.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-register" data-group="crud" data-part="1" data-title-ar="الخطوة 5: تسجيل الـ Service والـ Permissions" data-title-en="Step 5: Register the service, permissions">
+    <div data-lang="ar">
+        <h1>الخطوة 5: تسجيل الـ Service والـ Permissions</h1>
+        <p class="lead-text">الـ Service لازم تتسجّل (Dependency Injection) عشان الـ Controller يقدر يطلبها. والـ Permissions الأربعة بتنكتب بمكان واحد.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 5: Register the service, add the permissions</h1>
+        <p class="lead-text">The service must be registered so a controller can ask for it. The four permissions are written in one place.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">التسجيل:</span><span data-lang="en">Registration:</span> <span class="path">AppStarter.Infrastructure/DependencyInjection.cs</span></div>
+    <textarea class="code" data-code="csharp">
+services.AddScoped<IBannersService, BannersService>();
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الصلاحيات:</span><span data-lang="en">Permissions:</span> <span class="path">AppStarter.Domain/Constants/PermissionNames.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public static class Banners
+{
+    public const string View = "Banners.View";
+    public const string Create = "Banners.Create";
+    public const string Edit = "Banners.Edit";
+    public const string Delete = "Banners.Delete";
+    public static List<string> All =>
+    [
+        View, Create, Edit, Delete
+    ];
+}
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>نسيان <code>AddScoped</code> بيطلع خطأ وقت التشغيل: <code>Unable to resolve service</code>.</li>
+            <li>أي class جديد فيه <code>All</code> بيتعرّف عليه الـ Seeder والـ Policies لحالهم. كيف بالضبط؟ <a href="#permissions-flow">بالجزء 2</a>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>Forgetting <code>AddScoped</code> fails at run time: <code>Unable to resolve service</code>.</li>
+            <li>Any new class with <code>All</code> is picked up by the seeder and the policies. How exactly? <a href="#permissions-flow">In part 2</a>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-translation" data-group="crud" data-part="1" data-title-ar="الخطوة 6: الترجمة: وين تسجّل ووين تستخدم" data-title-en="Step 6: Translations: add and use">
+    <div data-lang="ar">
+        <h1>الخطوة 6: الترجمة: وين تسجّل النص ووين تستخدمه</h1>
+        <p class="lead-text">ما في نص ثابت بالكود. كل نص بملفين: إنجليزي وعربي. (كيف الموقع بيبدّل اللغة: <a href="#language-switch">بالجزء 3</a>.)</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 6: Translations: where to add a text and where to use it</h1>
+        <p class="lead-text">No fixed text in the code. Every text lives in two files: English and Arabic. (How the site switches language: <a href="#language-switch">in part 3</a>.)</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملفات:</span><span data-lang="en">Files:</span> <span class="path">AppStarter.Application/Resources/Global.resx</span> <span class="path">Global.ar.resx</span> <span class="path">Global.Designer.cs</span></div>
+    <textarea class="code" data-code="markup">
+<!-- Global.resx (English) -->
+<data name="AddNewBanner" xml:space="preserve">
+  <value>Add New Banner</value>
+</data>
+
+<!-- Global.ar.resx (Arabic) -->
+<data name="AddNewBanner" xml:space="preserve">
+  <value>إضافة بانر جديد</value>
+</data>
+    </textarea>
+    <textarea class="code" data-code="csharp">
+// Global.Designer.cs: Visual Studio writes it for you. Without Visual Studio, add it by hand:
+public static string AddNewBanner {
+    get { return ResourceManager.GetString("AddNewBanner", resourceCulture); }
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الاستخدام:</span><span data-lang="en">Using it:</span></div>
+    <textarea class="code" data-code="markup">
+@* In a view (Views/Banner/_CreateEditModal.cshtml) *@
+<span>@Global.AddNewBanner</span>
+
+@* In C# code *@
+return OperationResult.Failure(Global.InvalidFilePath);
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li><strong>كل مفتاح لازم يكون بالملفين</strong>، وإلا مستخدم العربي بيشوف الإنجليزي.</li>
+            <li>اسم المفتاح بالـ resx = اسم الـ property (نفس الحروف الكبيرة والصغيرة).</li>
+            <li>نصوص الـ JS (مثل "فعّال") بملفي <span class="path">wwwroot/js/General/Messages_ar.js</span> و<span class="path">Messages_en.js</span>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li><strong>Every key must exist in both files</strong>, otherwise an Arabic user sees English.</li>
+            <li>The key in the resx = the property name (same upper and lower case).</li>
+            <li>JS texts (such as "Active") live in <span class="path">wwwroot/js/General/Messages_ar.js</span> and <span class="path">Messages_en.js</span>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-controller" data-group="crud" data-part="1" data-title-ar="الخطوة 7: الـ Controller" data-title-en="Step 7: The controller">
+    <div data-lang="ar">
+        <h1>الخطوة 7: الـ Controller</h1>
+        <p class="lead-text">بيستقبل الطلب، بيتحقق من الصلاحية والمدخلات، بينادي الـ Service، وبيرجّع النتيجة. ما في Business Logic هون.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 7: The controller</h1>
+        <p class="lead-text">It receives the request, checks the permission and the input, calls the service and returns the result. No business rules here.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/Areas/Admin/Controllers/BannerController.cs</span></div>
+    <textarea class="code" data-code="csharp">
+[Area("Admin")]
+[Authorize(Policy = AreaPolicies.AdminArea)]
+public class BannerController : BaseController
+{
+    [Authorize(Policy = Banners.Edit)]      // one permission per action
+    [AjaxOnly]
+    [HttpPost]
+    public async Task<OperationResult> Edit(CreateEditBannerDto input)
+    {
+        ModelState.Remove("BannerImage");
+        if (!ModelState.IsValid)
+            return OperationResult.Failure(GetModelErrors());
+
+        return await _bannersService.UpdateAsync(input);
+    }
+}
+    </textarea>
+    <div data-lang="ar">
+        <table class="table">
+            <thead><tr><th>Action</th><th>بيرجّع</th><th>الصلاحية</th></tr></thead>
+            <tbody>
+                <tr><td><code>Index</code></td><td>الصفحة</td><td>View</td></tr>
+                <tr><td><code>GetAll</code></td><td>JSON للجدول</td><td>View</td></tr>
+                <tr><td><code>CreateModal</code> / <code>EditModal</code></td><td>HTML للنافذة</td><td>Create / Edit</td></tr>
+                <tr><td><code>Create</code> / <code>Edit</code></td><td><code>OperationResult</code></td><td>Create / Edit</td></tr>
+                <tr><td><code>ToggleActivation</code></td><td><code>OperationResult</code></td><td>Edit</td></tr>
+                <tr><td><code>Delete</code></td><td><code>OperationResult</code></td><td>Delete</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-warn"><p><strong>كل Action بصلاحية.</strong> نسيان <code>[Authorize]</code> يعني أي حد بيقدر ينادي الـ Action حتى لو الزر مخفي.</p></div>
+    </div>
+    <div data-lang="en">
+        <table class="table">
+            <thead><tr><th>Action</th><th>Returns</th><th>Permission</th></tr></thead>
+            <tbody>
+                <tr><td><code>Index</code></td><td>the page</td><td>View</td></tr>
+                <tr><td><code>GetAll</code></td><td>JSON for the table</td><td>View</td></tr>
+                <tr><td><code>CreateModal</code> / <code>EditModal</code></td><td>HTML for the modal</td><td>Create / Edit</td></tr>
+                <tr><td><code>Create</code> / <code>Edit</code></td><td><code>OperationResult</code></td><td>Create / Edit</td></tr>
+                <tr><td><code>ToggleActivation</code></td><td><code>OperationResult</code></td><td>Edit</td></tr>
+                <tr><td><code>Delete</code></td><td><code>OperationResult</code></td><td>Delete</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-warn"><p><strong>Every action has a permission.</strong> Without <code>[Authorize]</code> anyone can call the action, even when the button is hidden.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-views" data-group="crud" data-part="1" data-title-ar="الخطوة 8: الـ Views" data-title-en="Step 8: The views">
+    <div data-lang="ar">
+        <h1>الخطوة 8: الـ Views</h1>
+        <p class="lead-text">صفحتين: <code>Index</code> فيها الجدول والبحث، و<code>_CreateEditModal</code> نافذة وحدة للإضافة والتعديل.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 8: The views</h1>
+        <p class="lead-text">Two views: <code>Index</code> with the table and the search, and <code>_CreateEditModal</code>, one modal for create and edit.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/Areas/Admin/Views/Banner/Index.cshtml</span></div>
+    <textarea class="code" data-code="markup">
+@if (userPermissions.Contains(PermissionNames.Banners.Create))
+{
+    <button type="button" class="openModal btn btn-sm btn-icon btn-primary fs-5">
+        <i class="bi bi-plus fs-1"></i>
+    </button>
+}
+
+<table id="Banners" class="table table-hover table-striped table-row-bordered ...">
+    <thead> ... </thead>
+    <tbody class="fs-5"></tbody>
+</table>
+
+@section scripts
+{
+    <script src="~/js/Banners.js" asp-append-version="true"></script>
+}
+
+@section onReadyScript {
+    banners.init();
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">النافذة:</span><span data-lang="en">The modal:</span> <span class="path">AppStarter.Web/Areas/Admin/Views/Banner/_CreateEditModal.cshtml</span></div>
+    <textarea class="code" data-code="markup">
+@{
+    var isNew = Model == null || Model.Id == 0;
+}
+@if (!isNew)
+{
+    <input type="hidden" asp-for="Id" name="Id" />
+}
+<input name="Title" asp-for="Title" type="text" placeholder="@Global.Title" class="form-control form-control-solid" />
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>الصفوف ما بتنكتب بالـ View: بتيجي من الـ JS عن طريق <code>GetAll</code>.</li>
+            <li>زر الإضافة بيظهر حسب الصلاحية. هاد لشكل أنظف، والحماية الحقيقية بالـ Controller.</li>
+            <li>الأيقونات: <code>@Html.DuotuneIcon("ecommerce/ecm007")</code> من <span class="path">wwwroot/assets/media/icons/duotune</span>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>Rows are not written in the view: the JS loads them through <code>GetAll</code>.</li>
+            <li>The add button depends on the permission. That is for a cleaner screen; the real protection is in the controller.</li>
+            <li>Icons: <code>@Html.DuotuneIcon("ecommerce/ecm007")</code> from <span class="path">wwwroot/assets/media/icons/duotune</span>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-js" data-group="crud" data-part="1" data-title-ar="الخطوة 9: ملف الـ JS والقائمة" data-title-en="Step 9: The JS file and the menu">
+    <div data-lang="ar">
+        <h1>الخطوة 9: ملف الـ JS والقائمة الجانبية</h1>
+        <p class="lead-text">ملف JS لكل شاشة: بيشغّل الجدول (DataTables) وبيربط الأزرار بالـ Controller.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Step 9: The JS file and the side menu</h1>
+        <p class="lead-text">One JS file per screen: it starts the table (DataTables) and wires the buttons to the controller.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/wwwroot/js/Banners.js</span></div>
+    <textarea class="code" data-code="javascript">
+var banners = function () {
+    const controller = 'Admin/Banner';
+    var dt;
+
+    var initDataTable = function () {
+        dt = $('#Banners').DataTable({
+            serverSide: true,
+            ajax: { url: `/${controller}/GetAll`, type: "POST" },
+            columns: [
+                { data: "title", name: "Title", render: $.fn.dataTable.render.text() },
+                // ...
+            ]
+        });
+
+        // After every draw the buttons of the new rows are wired again.
+        dt.on('draw', function () {
+            deleteElement();
+            openEditModal();
+            toggleActivation();
+        });
+    };
+
+    return {
+        init: function () {
+            initDataTable();
+            searchForm();
+            openCreateModal();
+        }
+    };
+}();
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">القائمة:</span><span data-lang="en">The menu:</span> <span class="path">AppStarter.Web/Views/Shared/_Aside.cshtml</span></div>
+    <textarea class="code" data-code="markup">
+@if (userPermissions.Contains(PermissionNames.Banners.View))
+{
+    <div class="menu-item">
+        <a class="menu-link @Html.IsActive("Banner")" href="~/Admin/Banner/Index">
+            ...
+            <span class="menu-title fs-5 fw-bolder">@Global.Banners</span>
+        </a>
+    </div>
+}
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li><code>data</code> = اسم الحقل بالـ JSON، و<code>name</code> = اسم العمود للترتيب. لازم يكون بالـ Allow-list بالـ Service.</li>
+            <li><code>render.text()</code> بيمنع XSS: لو حد كتب <code>&lt;script&gt;</code> بعنوان، بيظهر كنص.</li>
+            <li>دوال جاهزة بـ <span class="path">js/General/General.js</span>: <code>saveOrUpdate</code> و<code>deleteFunction</code> و<code>postData</code> و<code>search</code>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li><code>data</code> = the JSON field name; <code>name</code> = the column used for sorting, which must be in the service allow-list.</li>
+            <li><code>render.text()</code> blocks XSS: a <code>&lt;script&gt;</code> typed in a title shows as text.</li>
+            <li>Ready helpers in <span class="path">js/General/General.js</span>: <code>saveOrUpdate</code>, <code>deleteFunction</code>, <code>postData</code>, <code>search</code>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="step-run" data-group="crud" data-part="1" data-title-ar="الخطوة 10: التشغيل والتجربة" data-title-en="Step 10: Run and try it">
+    <div data-lang="ar">
+        <h1>الخطوة 10: التشغيل والتجربة</h1>
+        <p class="lead-text">شوف كل اللي فات شغال بالشاشة.</p>
+        <p><a data-app="/Admin/Banner/Index" class="btn btn-primary guide-open">افتح شاشة البانرات</a></p>
+        <ol class="guide-steps">
+            <li>ابنِ المشروع وشغّل <code>AppStarter.Web</code>، وادخل بحساب Super Admin.</li>
+            <li>جرّب: إضافة، بحث، فلتر الحالة، ترتيب، تفعيل وتعطيل، تعديل (دبل كليك على الصف)، حذف.</li>
+            <li>جرّب الغلط: عنوان فاضي، رابط غلط، <code>&lt;b&gt;x&lt;/b&gt;</code> بالعنوان (لازم يظهر كنص).</li>
+            <li>افتح F12 ← Network: شوف طلب <code>GetAll</code> (جوابه JSON) وطلب <code>EditModal</code> (جوابه HTML).</li>
+            <li>حط Breakpoint بـ <code>BannerController.Edit</code> وتابع الطلب لحد <code>BannersService.UpdateAsync</code>.</li>
+        </ol>
+        <div class="guide-note"><p>نفس الـ Service بتخدم الـ API: <span class="path">AppStarter.Api/Controllers/BannersController.cs</span> بينادي نفس <code>IBannersService</code>. بنشرحه <a href="#api-rest">بالجزء 4</a>.</p></div>
+    </div>
+    <div data-lang="en">
+        <h1>Step 10: Run and try it</h1>
+        <p class="lead-text">See everything above working on screen.</p>
+        <p><a data-app="/Admin/Banner/Index" class="btn btn-primary guide-open">Open the banners screen</a></p>
+        <ol class="guide-steps">
+            <li>Build, run <code>AppStarter.Web</code> and sign in as the Super Admin.</li>
+            <li>Try: add, search, status filter, sort, switch on and off, edit (double click a row), delete.</li>
+            <li>Try mistakes: an empty title, a bad link, <code>&lt;b&gt;x&lt;/b&gt;</code> as the title (it must show as text).</li>
+            <li>Open F12, Network: look at <code>GetAll</code> (JSON answer) and <code>EditModal</code> (HTML answer).</li>
+            <li>Put a breakpoint in <code>BannerController.Edit</code> and follow the request to <code>BannersService.UpdateAsync</code>.</li>
+        </ol>
+        <div class="guide-note"><p>The same service serves the API: <span class="path">AppStarter.Api/Controllers/BannersController.cs</span> calls the same <code>IBannersService</code>. We cover it <a href="#api-rest">in part 4</a>.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="task-1" data-part="1" data-task data-title-ar="التكليف 1: التصنيفات" data-title-en="Task 1: Categories">
+    <div data-lang="ar">
+        <span class="guide-task-badge">التكليف 1</span>
+        <h1>التصنيفات (Categories)</h1>
+        <p class="lead-text">كرد كامل مثل البانرات بدون صورة: الخطوات 1 إلى 10 بنفسك.</p>
+        <table class="table">
+            <thead><tr><th>الحقل</th><th>القواعد</th></tr></thead>
+            <tbody>
+                <tr><td><code>Name</code></td><td>إجباري، 3 إلى 180 حرف، <strong>ما بيتكرر</strong> بين التصنيفات الحية (بدون حساسية لحالة الأحرف ولا للمسافات)</td></tr>
+                <tr><td><code>Description</code></td><td>اختياري، حتى 500 حرف</td></tr>
+                <tr><td><code>IsActive</code></td><td>الافتراضي <code>true</code></td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li>الاسم المكرر ← <code>OperationResult.Conflict</code> مع رسالة بلغة المستخدم. التعديل لنفس التصنيف باسمه الحالي مش تكرار (استثنِ الـ <code>Id</code>).</li>
+            <li>الشاشة: جدول (#، الاسم، الوصف، الحالة، الإجراءات) وبحث وفلتر الحالة ونافذة إضافة وتعديل وتفعيل وحذف.</li>
+            <li>صلاحيات <code>Categories.*</code> وعنصر بالقائمة الجانبية وترجمة عربي وإنجليزي.</li>
+        </ul>
+        <div class="guide-tip"><p><strong>التسليم:</strong> فرع <code>feature/categories</code>، commits صغيرة، و Pull Request بعنوان واضح مثل <code>Categories: admin screen (CRUD)</code>.</p></div>
+    </div>
+    <div data-lang="en">
+        <span class="guide-task-badge">Task 1</span>
+        <h1>Categories</h1>
+        <p class="lead-text">A full CRUD like Banners, without an image: steps 1 to 10 on your own.</p>
+        <table class="table">
+            <thead><tr><th>Field</th><th>Rules</th></tr></thead>
+            <tbody>
+                <tr><td><code>Name</code></td><td>Required, 3 to 180 characters, <strong>unique</strong> among live categories (ignoring letter case and spaces)</td></tr>
+                <tr><td><code>Description</code></td><td>Optional, up to 500 characters</td></tr>
+                <tr><td><code>IsActive</code></td><td>Default <code>true</code></td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li>A duplicate name returns <code>OperationResult.Conflict</code> with a message in the user's language. Saving a category with its own current name is not a duplicate (exclude its <code>Id</code>).</li>
+            <li>The screen: a table (#, name, description, status, actions), search, status filter, a create/edit modal, switch on/off, delete.</li>
+            <li><code>Categories.*</code> permissions, a side menu item, Arabic and English texts.</li>
+        </ul>
+        <div class="guide-tip"><p><strong>Delivery:</strong> branch <code>feature/categories</code>, small commits, and a Pull Request with a clear title such as <code>Categories: admin screen (CRUD)</code>.</p></div>
+    </div>
+</section>
+
+<!-- ============================== PART 2 ============================== -->
+
+<section class="guide-topic" id="relations" data-part="2" data-title-ar="العلاقة بين جدولين" data-title-en="A relation between two tables">
+    <div data-lang="ar">
+        <h1>العلاقة بين جدولين</h1>
+        <p class="lead-text">لما جدول بيشير لجدول تاني (المنتج بينتمي لتصنيف)، بنحتاج <strong>Foreign Key</strong> و<strong>Dropdown</strong> بالشاشة. هاد مثال حقيقي من المشروع: الدور والصلاحية.</p>
+    </div>
+    <div data-lang="en">
+        <h1>A relation between two tables</h1>
+        <p class="lead-text">When one table points to another (a product belongs to a category), we need a <strong>foreign key</strong> and a <strong>drop-down list</strong> on the screen. A real example from the project: roles and permissions.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الـ Foreign Key:</span><span data-lang="en">The foreign key:</span> <span class="path">AppStarter.Infrastructure/DbContext/Configurations/IdentityConfigurations.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public void Configure(EntityTypeBuilder<RolePermission> builder)
+{
+    builder.HasKey(rp => new { rp.RoleId, rp.PermissionId });
+
+    builder.HasOne(rp => rp.Role)
+        .WithMany(r => r.RolePermissions)
+        .HasForeignKey(rp => rp.RoleId);
+
+    builder.HasOne(rp => rp.Permission)
+        .WithMany(p => p.RolePermissions)
+        .HasForeignKey(rp => rp.PermissionId);
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الـ Dropdown بالنافذة:</span><span data-lang="en">The drop-down in the modal:</span> <span class="path">AppStarter.Web/Areas/Admin/Views/User/_CreateEditModal.cshtml</span></div>
+    <textarea class="code" data-code="markup">
+<select name="RoleId" asp-for="User.RoleId" class="form-select form-select-solid me-3" data-control="select2">
+    <option value="" selected="@selectStatus" disabled>@Global.UserRole</option>
+    @foreach (var item in Model.Roles)
+    {
+        <option value="@item.Id">@item.Name</option>
+    }
+</select>
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">من وين بتيجي القائمة:</span><span data-lang="en">Where the list comes from:</span> <span class="path">AppStarter.Infrastructure/Services/ApplicationUsers/ApplicationUsersService.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public async Task<List<ApplicationRoleDto>> GetRolesAsync()
+{
+    var roles = await _roleManager.Roles
+        .Where(r => r.Name != ExcludedRoleName)
+        .ToListAsync();
+
+    return _mapper.Map<List<ApplicationRoleDto>>(roles);
+}
+    </textarea>
+    <div data-lang="ar">
+        <h2>نفس الفكرة لتكليف المنتجات (مثال، مش من المشروع)</h2>
+    </div>
+    <div data-lang="en">
+        <h2>The same idea for the products task (an example, not in the project)</h2>
+    </div>
+    <textarea class="code" data-code="csharp">
+// Product.cs
+public int CategoryId { get; set; }
+public Category? Category { get; set; }
+
+// ProductConfiguration.cs
+builder.HasOne(x => x.Category).WithMany().HasForeignKey(x => x.CategoryId);
+builder.Property(x => x.Price).HasPrecision(18, 2);
+
+// ProductsService.GetAllAsync: the category name without loading whole entities
+.Select(p => new ProductDto { Id = p.Id, Name = p.Name, CategoryName = p.Category!.Name })
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>الحذف المتسلسل مقفول بالمشروع كله (<code>DeleteBehavior.Restrict</code> بـ <code>ApplicationDbContext</code>): ما في صف بينحذف من وراك.</li>
+            <li>الـ Dropdown بتعرض <strong>الفعّال فقط</strong>، والـ Service بتتأكد مرة تانية لما بيوصل الطلب (المتصفح ممكن يبعت أي رقم).</li>
+            <li>التصنيف المحذوف بـ Soft Delete بيختفي من الاستعلامات، فلازم تمنع حذف تصنيف إله منتجات.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>Cascade delete is off for the whole project (<code>DeleteBehavior.Restrict</code> in <code>ApplicationDbContext</code>): no row disappears behind your back.</li>
+            <li>The drop-down shows <strong>active rows only</strong>, and the service checks again when the request arrives (a browser can send any number).</li>
+            <li>A soft-deleted category disappears from queries, so block deleting a category that still has products.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="users-tables" data-group="users" data-part="2" data-title-ar="جداول المستخدمين والأدوار" data-title-en="Users and roles tables">
+    <div data-lang="ar">
+        <h1>جداول المستخدمين والأدوار</h1>
+        <p class="lead-text">نفس نمط البانر (Service، Controller، Views، JS)، بس فوق <strong>ASP.NET Identity</strong>. هون الفروقات بس.</p>
+        <table class="table">
+            <thead><tr><th>الجدول</th><th>الملف</th><th>ملاحظة</th></tr></thead>
+            <tbody>
+                <tr><td>المستخدمين</td><td><span class="path">Infrastructure/Identity/ApplicationUser.cs</span></td><td>يرث <code>IdentityUser&lt;int&gt;</code> ويضيف حقولنا</td></tr>
+                <tr><td>الأدوار</td><td><span class="path">Infrastructure/Identity/ApplicationRole.cs</span></td><td>يرث <code>IdentityRole&lt;int&gt;</code></td></tr>
+                <tr><td>الصلاحيات</td><td><span class="path">Infrastructure/Identity/Permission.cs</span></td><td>صف لكل صلاحية</td></tr>
+                <tr><td>دور ↔ صلاحية</td><td><span class="path">Infrastructure/Identity/RolePermission.cs</span></td><td>Join Table</td></tr>
+                <tr><td>مستخدم ↔ دور</td><td><code>AspNetUserRoles</code></td><td>جدول Identity الجاهز</td></tr>
+            </tbody>
+        </table>
+        <p class="d-flex gap-3 flex-wrap">
+            <a data-app="/Admin/User/Index" class="btn btn-light-primary btn-sm">افتح المستخدمين</a>
+            <a data-app="/Admin/Role/Index" class="btn btn-light-primary btn-sm">افتح الأدوار</a>
+        </p>
+    </div>
+    <div data-lang="en">
+        <h1>Users and roles tables</h1>
+        <p class="lead-text">The same pattern as banners (service, controller, views, JS), on top of <strong>ASP.NET Identity</strong>. Only the differences are here.</p>
+        <table class="table">
+            <thead><tr><th>Table</th><th>File</th><th>Note</th></tr></thead>
+            <tbody>
+                <tr><td>Users</td><td><span class="path">Infrastructure/Identity/ApplicationUser.cs</span></td><td>inherits <code>IdentityUser&lt;int&gt;</code> and adds our fields</td></tr>
+                <tr><td>Roles</td><td><span class="path">Infrastructure/Identity/ApplicationRole.cs</span></td><td>inherits <code>IdentityRole&lt;int&gt;</code></td></tr>
+                <tr><td>Permissions</td><td><span class="path">Infrastructure/Identity/Permission.cs</span></td><td>one row per permission</td></tr>
+                <tr><td>Role ↔ permission</td><td><span class="path">Infrastructure/Identity/RolePermission.cs</span></td><td>a link table</td></tr>
+                <tr><td>User ↔ role</td><td><code>AspNetUserRoles</code></td><td>Identity's own table</td></tr>
+            </tbody>
+        </table>
+        <p class="d-flex gap-3 flex-wrap">
+            <a data-app="/Admin/User/Index" class="btn btn-light-primary btn-sm">Open users</a>
+            <a data-app="/Admin/Role/Index" class="btn btn-light-primary btn-sm">Open roles</a>
+        </p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Infrastructure/Identity/ApplicationUser.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public class ApplicationUser : IdentityUser<int>
+{
+    public string FullName { get; set; } = string.Empty;
+    public Gender? Gender { get; set; }
+    public string? ProfilePhotoPath { get; set; }
+    public bool IsActive { get; set; } = true;
+    public DateTime DateCreated { get; set; } = DateTime.UtcNow;
+    public bool IsDeleted { get; set; } = false;
+    public DateTime? DateDeleted { get; set; }
+}
+    </textarea>
+    <div data-lang="ar">
+        <h2>شو المختلف عن البانر</h2>
+        <ul>
+            <li>الـ Service بتستخدم <code>UserManager</code> و<code>RoleManager</code> (كلمة السر، الأدوار) بدل <code>DbContext</code> مباشرة.</li>
+            <li><strong>الموظفين فقط:</strong> دور <code>User</code> لمستخدمي الـ API، وهو مستثنى من شاشات الموظفين (<code>ExcludedRoleName</code>).</li>
+            <li>الملفات: <span class="path">Services/ApplicationUsers</span> و<span class="path">Services/ApplicationRoles</span> و<span class="path">js/Users.js</span> و<span class="path">js/Roles.js</span>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <h2>What is different from banners</h2>
+        <ul>
+            <li>The service uses <code>UserManager</code> and <code>RoleManager</code> (passwords, roles) instead of the <code>DbContext</code> directly.</li>
+            <li><strong>Staff only:</strong> the <code>User</code> role is for API users and is excluded from the staff screens (<code>ExcludedRoleName</code>).</li>
+            <li>Files: <span class="path">Services/ApplicationUsers</span>, <span class="path">Services/ApplicationRoles</span>, <span class="path">js/Users.js</span>, <span class="path">js/Roles.js</span>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="authentication" data-group="users" data-part="2" data-title-ar="تسجيل الدخول (Authentication)" data-title-en="Signing in (authentication)">
+    <div data-lang="ar">
+        <h1>تسجيل الدخول (Authentication)</h1>
+        <p class="lead-text">سؤال <strong>"مين انت؟"</strong>. لوحة التحكم بتستخدم Identity مع Cookie.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Signing in (authentication)</h1>
+        <p class="lead-text">The <strong>"who are you?"</strong> question. The admin panel uses Identity with a cookie.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الإعداد:</span><span data-lang="en">Setup:</span> <span class="path">AppStarter.Web/Program.cs</span></div>
+    <textarea class="code" data-code="csharp">
+builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(IdentityOptionsSetup.ConfigureIdentityOptions)
+    .AddErrorDescriber<LocalizedIdentityErrorDescriber>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.ExpireTimeSpan = TimeSpan.FromHours(3);
+    options.SlidingExpiration = true;
+    options.Cookie.HttpOnly = true;
+
+    // On every request: a user who was deactivated or deleted while signed in is signed out at once.
+    options.Events.OnValidatePrincipal = async context => { /* ... */ };
+});
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">شاشة الدخول:</span><span data-lang="en">The sign-in action:</span> <span class="path">AppStarter.Web/Controllers/AccountController.cs</span></div>
+    <textarea class="code" data-code="csharp">
+// End users (role "User") sign in through the API, not the admin panel.
+if (await _userManager.IsInRoleAsync(user, RoleNames.User))
+    return Json(new { success = false, errors = new[] { Global.InvalidLogin } });
+
+// lockoutOnFailure: after too many wrong passwords the account is locked for a few minutes.
+var result = await _signInManager.CheckPasswordSignInAsync(user, input.Password, lockoutOnFailure: true);
+if (result.IsLockedOut)
+    return Json(new { success = false, errors = new[] { Global.AccountLockedOut } });
+
+if (!result.Succeeded)
+    return Json(new { success = false, errors = new[] { Global.InvalidLogin } });
+
+await _signInManager.SignInAsync(user, isPersistent: false);
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>قواعد كلمة السر: <span class="path">Infrastructure/Identity/Config/IdentityOptionsSetup.cs</span>.</li>
+            <li>نفس الرسالة لـ "مستخدم مش موجود" و"كلمة سر غلط": ما بنكشف مين عنده حساب.</li>
+            <li>الدخول عليه حد 10 محاولات بالدقيقة (Rate limiting). شوف <a href="#quick-topics">نقاط سريعة</a>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>Password rules: <span class="path">Infrastructure/Identity/Config/IdentityOptionsSetup.cs</span>.</li>
+            <li>The same message for "no such user" and "wrong password": we never reveal who has an account.</li>
+            <li>Sign in is limited to 10 tries per minute (rate limiting). See <a href="#quick-topics">quick topics</a>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="authorization" data-group="users" data-part="2" data-title-ar="الصلاحيات (Authorization)" data-title-en="Permissions (authorization)">
+    <div data-lang="ar">
+        <h1>الصلاحيات (Authorization)</h1>
+        <p class="lead-text">سؤال <strong>"مسموحلك؟"</strong>. كل صلاحية بتصير Policy، والـ Action بيطلبها بالاسم.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Permissions (authorization)</h1>
+        <p class="lead-text">The <strong>"are you allowed?"</strong> question. Every permission becomes a policy, and an action asks for it by name.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الإعداد:</span><span data-lang="en">Setup:</span> <span class="path">AppStarter.Web/Program.cs</span></div>
+    <textarea class="code" data-code="csharp">
+builder.Services.AddAuthorization(options =>
+{
+    // [Authorize(Policy = PermissionNames.Banners.View)] ...
+    options.AddPermissionPolicies();
+
+    // The Admin area: any staff role. End users (role "User") use the API and can't open the panel.
+    options.AddPolicy(AreaPolicies.AdminArea, policy => policy
+        .RequireAuthenticatedUser()
+        .RequireAssertion(ctx => !ctx.User.IsInRole(RoleNames.User)));
+});
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">Policy لكل Permission:</span><span data-lang="en">One policy per permission:</span> <span class="path">AppStarter.Infrastructure/Identity/AuthHelpers/PermissionPolicies.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public static void AddPermissionPolicies(this AuthorizationOptions options)
+{
+    foreach (var permission in PermissionNames.AllPermissions)
+    {
+        options.AddPolicy(permission, policy => policy.Requirements.Add(new PermissionRequirement(permission)));
+    }
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">مين بيقرر:</span><span data-lang="en">Who decides:</span> <span class="path">AppStarter.Infrastructure/Identity/AuthHelpers/PermissionHandler.cs</span></div>
+    <textarea class="code" data-code="csharp">
+protected override async Task HandleRequirementAsync(
+    AuthorizationHandlerContext context, PermissionRequirement requirement)
+{
+    if (await _permissionService.HasPermissionAsync(context.User, requirement.Permission))
+    {
+        context.Succeed(requirement);
+    }
+}
+    </textarea>
+    <div class="guide-warn" data-lang="ar"><p><strong>إخفاء الزر مش حماية.</strong> المتصفح بيقدر يبعت الطلب بدون الزر. الحماية هي <code>[Authorize(Policy = ...)]</code> على الـ Action.</p></div>
+    <div class="guide-warn" data-lang="en"><p><strong>Hiding a button is not protection.</strong> A browser can send the request without it. The protection is <code>[Authorize(Policy = ...)]</code> on the action.</p></div>
+</section>
+
+<section class="guide-topic" id="permissions-flow" data-group="users" data-part="2" data-title-ar="كيف تنبني الصلاحيات وتنحفظ" data-title-en="How permissions are built and stored">
+    <div data-lang="ar">
+        <h1>كيف تنبني الصلاحيات وتنحفظ</h1>
+        <p class="lead-text">بتكتب الصلاحية مرة وحدة بـ <code>PermissionNames</code>، والباقي بيصير لحاله.</p>
+        <ol class="guide-steps">
+            <li><strong>تكتبها:</strong> class جديد فيه <code>All</code> بـ <span class="path">Domain/Constants/PermissionNames.cs</span>.</li>
+            <li><strong>الـ Seeder يزرعها:</strong> عند تشغيل الويب بيضيف أي صلاحية جديدة لجدول <code>Permissions</code>، وبيعطيها لـ Super Admin.</li>
+            <li><strong>Policy لكل وحدة:</strong> <code>AddPermissionPolicies</code> (الصفحة السابقة).</li>
+            <li><strong>تعطيها لأدوار:</strong> من شاشة "صلاحيات المستخدمين"، وبتنحفظ بـ <code>RolePermissions</code>.</li>
+            <li><strong>تنقرأ بكل طلب:</strong> <code>PermissionService</code>، والنتيجة بالـ Cache.</li>
+        </ol>
+        <p><a data-app="/Admin/UserPermissions/Index" class="btn btn-light-primary btn-sm">افتح صلاحيات المستخدمين</a></p>
+    </div>
+    <div data-lang="en">
+        <h1>How permissions are built and stored</h1>
+        <p class="lead-text">You write a permission once in <code>PermissionNames</code>; the rest happens by itself.</p>
+        <ol class="guide-steps">
+            <li><strong>Write it:</strong> a new class with <code>All</code> in <span class="path">Domain/Constants/PermissionNames.cs</span>.</li>
+            <li><strong>The seeder stores it:</strong> when the web app starts it adds any new permission to the <code>Permissions</code> table and gives it to the Super Admin.</li>
+            <li><strong>One policy each:</strong> <code>AddPermissionPolicies</code> (previous page).</li>
+            <li><strong>Give it to roles:</strong> on the "Users permissions" screen; saved in <code>RolePermissions</code>.</li>
+            <li><strong>Read on every request:</strong> <code>PermissionService</code>, with a cache.</li>
+        </ol>
+        <p><a data-app="/Admin/UserPermissions/Index" class="btn btn-light-primary btn-sm">Open users permissions</a></p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الزرع:</span><span data-lang="en">Seeding:</span> <span class="path">AppStarter.Infrastructure/SeedHelpers/DbSeeder.cs</span></div>
+    <textarea class="code" data-code="csharp">
+// Every constant in PermissionNames becomes a row in the Permissions table.
+private static async Task SeedPermissionsAsync(ApplicationDbContext dbContext)
+{
+    var existing = await dbContext.Permissions.Select(p => p.Name).ToListAsync();
+
+    foreach (var name in PermissionNames.AllPermissions.Except(existing))
+        dbContext.Permissions.Add(new Permission { Name = name });
+
+    await dbContext.SaveChangesAsync();
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">القراءة مع الـ Cache:</span><span data-lang="en">Reading, with a cache:</span> <span class="path">AppStarter.Infrastructure/Services/PermissionService/PermissionService.cs</span></div>
+    <textarea class="code" data-code="csharp">
+var userRoles = await _userManager.GetRolesAsync(user);
+
+var permissions = await _context.RolePermissions
+    .Where(rp => userRoles.Contains(rp.Role.Name!))
+    .Select(rp => rp.Permission.Name)
+    .Distinct()
+    .ToListAsync();
+
+_cache.Set(cacheKey, permissions, new MemoryCacheEntryOptions
+{
+    AbsoluteExpirationRelativeToNow = _cacheDuration
+});
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>الـ Cache: <strong>60 دقيقة بالويب</strong> (الافتراضي)، و<strong>دقيقة بالـ API</strong> (<code>Permissions:CacheMinutes</code>).</li>
+            <li>تعديل صلاحيات دور أو دور مستخدم بيمسح الـ Cache للمتأثرين. صلاحية جديدة بالكود؟ أعد تشغيل الويب.</li>
+            <li>اسم المجموعة بشاشة الصلاحيات بيجي من ملف الترجمة: مفتاح باسم الـ class (مثل <code>Banners</code>).</li>
+        </ul>
+        <div class="guide-tip"><p><strong>جرّب:</strong> اعمل دور فيه <code>Banners.View</code> بس، ومستخدم بهالدور. ادخل فيه: الجدول بيظهر بدون أزرار. وافتح <code>/Admin/Banner/CreateModal</code> من شريط العنوان: بينرفض.</p></div>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>The cache: <strong>60 minutes in the web app</strong> (default), <strong>1 minute in the API</strong> (<code>Permissions:CacheMinutes</code>).</li>
+            <li>Changing a role's permissions or a user's role clears the cache of the users concerned. A new permission in the code? Restart the web app.</li>
+            <li>The group name on the permissions screen comes from the translation file: a key named like the class (e.g. <code>Banners</code>).</li>
+        </ul>
+        <div class="guide-tip"><p><strong>Try it:</strong> create a role with <code>Banners.View</code> only, and a user in that role. Sign in: the table shows without buttons. Open <code>/Admin/Banner/CreateModal</code> from the address bar: it is refused.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="task-2" data-part="2" data-task data-title-ar="التكليف 2: المنتجات" data-title-en="Task 2: Products">
+    <div data-lang="ar">
+        <span class="guide-task-badge">التكليف 2</span>
+        <h1>المنتجات (Products)</h1>
+        <p class="lead-text">كرد كامل، وأول ميزة فيها <strong>علاقة بين جدولين</strong>: المنتج بينتمي لتصنيف.</p>
+        <table class="table">
+            <thead><tr><th>الحقل</th><th>القواعد</th></tr></thead>
+            <tbody>
+                <tr><td><code>Name</code></td><td>إجباري، 3 إلى 180 حرف</td></tr>
+                <tr><td><code>Description</code></td><td>اختياري، حتى 500 حرف</td></tr>
+                <tr><td><code>Price</code></td><td><code>decimal</code> أكبر من صفر، <code>decimal(18,2)</code> بقاعدة البيانات</td></tr>
+                <tr><td><code>StockQuantity</code></td><td>صفر أو أكثر</td></tr>
+                <tr><td><code>CategoryId</code></td><td>Foreign Key إجباري</td></tr>
+                <tr><td><code>IsActive</code></td><td>الافتراضي <code>true</code></td></tr>
+            </tbody>
+        </table>
+        <h2>الـ Business Rules (بالـ Service)</h2>
+        <ol class="guide-steps">
+            <li>اسم المنتج ما بيتكرر <strong>داخل نفس التصنيف</strong> ← <code>Conflict</code>.</li>
+            <li>التصنيف لازم يكون <strong>موجود وفعّال</strong> عند الإضافة والتعديل ← <code>Failure</code>.</li>
+            <li><strong>ما بينحذف تصنيف إله منتجات حيّة</strong> (بتعدّل <code>CategoriesService.DeleteAsync</code>) ← <code>Conflict</code>.</li>
+            <li>السعر أكبر من صفر والكمية صفر أو أكثر ← <code>Failure</code>.</li>
+        </ol>
+        <ul>
+            <li>الجدول فيه عمود <strong>التصنيف</strong> وفلتر بالتصنيف، والنافذة فيها قائمة بالتصنيفات الفعّالة فقط.</li>
+            <li>صلاحيات <code>Products.*</code> وعنصر بالقائمة وترجمة.</li>
+        </ul>
+        <div class="guide-tip"><p><strong>التسليم:</strong> فرع <code>feature/products</code> من <code>main</code> المحدّث، وPull Request بعنوان واضح.</p></div>
+    </div>
+    <div data-lang="en">
+        <span class="guide-task-badge">Task 2</span>
+        <h1>Products</h1>
+        <p class="lead-text">A full CRUD, and the first feature with <strong>a relation between two tables</strong>: a product belongs to a category.</p>
+        <table class="table">
+            <thead><tr><th>Field</th><th>Rules</th></tr></thead>
+            <tbody>
+                <tr><td><code>Name</code></td><td>Required, 3 to 180 characters</td></tr>
+                <tr><td><code>Description</code></td><td>Optional, up to 500 characters</td></tr>
+                <tr><td><code>Price</code></td><td><code>decimal</code> above zero, <code>decimal(18,2)</code> in the database</td></tr>
+                <tr><td><code>StockQuantity</code></td><td>Zero or more</td></tr>
+                <tr><td><code>CategoryId</code></td><td>Required foreign key</td></tr>
+                <tr><td><code>IsActive</code></td><td>Default <code>true</code></td></tr>
+            </tbody>
+        </table>
+        <h2>Business rules (in the service)</h2>
+        <ol class="guide-steps">
+            <li>A product name is unique <strong>within its category</strong>: <code>Conflict</code>.</li>
+            <li>The category must <strong>exist and be active</strong> on create and edit: <code>Failure</code>.</li>
+            <li><strong>A category with live products cannot be deleted</strong> (change <code>CategoriesService.DeleteAsync</code>): <code>Conflict</code>.</li>
+            <li>The price is above zero and the stock is zero or more: <code>Failure</code>.</li>
+        </ol>
+        <ul>
+            <li>The table has a <strong>category</strong> column and a category filter; the modal lists active categories only.</li>
+            <li><code>Products.*</code> permissions, a menu item, translations.</li>
+        </ul>
+        <div class="guide-tip"><p><strong>Delivery:</strong> branch <code>feature/products</code> from an up-to-date <code>main</code>, and a Pull Request with a clear title.</p></div>
+    </div>
+</section>
+
+<!-- ============================== PART 3 ============================== -->
+
+<section class="guide-topic" id="language-switch" data-part="3" data-title-ar="كيف الموقع بيبدّل اللغة" data-title-en="How the site switches language">
+    <div data-lang="ar">
+        <h1>كيف الموقع بيبدّل اللغة</h1>
+        <p class="lead-text">زر اللغة بالشريط العلوي بيحفظ اختيارك بكوكي، وكل طلب بعدها بيقرأ الكوكي ويختار الملف (<code>Global.resx</code> أو <code>Global.ar.resx</code>) والاتجاه.</p>
+    </div>
+    <div data-lang="en">
+        <h1>How the site switches language</h1>
+        <p class="lead-text">The language button in the header saves your choice in a cookie. Every later request reads the cookie and picks the file (<code>Global.resx</code> or <code>Global.ar.resx</code>) and the direction.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الزر بينادي:</span><span data-lang="en">The button calls:</span> <span class="path">AppStarter.Web/Controllers/LanguageController.cs</span> <span class="path">/Language/Set?culture=ar</span></div>
+    <textarea class="code" data-code="csharp">
+[HttpGet]
+public IActionResult Set(string culture, string? returnUrl = null)
+{
+    if (!LocalizationSetup.SupportedCultures.Contains(culture))
+        culture = LocalizationSetup.English;
+
+    Response.Cookies.Append(
+        CookieRequestCultureProvider.DefaultCookieName,
+        CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+        new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax });
+
+    // Only go back to a page of this site (never an outside link).
+    return LocalRedirect(Url.IsLocalUrl(returnUrl) ? returnUrl! : "/");
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">ترتيب اختيار اللغة:</span><span data-lang="en">The order of choice:</span> <span class="path">AppStarter.Web/Localization/LocalizationSetup.cs</span></div>
+    <textarea class="code" data-code="csharp">
+options.DefaultRequestCulture = new RequestCulture(English);
+options.RequestCultureProviders =
+[
+    new CookieRequestCultureProvider(),           // 1. what the user picked
+    new AcceptLanguageHeaderRequestCultureProvider(), // 2. the browser's language
+];                                                // 3. otherwise English
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الاتجاه بكل صفحة:</span><span data-lang="en">The direction on every page:</span></div>
+    <textarea class="code" data-code="markup">
+<html lang="@LocalizationSetup.CurrentLanguage" dir="@(LocalizationSetup.IsRightToLeft ? "rtl" : "ltr")">
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>العربي بيحمّل نسخ RTL من ملفات Metronic (<code>style.bundle.rtl.css</code>): <span class="path">Views/Shared/_Styles.cshtml</span>.</li>
+            <li>قائمة اللغات: <span class="path">Views/Shared/_LanguageSwitch.cshtml</span>.</li>
+            <li><strong>لغة جديدة:</strong> أضفها لـ <code>SupportedCultures</code>، وملف <code>Global.xx.resx</code>، وسطر بـ <code>_LanguageSwitch</code>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>Arabic loads the RTL copies of the Metronic files (<code>style.bundle.rtl.css</code>): <span class="path">Views/Shared/_Styles.cshtml</span>.</li>
+            <li>The language menu: <span class="path">Views/Shared/_LanguageSwitch.cshtml</span>.</li>
+            <li><strong>A new language:</strong> add it to <code>SupportedCultures</code>, add <code>Global.xx.resx</code>, and one line in <code>_LanguageSwitch</code>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="site-settings" data-group="screens" data-part="3" data-title-ar="إعدادات الموقع" data-title-en="Site settings">
+    <div data-lang="ar">
+        <h1>إعدادات الموقع</h1>
+        <p class="lead-text">جدول مفتاح/قيمة يعدّله المدير من الشاشة. بتضيف مفتاح بالكود، والشاشة بتعرضه لحالها.</p>
+        <p><a data-app="/Admin/SiteSetting/Index" class="btn btn-light-primary btn-sm">افتح الإعدادات</a></p>
+    </div>
+    <div data-lang="en">
+        <h1>Site settings</h1>
+        <p class="lead-text">A key/value table the admin edits on a screen. You add a key in the code and the screen shows it by itself.</p>
+        <p><a data-app="/Admin/SiteSetting/Index" class="btn btn-light-primary btn-sm">Open the settings</a></p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Domain/Constants/SiteSettingKeys.cs</span></div>
+    <textarea class="code" data-code="csharp">
+public const string SiteName = "Site.Name";
+public const string SupportEmail = "Site.SupportEmail";
+
+public static readonly IReadOnlyList<SiteSettingDefinition> All =
+[
+    new(SiteName,     "General", SettingInputType.Text,  "AppStarter"),
+    new(SupportEmail, "General", SettingInputType.Email, "support@example.com"),
+    // ...
+];
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">القراءة من أي Service:</span><span data-lang="en">Reading it from any service:</span> <span class="path">ISiteSettingsService</span></div>
+    <textarea class="code" data-code="csharp">
+var siteName = await _siteSettings.GetAsync(SiteSettingKeys.SiteName);
+    </textarea>
+    <div data-lang="ar">
+        <ol class="guide-steps">
+            <li>ثابت جديد وسطر بـ <code>All</code> (النوع بيحدد التحقق: Email، Url، Number...).</li>
+            <li>مفتاحين ترجمة: <code>Setting_Site_Name</code> (الاسم) و<code>SettingHint_Site_Name</code> (المثال داخل الحقل).</li>
+            <li>شغّل الويب: الـ Seeder بيضيف القيمة الافتراضية.</li>
+        </ol>
+        <div class="guide-warn"><p>ما في أسرار بالإعدادات (كلمات سر، مفاتيح): مكانها <code>user-secrets</code> بجهازك، ومتغيرات البيئة على السيرفر.</p></div>
+    </div>
+    <div data-lang="en">
+        <ol class="guide-steps">
+            <li>A new constant and one line in <code>All</code> (the type sets the validation: Email, Url, Number...).</li>
+            <li>Two translation keys: <code>Setting_Site_Name</code> (the label) and <code>SettingHint_Site_Name</code> (the example inside the input).</li>
+            <li>Run the web app: the seeder adds the default value.</li>
+        </ol>
+        <div class="guide-warn"><p>No secrets in settings (passwords, keys): they go to <code>user-secrets</code> on your machine and environment variables on the server.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="uploads" data-group="screens" data-part="3" data-title-ar="رفع الصور" data-title-en="Uploading pictures">
+    <div data-lang="ar">
+        <h1>رفع الصور</h1>
+        <p class="lead-text">الصور بتنحفظ بمجلد <code>uploads</code> خارج المشروعين (الويب والـ API بيشاركوه)، وبتنفحص قبل الحفظ.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Uploading pictures</h1>
+        <p class="lead-text">Pictures are saved in an <code>uploads</code> folder outside both projects (the web app and the API share it), and they are checked before saving.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الفحص:</span><span data-lang="en">The check:</span> <span class="path">AppStarter.Application/Common/ImageFileValidator.cs</span></div>
+    <textarea class="code" data-code="csharp">
+// The extension alone proves nothing: anyone can rename "virus.exe" to "photo.jpg".
+// So we also read the first bytes of the file ("magic bytes").
+public static string? Validate(string fileName, long length, Stream content)
+{
+    if (length == 0)
+        return "The file is empty.";
+
+    if (length > MaxSizeInBytes)
+        return $"The file is larger than {MaxSizeInBytes / 1024 / 1024} MB.";
+
+    // ... then the first bytes are compared with the real signature of PNG / JPG / GIF / WEBP
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">الحفظ:</span><span data-lang="en">Saving:</span> <span class="path">AppStarter.Infrastructure/Storage/FileStorage.cs</span></div>
+    <textarea class="code" data-code="csharp">
+// Never use the name the user sent: a random name can't be guessed and can't overwrite anything.
+var fileName = $"{Guid.NewGuid():N}{Path.GetExtension(file.FileName).ToLowerInvariant()}";
+...
+return $"{UploadPaths.RequestPath}/{folder}/{fileName}";   // e.g. /uploads/banners/9eb1c2.png
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>مسار الصورة جاي من النموذج، فبنتأكد إنه ملف حقيقي بمجلد البانرات: <code>UploadPaths.IsInFolder</code> (<span class="path">Domain/Constants/UploadPaths.cs</span>).</li>
+            <li>المجلد بيتحدد بـ <code>FileStorage:RootPath</code>، وفاضي بالتطوير يعني مجلد <code>uploads</code> جنب المشاريع.</li>
+            <li>مكوّن رفع الصورة بالنافذة: <span class="path">Views/Shared/_ImageInput.cshtml</span>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>The picture path comes from the form, so we check it is a real file in the banners folder: <code>UploadPaths.IsInFolder</code> (<span class="path">Domain/Constants/UploadPaths.cs</span>).</li>
+            <li>The folder is <code>FileStorage:RootPath</code>; empty in development means an <code>uploads</code> folder next to the projects.</li>
+            <li>The picture input in the modal: <span class="path">Views/Shared/_ImageInput.cshtml</span>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="email-sms" data-group="screens" data-part="3" data-title-ar="الإيميل والـ SMS ونسيت كلمة السر" data-title-en="Email, SMS and forgot password">
+    <div data-lang="ar">
+        <h1>الإيميل والـ SMS ونسيت كلمة السر</h1>
+        <p class="lead-text">الكود اللي بيبعت ما بيعرف <strong>كيف</strong>: بالتطوير الرسالة بتنكتب بالـ Console، وعلى السيرفر بتنبعت فعلاً.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Email, SMS and forgot password</h1>
+        <p class="lead-text">The code that sends never knows <strong>how</strong>: in development the message is written to the console; on the server it is really sent.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Infrastructure/Notifications/NotificationSenders.cs</span></div>
+    <textarea class="code" data-code="csharp">
+// A real SMTP server only when one is configured; otherwise emails go to the log.
+if (string.IsNullOrWhiteSpace(section["Host"]))
+    services.AddScoped<IEmailSender, LogEmailSender>();
+else
+    services.AddScoped<IEmailSender, SmtpEmailSender>();
+
+services.AddScoped<ISmsSender, LogSmsSender>();
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>بالتطوير دوّر بالـ Console على <code>[DEV EMAIL]</code> أو <code>[DEV SMS]</code>: فيها الرابط أو الكود.</li>
+            <li>نسيت كلمة السر بالويب: رابط بالإيميل (<span class="path">Web/Controllers/AccountController.cs</span>). بالـ API: كود من 6 أرقام بالإيميل أو SMS.</li>
+            <li>كلمة سر الإيميل سر: <code>dotnet user-secrets set "Email:Password" "..."</code>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>In development look in the console for <code>[DEV EMAIL]</code> or <code>[DEV SMS]</code>: the link or the code is there.</li>
+            <li>Forgot password in the web app: a link by email (<span class="path">Web/Controllers/AccountController.cs</span>). In the API: a 6-digit code by email or SMS.</li>
+            <li>The email password is a secret: <code>dotnet user-secrets set "Email:Password" "..."</code>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="quick-topics" data-part="3" data-title-ar="نقاط سريعة" data-title-en="Quick topics">
+    <div data-lang="ar">
+        <h1>نقاط سريعة: AjaxOnly وLogging وRate limiting</h1>
+    </div>
+    <div data-lang="en">
+        <h1>Quick topics: AjaxOnly, logging, rate limiting</h1>
+    </div>
+    <div data-lang="ar"><h2>[AjaxOnly]</h2><p>بيتأكد إن الطلب جاي من AJAX (هيدر <code>X-Requested-With</code>). إذا لا، بيرجّعك للصفحة السابقة. <strong>مش حماية أمنية:</strong> أي حد بيقدر يبعت الهيدر. الحماية هي <code>[Authorize]</code>.</p></div>
+    <div data-lang="en"><h2>[AjaxOnly]</h2><p>It checks the request comes from AJAX (the <code>X-Requested-With</code> header); otherwise it sends you back to the previous page. <strong>It is not security:</strong> anyone can send that header. The protection is <code>[Authorize]</code>.</p></div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/Filters/AjaxOnlyAttribute.cs</span></div>
+    <textarea class="code" data-code="csharp">
+var isAjax = context.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+if (!isAjax)
+{
+    // back to the page the request came from, with an error message
+    context.Result = new RedirectResult(referer);
+}
+    </textarea>
+    <div data-lang="ar"><h2>Logging</h2><p>Serilog بيكتب بالـ Console وبملف يومي بمجلد <code>Logs</code> (مستثنى من Git). الـ Services بتكتب <code>_logger.LogError(ex, ...)</code> داخل <code>catch</code>.</p></div>
+    <div data-lang="en"><h2>Logging</h2><p>Serilog writes to the console and to a daily file in the <code>Logs</code> folder (kept out of Git). Services write <code>_logger.LogError(ex, ...)</code> inside <code>catch</code>.</p></div>
+    <div class="guide-where"><span data-lang="ar">الإعداد:</span><span data-lang="en">Setup:</span> <span class="path">AppStarter.Web/Program.cs</span></div>
+    <textarea class="code" data-code="csharp">
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Warning()
+    .MinimumLevel.Override("AppStarter", LogEventLevel.Information)
+    .WriteTo.Console()
+    .WriteTo.File(path: Path.Combine(Directory.GetCurrentDirectory(), "Logs", "log-.txt"),
+                  rollingInterval: RollingInterval.Day, retainedFileCountLimit: 30)
+    .CreateLogger();
+    </textarea>
+    <div data-lang="ar"><h2>Rate limiting</h2><p>حماية من تخمين كلمات السر: <strong>10 طلبات بالدقيقة لكل IP</strong> على الدخول ونسيت كلمة السر، والطلب الحادي عشر بياخد <code>429</code>. بالـ API نفس الفكرة على <code>/api/auth</code> (<span class="path">Api/Common/ApiSetup.cs</span>).</p></div>
+    <div data-lang="en"><h2>Rate limiting</h2><p>Protection against password guessing: <strong>10 requests per minute per IP</strong> on sign in and forgot password; the eleventh gets <code>429</code>. The API does the same on <code>/api/auth</code> (<span class="path">Api/Common/ApiSetup.cs</span>).</p></div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/RateLimiting/RateLimitSetup.cs</span></div>
+    <textarea class="code" data-code="csharp">
+options.AddPolicy(RateLimitPolicies.Auth, httpContext =>
+    RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 10,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0,
+        }));
+
+// On the action:  [EnableRateLimiting(RateLimitPolicies.Auth)]
+    </textarea>
+</section>
+
+<section class="guide-topic" id="task-3" data-part="3" data-task data-title-ar="التكليف 3: تكملة المنتجات" data-title-en="Task 3: Finish the products">
+    <div data-lang="ar">
+        <span class="guide-task-badge">التكليف 3</span>
+        <h1>تكملة المنتجات</h1>
+        <p class="lead-text">بتجمع مواضيع الجزء 3 بميزة وحدة.</p>
+        <ol class="guide-steps">
+            <li><strong>صورة للمنتج</strong> (اختيارية) بنفس طريقة صورة البانر: الفحص، المجلد، المسار.</li>
+            <li><strong>إعداد جديد</strong> <code>Store.Currency</code> بـ <code>SiteSettingKeys</code>، وبيظهر بجانب السعر بالجدول.</li>
+            <li><strong>دور "مدير مخزون"</strong> صلاحياته <code>Products.*</code> فقط. اعمل مستخدم بهالدور: شو بيشوف؟ شو بينرفض؟</li>
+            <li><strong>ترجمة كاملة:</strong> جرّب كل شاشات التصنيفات والمنتجات بالعربي: الاتجاه، النصوص، رسائل الأخطاء.</li>
+        </ol>
+        <div class="guide-tip"><p><strong>التسليم:</strong> فرع <code>feature/products-extras</code> وPull Request.</p></div>
+    </div>
+    <div data-lang="en">
+        <span class="guide-task-badge">Task 3</span>
+        <h1>Finish the products</h1>
+        <p class="lead-text">It brings the part 3 topics together in one feature.</p>
+        <ol class="guide-steps">
+            <li><strong>A product picture</strong> (optional), the same way as the banner picture: the check, the folder, the path.</li>
+            <li><strong>A new setting</strong> <code>Store.Currency</code> in <code>SiteSettingKeys</code>, shown next to the price in the table.</li>
+            <li><strong>An "inventory manager" role</strong> with <code>Products.*</code> only. Create a user in it: what does it see, what is refused?</li>
+            <li><strong>Full translation:</strong> try every categories and products screen in Arabic: direction, texts, error messages.</li>
+        </ol>
+        <div class="guide-tip"><p><strong>Delivery:</strong> branch <code>feature/products-extras</code> and a Pull Request.</p></div>
+    </div>
+</section>
+
+<!-- ============================== PART 4 ============================== -->
+
+<section class="guide-topic" id="api-rest" data-group="api" data-part="4" data-title-ar="REST: الطلب والجواب" data-title-en="REST: request and answer">
+    <div data-lang="ar">
+        <h1>REST: الطلب والجواب</h1>
+        <p class="lead-text">الـ API هو Thin Controller فوق <strong>نفس الـ Service</strong> اللي بتخدم لوحة التحكم. الرابط بيسمّي الشي، الـ Verb بيقول شو تعمل، والكود بيقول كيف صار.</p>
+        <table class="table">
+            <thead><tr><th>الطلب</th><th>المعنى</th><th>النجاح</th><th>الفشل</th></tr></thead>
+            <tbody>
+                <tr><td><code>GET /api/banners</code></td><td>قائمة (بحث وصفحات)</td><td>200</td><td>400</td></tr>
+                <tr><td><code>GET /api/banners/5</code></td><td>واحد</td><td>200</td><td>404</td></tr>
+                <tr><td><code>POST /api/banners</code></td><td>إضافة</td><td>201 + <code>Location</code></td><td>400 / 409</td></tr>
+                <tr><td><code>PUT /api/banners/5</code></td><td>استبدال كامل</td><td>200</td><td>400 / 404 / 409</td></tr>
+                <tr><td><code>PATCH /api/banners/5/status</code></td><td>تغيير حقل واحد</td><td>200</td><td>404</td></tr>
+                <tr><td><code>DELETE /api/banners/5</code></td><td>حذف</td><td>204</td><td>404</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-note"><p><strong>401</strong> = ما عرفتك (بدون Token). <strong>403</strong> = عرفتك وما عندك صلاحية.</p></div>
+    </div>
+    <div data-lang="en">
+        <h1>REST: request and answer</h1>
+        <p class="lead-text">The API is a thin controller on top of <strong>the same service</strong> the admin panel uses. The URL names the thing, the verb says what to do, the status code says how it went.</p>
+        <table class="table">
+            <thead><tr><th>Request</th><th>Meaning</th><th>Success</th><th>Failure</th></tr></thead>
+            <tbody>
+                <tr><td><code>GET /api/banners</code></td><td>a list (search, pages)</td><td>200</td><td>400</td></tr>
+                <tr><td><code>GET /api/banners/5</code></td><td>one</td><td>200</td><td>404</td></tr>
+                <tr><td><code>POST /api/banners</code></td><td>create</td><td>201 + <code>Location</code></td><td>400 / 409</td></tr>
+                <tr><td><code>PUT /api/banners/5</code></td><td>replace it all</td><td>200</td><td>400 / 404 / 409</td></tr>
+                <tr><td><code>PATCH /api/banners/5/status</code></td><td>change one field</td><td>200</td><td>404</td></tr>
+                <tr><td><code>DELETE /api/banners/5</code></td><td>delete</td><td>204</td><td>404</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-note"><p><strong>401</strong> = I don't know who you are (no token). <strong>403</strong> = I know you, but you may not do this.</p></div>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Api/Controllers/BannersController.cs</span></div>
+    <textarea class="code" data-code="csharp">
+[HttpPost]
+[Authorize(Policy = Banners.Create)]
+public async Task<IActionResult> Create(BannerRequest input)
+{
+    var result = await _bannersService.CreateAsync(ToDto(0, input));
+    if (!result.Success)
+        return Error(result.Status, result.Message);
+
+    var created = await GetBannerAsync(result.ReturnId);
+
+    // 201 Created + a Location header with the address of the new banner.
+    return CreatedAtRoute("GetBanner", new { id = result.ReturnId }, ApiResponse.Ok(created!));
+}
+    </textarea>
+    <div class="guide-where"><span data-lang="ar">شكل واحد لكل الأجوبة:</span><span data-lang="en">One shape for every answer:</span> <span class="path">AppStarter.Api/Common/ApiResponse.cs</span></div>
+    <textarea class="code" data-code="json">
+{ "success": true,  "data": { "id": 7, "title": "Summer sale" }, "message": "..." }
+{ "success": false, "message": "...", "errors": ["...", "..."] }
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>من <code>OperationResult</code> لكود HTTP: <code>BaseApiController.Error</code> (NotFound ← 404، Conflict ← 409، Unauthorized ← 401، غيره ← 400).</li>
+            <li>للـ API Models خاصة فيه: <span class="path">Api/Models/BannerModels.cs</span> (Request و Response). ما بنرجّع الـ Entity.</li>
+            <li>الزائر بيشوف الفعّال فقط، وغير الفعّال بيرجع 404 (مش 403، عشان ما نأكد إنه موجود).</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>From <code>OperationResult</code> to an HTTP code: <code>BaseApiController.Error</code> (NotFound 404, Conflict 409, Unauthorized 401, anything else 400).</li>
+            <li>The API has its own models: <span class="path">Api/Models/BannerModels.cs</span> (request and response). It never returns the entity.</li>
+            <li>Visitors see active rows only; an inactive one returns 404 (not 403, so we don't confirm it exists).</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="api-jwt" data-group="api" data-part="4" data-title-ar="JWT مقابل Cookie" data-title-en="JWT versus cookie">
+    <div data-lang="ar">
+        <h1>JWT مقابل Cookie</h1>
+        <p class="lead-text">التطبيقات ما عندها Cookie مثل المتصفح، فبتستخدم Token بتبعته مع كل طلب.</p>
+        <table class="table">
+            <thead><tr><th></th><th>لوحة التحكم</th><th>الـ API</th></tr></thead>
+            <tbody>
+                <tr><td>الدخول</td><td>Cookie بعد تسجيل الدخول</td><td><code>POST /api/auth/login</code> بيرجّع <code>accessToken</code> و<code>refreshToken</code></td></tr>
+                <tr><td>الإرسال</td><td>المتصفح بيبعت الكوكي لحاله</td><td><code>Authorization: Bearer &lt;accessToken&gt;</code></td></tr>
+                <tr><td>المدة</td><td>3 ساعات</td><td>access 15 دقيقة، refresh 30 يوم</td></tr>
+                <tr><td>التجديد</td><td>تلقائي مع الاستخدام</td><td><code>POST /api/auth/refresh</code>: زوج جديد والقديم بيتحرق</td></tr>
+                <tr><td>الخروج</td><td>Logout</td><td><code>logout</code> (جهاز) و<code>logout-all</code> (كل الأجهزة)</td></tr>
+                <tr><td>الصلاحيات</td><td colspan="2">نفس <code>PermissionService</code> بالاثنين</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div data-lang="en">
+        <h1>JWT versus cookie</h1>
+        <p class="lead-text">Apps have no cookie like a browser, so they send a token with every request.</p>
+        <table class="table">
+            <thead><tr><th></th><th>Admin panel</th><th>API</th></tr></thead>
+            <tbody>
+                <tr><td>Sign in</td><td>A cookie after signing in</td><td><code>POST /api/auth/login</code> returns an <code>accessToken</code> and a <code>refreshToken</code></td></tr>
+                <tr><td>Sending</td><td>The browser sends the cookie itself</td><td><code>Authorization: Bearer &lt;accessToken&gt;</code></td></tr>
+                <tr><td>Lifetime</td><td>3 hours</td><td>access 15 minutes, refresh 30 days</td></tr>
+                <tr><td>Renewal</td><td>Automatic while in use</td><td><code>POST /api/auth/refresh</code>: a new pair; the old one is used up</td></tr>
+                <tr><td>Sign out</td><td>Logout</td><td><code>logout</code> (one device), <code>logout-all</code> (every device)</td></tr>
+                <tr><td>Permissions</td><td colspan="2">The same <code>PermissionService</code> in both</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="guide-where"><span data-lang="ar">التحقق من الـ Token:</span><span data-lang="en">Checking the token:</span> <span class="path">AppStarter.Api/Common/ApiSetup.cs</span></div>
+    <textarea class="code" data-code="csharp">
+options.TokenValidationParameters = new TokenValidationParameters
+{
+    ValidateIssuer = true,
+    ValidateAudience = true,
+    ValidateIssuerSigningKey = true,
+    ValidateLifetime = true,
+    ClockSkew = TimeSpan.Zero, // an expired token is expired, no grace period
+};
+
+// After the signature is OK: is the user still allowed in? (deactivated, deleted, password changed...)
+options.Events = new JwtBearerEvents { OnTokenValidated = async context => { /* ... */ } };
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>المفتاح السري للـ JWT: <code>dotnet user-secrets set "Jwt:SecretKey" "..."</code> (32 حرف على الأقل).</li>
+            <li>صنع الـ Token: <span class="path">Infrastructure/Auth/JwtTokenFactory.cs</span>. الدخول والتجديد: <span class="path">Infrastructure/Services/Auth/AuthService.cs</span>.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li>The JWT secret key: <code>dotnet user-secrets set "Jwt:SecretKey" "..."</code> (32 characters at least).</li>
+            <li>Making tokens: <span class="path">Infrastructure/Auth/JwtTokenFactory.cs</span>. Sign in and refresh: <span class="path">Infrastructure/Services/Auth/AuthService.cs</span>.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="guide-topic" id="api-tools" data-group="api" data-part="4" data-title-ar="أدوات تجربة الـ API" data-title-en="Tools to try the API">
+    <div data-lang="ar">
+        <h1>أدوات تجربة الـ API</h1>
+        <p class="lead-text">شغّل <code>AppStarter.Web</code> مرة (بيطبّق الـ Migrations)، وبعدين <code>AppStarter.Api</code>.</p>
+        <table class="table">
+            <tbody>
+                <tr><td>Scalar (UI حديثة)</td><td><a href="http://localhost:5200/scalar/v1" target="_blank" rel="noopener">http://localhost:5200/scalar/v1</a></td></tr>
+                <tr><td>Swagger (الكلاسيكية)</td><td><a href="http://localhost:5200/swagger" target="_blank" rel="noopener">http://localhost:5200/swagger</a></td></tr>
+                <tr><td>فحص الصحة</td><td><a href="http://localhost:5200/health" target="_blank" rel="noopener">http://localhost:5200/health</a></td></tr>
+                <tr><td>طلبات جاهزة</td><td><span class="path">AppStarter.Api/Http/AppStarter.Api.http</span></td></tr>
+            </tbody>
+        </table>
+        <p>ملف <code>.http</code>: افتحه بـ Visual Studio واضغط "Send request" فوق أي طلب. الـ Token بيتحفظ من جواب الدخول وبيستخدم بالطلبات اللي بعده.</p>
+    </div>
+    <div data-lang="en">
+        <h1>Tools to try the API</h1>
+        <p class="lead-text">Run <code>AppStarter.Web</code> once (it applies the migrations), then <code>AppStarter.Api</code>.</p>
+        <table class="table">
+            <tbody>
+                <tr><td>Scalar (modern)</td><td><a href="http://localhost:5200/scalar/v1" target="_blank" rel="noopener">http://localhost:5200/scalar/v1</a></td></tr>
+                <tr><td>Swagger (classic)</td><td><a href="http://localhost:5200/swagger" target="_blank" rel="noopener">http://localhost:5200/swagger</a></td></tr>
+                <tr><td>Health check</td><td><a href="http://localhost:5200/health" target="_blank" rel="noopener">http://localhost:5200/health</a></td></tr>
+                <tr><td>Ready requests</td><td><span class="path">AppStarter.Api/Http/AppStarter.Api.http</span></td></tr>
+            </tbody>
+        </table>
+        <p>The <code>.http</code> file: open it in Visual Studio and press "Send request" above any request. The token is taken from the sign-in answer and used by the next requests.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">من الملف:</span><span data-lang="en">From the file:</span> <span class="path">AppStarter.Api/Http/AppStarter.Api.http</span></div>
+    <textarea class="code" data-code="http" data-label="HTTP">
+### 2. Sign in. The answer has an accessToken (15 minutes) and a refreshToken (30 days)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "{{email}}",
+  "password": "{{password}}"
+}
+
+# The next requests read the tokens from the answer of "login" above (run it first).
+@accessToken = {{login.response.body.$.data.accessToken}}
+@refreshToken = {{login.response.body.$.data.refreshToken}}
+
+### 3. Who am I? (needs the access token: "Authorization: Bearer ...")
+GET {{host}}/api/account/me
+Authorization: Bearer {{accessToken}}
+    </textarea>
+</section>
+
+<section class="guide-topic" id="tests-why" data-group="tests" data-part="4" data-title-ar="الاختبارات: ليش وأنواعها" data-title-en="Tests: why, and the three kinds">
+    <div data-lang="ar">
+        <h1>الاختبارات: ليش وأنواعها</h1>
+        <p class="lead-text">الاختبار برنامج صغير بينفّذ جزء من كودك وبيتأكد من النتيجة. إذا خرّبت شي بعدين، الاختبار بيقلك قبل ما المستخدم يقلك.</p>
+        <h2>ليش؟</h2>
+        <ol class="guide-steps">
+            <li>بيثبت إن القاعدة شغالة (مثلاً: مسار صورة غلط لازم ينرفض).</li>
+            <li>لما تعدّل الكود بعدين، بتعرف فوراً إذا كسرت شي كان شغال.</li>
+            <li>بيوثّق القواعد: الاختبار بيحكي شو لازم يصير.</li>
+            <li>بيوفّر وقت: تشغيل دقيقة بدل ما تجرّب كل شاشة بإيدك.</li>
+        </ol>
+        <h2>ثلاثة أنواع</h2>
+        <table class="table">
+            <thead><tr><th>النوع</th><th>بيختبر</th><th>المجلد</th><th>السرعة</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Unit</strong></td><td>دالة صرف بدون قاعدة بيانات</td><td><span class="path">AppStarter.Tests/Unit</span></td><td>ميلي ثانية</td></tr>
+                <tr><td><strong>Service</strong></td><td>الـ Service الحقيقية على قاعدة بالذاكرة</td><td><span class="path">AppStarter.Tests/Services</span></td><td>سريع</td></tr>
+                <tr><td><strong>API</strong></td><td>الـ API كامل: HTTP والصلاحيات</td><td><span class="path">AppStarter.Tests/Api</span></td><td>أبطأ شوي</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-tip"><p>اختبر كل شي بأرخص نوع بيثبته: قاعدة عمل ← Service. كود HTTP وصلاحية ← API.</p></div>
+    </div>
+    <div data-lang="en">
+        <h1>Tests: why, and the three kinds</h1>
+        <p class="lead-text">A test is a small program that runs part of your code and checks the result. If you break something later, the test tells you before a user does.</p>
+        <h2>Why?</h2>
+        <ol class="guide-steps">
+            <li>It proves a rule works (for example: a wrong picture path must be refused).</li>
+            <li>When you change the code later, you know at once if you broke something that worked.</li>
+            <li>It documents the rules: the test says what must happen.</li>
+            <li>It saves time: one minute of running instead of trying every screen by hand.</li>
+        </ol>
+        <h2>Three kinds</h2>
+        <table class="table">
+            <thead><tr><th>Kind</th><th>Tests</th><th>Folder</th><th>Speed</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Unit</strong></td><td>a pure function, no database</td><td><span class="path">AppStarter.Tests/Unit</span></td><td>milliseconds</td></tr>
+                <tr><td><strong>Service</strong></td><td>the real service on an in-memory database</td><td><span class="path">AppStarter.Tests/Services</span></td><td>fast</td></tr>
+                <tr><td><strong>API</strong></td><td>the whole API: HTTP and permissions</td><td><span class="path">AppStarter.Tests/Api</span></td><td>a bit slower</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-tip"><p>Test everything with the cheapest kind that proves it: a business rule with a service test, an HTTP code or a permission with an API test.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="tests-examples" data-group="tests" data-part="4" data-title-ar="أمثلة الاختبارات من المشروع" data-title-en="Test examples from the project">
+    <div data-lang="ar">
+        <h1>أمثلة الاختبارات من المشروع</h1>
+        <p class="lead-text">كل اختبار 3 أجزاء: <strong>Arrange</strong> (جهّز)، <strong>Act</strong> (نفّذ)، <strong>Assert</strong> (تأكد). اسم الاختبار جملة: <code>الشي_الحالة_النتيجة</code>.</p>
+        <h2>1. Unit: دالة صرف</h2>
+    </div>
+    <div data-lang="en">
+        <h1>Test examples from the project</h1>
+        <p class="lead-text">Every test has 3 parts: <strong>Arrange</strong> (prepare), <strong>Act</strong> (run), <strong>Assert</strong> (check). The test name is a sentence: <code>Thing_Situation_Result</code>.</p>
+        <h2>1. Unit: a pure function</h2>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Tests/Unit/ContactIdentifierTests.cs</span></div>
+    <textarea class="code" data-code="csharp">
+[Theory]                                   // the same test with several values
+[InlineData("ali@example.com", "ali@example.com")]
+[InlineData("  Ali@Example.COM  ", "ali@example.com")]   // trimmed and lower-cased
+public void Parse_ValidEmail_ReturnsEmail(string input, string expected)
+{
+    var (kind, value) = ContactIdentifier.Parse(input);          // Act
+
+    Assert.Equal(ContactKind.Email, kind);                       // Assert
+    Assert.Equal(expected, value);
+}
+    </textarea>
+    <div data-lang="ar"><h2>2. Service: الـ Service الحقيقية</h2><p><span class="path">Tests/Helpers/TestServices.cs</span> بيبني الـ Services الحقيقية على قاعدة SQLite بالذاكرة، وكل اختبار بيبدأ بقاعدة فاضية.</p></div>
+    <div data-lang="en"><h2>2. Service: the real service</h2><p><span class="path">Tests/Helpers/TestServices.cs</span> builds the real services on an in-memory SQLite database; every test starts with an empty one.</p></div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Tests/Services/BannersServiceTests.cs</span></div>
+    <textarea class="code" data-code="csharp">
+[Theory]
+[InlineData("/uploads/banners/../secret.png")]       // climbs out of the folder
+[InlineData("/uploads/user_profile_photos/a.png")]   // somebody else's folder
+[InlineData("https://evil.com/a.png")]               // another website
+[InlineData("")]                                     // a banner must have an image
+public async Task Create_ImagePathThatIsNotAFileInTheBannersFolder_IsRefused(string image)
+{
+    using var scope = _app.NewScope();
+
+    var result = await scope.ServiceProvider.GetRequiredService<IBannersService>().CreateAsync(NewBanner(image: image));
+
+    Assert.False(result.Success);
+    Assert.Equal(OperationStatus.Failed, result.Status);
+    Assert.Empty(await _app.WithDbAsync(db => Task.FromResult(db.Banners.ToList())));
+}
+    </textarea>
+    <div data-lang="ar"><h2>3. API: الطلب الحقيقي</h2><p><span class="path">Tests/Api/ApiFactory.cs</span> بيشغّل الـ API الحقيقي داخل الاختبار، وبتكلمه بـ <code>HttpClient</code> مثل أي تطبيق.</p></div>
+    <div data-lang="en"><h2>3. API: the real request</h2><p><span class="path">Tests/Api/ApiFactory.cs</span> starts the real API inside the test; you talk to it with an <code>HttpClient</code> like any app.</p></div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Tests/Api/BannersApiTests.cs</span></div>
+    <textarea class="code" data-code="csharp">
+[Fact]
+public async Task Create_WithoutSigningIn_Is401()
+{
+    var reply = await factory.NewClient().SendJsonAsync(HttpMethod.Post, "/api/banners",
+        new { title = Title(), imagePath = "/uploads/banners/a.png" });
+
+    Assert.Equal(HttpStatusCode.Unauthorized, reply.Status);
+}
+
+[Fact]
+public async Task Create_SignedInButWithoutThePermission_Is403()
+{
+    var (user, _, _) = await factory.RegisteredUserAsync();
+
+    var reply = await user.SendJsonAsync(HttpMethod.Post, "/api/banners",
+        new { title = Title(), imagePath = "/uploads/banners/a.png" });
+
+    Assert.Equal(HttpStatusCode.Forbidden, reply.Status);
+    Assert.False(reply.Success);
+}
+    </textarea>
+</section>
+
+<section class="guide-topic" id="tests-run" data-group="tests" data-part="4" data-title-ar="شغّل، اكسر الكود، واكتب اختباراتك" data-title-en="Run, break the code, write your own">
+    <div data-lang="ar">
+        <h1>شغّل، اكسر الكود، واكتب اختباراتك</h1>
+        <h2>التشغيل</h2>
+    </div>
+    <div data-lang="en">
+        <h1>Run, break the code, write your own</h1>
+        <h2>Running</h2>
+    </div>
+    <textarea class="code" data-code="powershell">
+dotnet test AppStarter.Tests
+    </textarea>
+    <div data-lang="ar">
+        <p>أو بـ Visual Studio: <strong>Test Explorer</strong> ← Run All. الأخضر = نجح، الأحمر = فشل: افتحه وشوف <code>Expected</code> و<code>Actual</code>.</p>
+        <h2>اكسر الكود عمداً (أهم تجربة)</h2>
+        <ol class="guide-steps">
+            <li>افتح <span class="path">Infrastructure/Services/Banners/BannersService.cs</span> وعلّق سطر فحص مسار الصورة بـ <code>CreateAsync</code>.</li>
+            <li>شغّل الاختبارات: اختبار <code>Create_ImagePathThatIsNotAFileInTheBannersFolder_IsRefused</code> لازم يصير أحمر.</li>
+            <li>رجّع السطر وشغّل: أخضر. هيك تأكدت إن الاختبار بيحرس شي فعلاً.</li>
+        </ol>
+        <h2>اختبارات لميزتك الجديدة</h2>
+        <ol class="guide-steps">
+            <li>ملف جديد مثل <span class="path">Tests/Services/CategoriesServiceTests.cs</span>، وسجّل خدمتك بـ <span class="path">Tests/Helpers/TestServices.cs</span>.</li>
+            <li>انسخ شكل <code>BannersServiceTests</code>: كل اختبار <code>[Fact]</code> باسم جملة.</li>
+            <li>اختبر المسار الناجح، وبعدها كل قاعدة بالنجاح والفشل (الاسم المكرر ← <code>Conflict</code>).</li>
+            <li>للـ API: <span class="path">Tests/Api/CategoriesApiTests.cs</span>: كل Verb، و401 و403 و409 و400.</li>
+            <li>اكسر الكود مرة وتأكد إن اختبار بيفشل.</li>
+        </ol>
+        <div class="guide-warn"><p>ما تفحص نص رسالة الخطأ (بيتغير مع اللغة). افحص <code>Status</code> أو كود HTTP.</p></div>
+    </div>
+    <div data-lang="en">
+        <p>Or in Visual Studio: <strong>Test Explorer</strong>, Run All. Green = passed, red = failed: open it and read <code>Expected</code> and <code>Actual</code>.</p>
+        <h2>Break the code on purpose (the most useful exercise)</h2>
+        <ol class="guide-steps">
+            <li>Open <span class="path">Infrastructure/Services/Banners/BannersService.cs</span> and comment out the picture path check in <code>CreateAsync</code>.</li>
+            <li>Run the tests: <code>Create_ImagePathThatIsNotAFileInTheBannersFolder_IsRefused</code> must turn red.</li>
+            <li>Put the line back and run again: green. Now you know the test really guards something.</li>
+        </ol>
+        <h2>Tests for your new feature</h2>
+        <ol class="guide-steps">
+            <li>A new file such as <span class="path">Tests/Services/CategoriesServiceTests.cs</span>, and register your service in <span class="path">Tests/Helpers/TestServices.cs</span>.</li>
+            <li>Copy the shape of <code>BannersServiceTests</code>: every test a <code>[Fact]</code> named as a sentence.</li>
+            <li>Test the happy path, then every rule for success and failure (a duplicate name returns <code>Conflict</code>).</li>
+            <li>For the API: <span class="path">Tests/Api/CategoriesApiTests.cs</span>: every verb, plus 401, 403, 409 and 400.</li>
+            <li>Break the code once and check a test fails.</li>
+        </ol>
+        <div class="guide-warn"><p>Do not check the text of an error message (it changes with the language). Check the <code>Status</code> or the HTTP code.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="task-4" data-part="4" data-task data-title-ar="التكليف 4: API واختبارات" data-title-en="Task 4: API and tests">
+    <div data-lang="ar">
+        <span class="guide-task-badge">التكليف 4</span>
+        <h1>API واختبارات للتصنيفات والمنتجات</h1>
+        <h2>الجزء 1: API</h2>
+        <ul>
+            <li>بنفس نمط <code>BannersController</code>: <code>GET</code> قائمة وواحد، <code>POST</code> (201)، <code>PUT</code>، <code>PATCH /status</code>، <code>DELETE</code> (204).</li>
+            <li>الزائر بيشوف الفعّال فقط. المنتجات: الفعّالة اللي تصنيفها فعّال. <code>includeInactive=true</code> بتحتاج <code>*.View</code>.</li>
+            <li>المنتج بيرجع <code>categoryId</code> و<code>categoryName</code>. الأكواد: 401، 403، 404، 409، 400.</li>
+            <li>أضف الطلبات لملف <code>AppStarter.Api.http</code>.</li>
+        </ul>
+        <h2>الجزء 2: اختبارات (الحد الأدنى)</h2>
+        <ul>
+            <li><strong>التصنيفات:</strong> 6 Service Tests و5 API Tests.</li>
+            <li><strong>المنتجات:</strong> 8 Service Tests (كل قاعدة بالنجاح والفشل) و6 API Tests.</li>
+            <li><code>dotnet test</code> كله أخضر، والقديم كمان. واكسر الكود مرة.</li>
+        </ul>
+        <div class="guide-tip"><p><strong>التسليم:</strong> فرع <code>feature/catalog-api-tests</code> وPull Request.</p></div>
+    </div>
+    <div data-lang="en">
+        <span class="guide-task-badge">Task 4</span>
+        <h1>API and tests for categories and products</h1>
+        <h2>Part 1: API</h2>
+        <ul>
+            <li>The same pattern as <code>BannersController</code>: <code>GET</code> list and one, <code>POST</code> (201), <code>PUT</code>, <code>PATCH /status</code>, <code>DELETE</code> (204).</li>
+            <li>Visitors see active rows only. Products: active ones whose category is active. <code>includeInactive=true</code> needs <code>*.View</code>.</li>
+            <li>A product returns <code>categoryId</code> and <code>categoryName</code>. Codes: 401, 403, 404, 409, 400.</li>
+            <li>Add the requests to <code>AppStarter.Api.http</code>.</li>
+        </ul>
+        <h2>Part 2: tests (the minimum)</h2>
+        <ul>
+            <li><strong>Categories:</strong> 6 service tests and 5 API tests.</li>
+            <li><strong>Products:</strong> 8 service tests (every rule, success and failure) and 6 API tests.</li>
+            <li><code>dotnet test</code> all green, the old tests too. And break the code once.</li>
+        </ul>
+        <div class="guide-tip"><p><strong>Delivery:</strong> branch <code>feature/catalog-api-tests</code> and a Pull Request.</p></div>
+    </div>
+</section>
+
+<!-- ============================== APPENDIX ============================== -->
+
+<section class="guide-topic" id="delivery" data-part="9" data-title-ar="التسليم وقائمة المراجعة" data-title-en="Delivery and review checklist">
+    <div data-lang="ar">
+        <h1>التسليم وقائمة المراجعة</h1>
+        <h2>كل تكليف</h2>
+        <ol class="guide-steps">
+            <li>فرع جديد من <code>main</code> المحدّث: <code>git switch -c feature/categories</code>.</li>
+            <li>commits صغيرة، والرسالة بتحكي شو صار: <code>Categories: entity and migration</code>.</li>
+            <li>Pull Request بعنوان واضح، وبالوصف: شو عملت، وكيف بتجرّبه.</li>
+            <li>ما بتدمج الـ PR بنفسك: المدرّب بيراجع.</li>
+        </ol>
+        <h2>ما بيدخل Git أبداً</h2>
+        <p>الأسرار (كلمات السر، مفتاح الـ JWT)، و<code>bin</code> و<code>obj</code> و<code>Logs</code> و<code>uploads</code>، وإعدادات جهازك. قبل كل commit: <code>git status</code> و<code>git diff --staged</code>.</p>
+        <h2>راجع شغلك قبل الـ PR</h2>
+        <ul>
+            <li>البناء نظيف، و<code>dotnet test AppStarter.Tests</code> أخضر.</li>
+            <li>كل ملف بالـ Layer الصحيحة، والـ Controller هو Thin Controller.</li>
+            <li>كل Action وEndpoint عليه <code>[Authorize]</code> الصحيحة، وجرّبت بدور محدود.</li>
+            <li>الترتيب من Allow-list، والـ Soft Delete، و<code>DateTime.UtcNow</code>.</li>
+            <li>كل نص بملفي الترجمة، وراجعت الشاشة بالعربي.</li>
+        </ul>
+    </div>
+    <div data-lang="en">
+        <h1>Delivery and review checklist</h1>
+        <h2>Every task</h2>
+        <ol class="guide-steps">
+            <li>A new branch from an up-to-date <code>main</code>: <code>git switch -c feature/categories</code>.</li>
+            <li>Small commits whose message says what happened: <code>Categories: entity and migration</code>.</li>
+            <li>A Pull Request with a clear title; the description says what you did and how to try it.</li>
+            <li>Do not merge your own Pull Request: the trainer reviews it.</li>
+        </ol>
+        <h2>Never in Git</h2>
+        <p>Secrets (passwords, the JWT key), <code>bin</code>, <code>obj</code>, <code>Logs</code>, <code>uploads</code>, and your machine's settings. Before every commit: <code>git status</code> and <code>git diff --staged</code>.</p>
+        <h2>Check your work before the Pull Request</h2>
+        <ul>
+            <li>A clean build, and <code>dotnet test AppStarter.Tests</code> green.</li>
+            <li>Every file in the right layer, and a thin controller.</li>
+            <li>Every action and endpoint has the right <code>[Authorize]</code>, tried with a limited role.</li>
+            <li>Sorting from an allow-list, soft delete, <code>DateTime.UtcNow</code>.</li>
+            <li>Every text in both translation files, and the screen checked in Arabic.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- END TOPICS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="py-4 d-flex flex-lg-column" id="kt_docs_footer">
+            <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+                <div class="text-dark order-2 order-md-1">
+                    <span class="text-muted fw-bold me-1">AppStarter</span>
+                    <span data-lang="ar">دليل التعلّم</span><span data-lang="en">Learning guide</span>
+                </div>
+                <div class="text-muted order-1 order-md-2">Eng. Mahmoud Murtaja</div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script src="../assets/plugins/global/plugins.bundle.js"></script>
+<script src="../assets/plugins/custom/prismjs/prismjs.bundle.js"></script>
+<script src="../assets/js/scripts.bundle.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

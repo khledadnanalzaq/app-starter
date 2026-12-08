@@ -1,0 +1,573 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>You do not have permission to open this page.</value>
+  </data>
+  <data name="AccountLockedOut" xml:space="preserve">
+    <value>Too many failed attempts. Please try again in a few minutes.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="ActivatedSuccessfully" xml:space="preserve">
+    <value>Activated successfully</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="ActiveBanners" xml:space="preserve">
+    <value>Active banners</value>
+  </data>
+  <data name="AddNewBanner" xml:space="preserve">
+    <value>Add New Banner</value>
+  </data>
+  <data name="AddNewRole" xml:space="preserve">
+    <value>Add New Role</value>
+  </data>
+  <data name="AddNewUser" xml:space="preserve">
+    <value>Add New User</value>
+  </data>
+  <data name="AdminPanel" xml:space="preserve">
+    <value>Admin panel</value>
+  </data>
+  <data name="AllowedImageTypes" xml:space="preserve">
+    <value>Allowed types: png, jpg, jpeg, gif, webp (max 5 MB).</value>
+  </data>
+  <data name="AppUsers" xml:space="preserve">
+    <value>App users</value>
+  </data>
+  <data name="BackToSignIn" xml:space="preserve">
+    <value>Back to sign in</value>
+  </data>
+  <data name="BannerImage" xml:space="preserve">
+    <value>Banner Image</value>
+  </data>
+  <data name="Banners" xml:space="preserve">
+    <value>Banners</value>
+  </data>
+  <data name="CancelImage" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CannotDeleteLastUser" xml:space="preserve">
+    <value>Cannot delete the last user in the system</value>
+  </data>
+  <data name="CannotDeleteRole" xml:space="preserve">
+    <value>Cannot delete this role</value>
+  </data>
+  <data name="CannotDeleteRoleAssignedToUsers" xml:space="preserve">
+    <value>The role cannot be deleted because it is assigned to users. Please remove the role from all users first</value>
+  </data>
+  <data name="CannotDeleteYourself" xml:space="preserve">
+    <value>You cannot delete your own account</value>
+  </data>
+  <data name="CannotModifyRole" xml:space="preserve">
+    <value>Cannot modify this role</value>
+  </data>
+  <data name="ChangeImage" xml:space="preserve">
+    <value>Change image</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="ChooseImage" xml:space="preserve">
+    <value>Choose image</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ComingSoon" xml:space="preserve">
+    <value>Coming soon</value>
+  </data>
+  <data name="ComingSoonText" xml:space="preserve">
+    <value>We are working on something great. Please check back soon.</value>
+  </data>
+  <data name="ComparePassword" xml:space="preserve">
+    <value>Password mismatch</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="DashboardSubtitle" xml:space="preserve">
+    <value>Here is a quick look at your system today.</value>
+  </data>
+  <data name="DashboardWelcomeText" xml:space="preserve">
+    <value>Use the menu on the side to manage your system.</value>
+  </data>
+  <data name="DashboardWelcomeTitle" xml:space="preserve">
+    <value>Everything is ready</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="DeactivatedSuccessfully" xml:space="preserve">
+    <value>Deactivated successfully</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="EditBanner" xml:space="preserve">
+    <value>Edit Banner</value>
+  </data>
+  <data name="EditRole" xml:space="preserve">
+    <value>Edit Role</value>
+  </data>
+  <data name="EditUser" xml:space="preserve">
+    <value>Edit User</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EmailAlreadyRegistered" xml:space="preserve">
+    <value>This email is already registered.</value>
+  </data>
+  <data name="EmptyInput" xml:space="preserve">
+    <value>The input cannot be empty</value>
+  </data>
+  <data name="ErrorOccured" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>An error occurred while processing the operation. Please try again later</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="Forbidden" xml:space="preserve">
+    <value>You do not have permission to do this.</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="ForgotPasswordSubtitle" xml:space="preserve">
+    <value>Enter your email and we will send you a link to set a new password.</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="GoToHomepage" xml:space="preserve">
+    <value>Go to the home page</value>
+  </data>
+  <data name="Hello" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="HomePage" xml:space="preserve">
+    <value>Home Page</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Identity_PasswordMismatch" xml:space="preserve">
+    <value>The current password is not correct.</value>
+  </data>
+  <data name="Identity_PasswordRequiresDigit" xml:space="preserve">
+    <value>The password must have at least one digit (0-9).</value>
+  </data>
+  <data name="Identity_PasswordRequiresLower" xml:space="preserve">
+    <value>The password must have at least one lowercase letter (a-z).</value>
+  </data>
+  <data name="Identity_PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>The password must have at least one symbol (such as ! or @).</value>
+  </data>
+  <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
+    <value>The password must have at least one uppercase letter (A-Z).</value>
+  </data>
+  <data name="Identity_PasswordTooShort" xml:space="preserve">
+    <value>The password must be at least {0} characters.</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="InvalidCode" xml:space="preserve">
+    <value>The code is not correct or has expired.</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Please enter a valid email address.</value>
+  </data>
+  <data name="InvalidFilePath" xml:space="preserve">
+    <value>The file path is not valid.</value>
+  </data>
+  <data name="InvalidIdentifier" xml:space="preserve">
+    <value>Enter a valid email address or phone number.</value>
+  </data>
+  <data name="InvalidLogin" xml:space="preserve">
+    <value>Invalid user name or password</value>
+  </data>
+  <data name="InvalidPhone" xml:space="preserve">
+    <value>The phone number is not valid.</value>
+  </data>
+  <data name="InvalidRefreshToken" xml:space="preserve">
+    <value>The session has expired. Please sign in again.</value>
+  </data>
+  <data name="InvalidResetLink" xml:space="preserve">
+    <value>This link is not valid or has expired. Please ask for a new one.</value>
+  </data>
+  <data name="InvalidResetToken" xml:space="preserve">
+    <value>This reset request is not valid or has expired. Please start again.</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>The value of {0} is not valid.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="LoginIntro" xml:space="preserve">
+    <value>Sign in to manage users, roles, permissions and content.</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="MyProfile" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="OperationSuccess" xml:space="preserve">
+    <value>Operation completed successfully</value>
+  </data>
+  <data name="PageNotFound" xml:space="preserve">
+    <value>Oops! The page you are looking for does not exist.</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PasswordChanged" xml:space="preserve">
+    <value>Your password has been changed. You can sign in now.</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="PhoneAlreadyRegistered" xml:space="preserve">
+    <value>This phone number is already registered.</value>
+  </data>
+  <data name="PreferredImageSize" xml:space="preserve">
+    <value>Preferred size</value>
+  </data>
+  <data name="RemoveImage" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="RequestFailedCheckConnection" xml:space="preserve">
+    <value>Please wait until the page has fully loaded or check your internet connection.</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>The {0} field is required.</value>
+  </data>
+  <data name="ResetCodeEmailBody" xml:space="preserve">
+    <value>Your password reset code is {0}. It is valid for a few minutes. If you did not ask for it, ignore this message.</value>
+  </data>
+  <data name="ResetCodeEmailSubject" xml:space="preserve">
+    <value>Your password reset code</value>
+  </data>
+  <data name="ResetCodeSentIfExists" xml:space="preserve">
+    <value>If an account exists for this email or phone number, we have sent it a code.</value>
+  </data>
+  <data name="ResetCodeSms" xml:space="preserve">
+    <value>{0} is your password reset code. It is valid for a few minutes.</value>
+  </data>
+  <data name="ResetEmailIgnore" xml:space="preserve">
+    <value>If you did not ask for this, you can ignore this email.</value>
+  </data>
+  <data name="ResetEmailText" xml:space="preserve">
+    <value>We received a request to reset your password. Click the link below to choose a new one. The link is valid for one hour.</value>
+  </data>
+  <data name="ResetLinkSent" xml:space="preserve">
+    <value>If an account with this email exists, we have sent it a link to reset the password. Check your inbox.</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="RoleAlreadyExists" xml:space="preserve">
+    <value>The role already exists</value>
+  </data>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>The role was not found</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SelectGender" xml:space="preserve">
+    <value>Select gender</value>
+  </data>
+  <data name="SelectRole" xml:space="preserve">
+    <value>Select role</value>
+  </data>
+  <data name="SelectStatus" xml:space="preserve">
+    <value>Select status</value>
+  </data>
+  <data name="SelectUserRole" xml:space="preserve">
+    <value>Select a role</value>
+  </data>
+  <data name="SendResetLink" xml:space="preserve">
+    <value>Send the link</value>
+  </data>
+  <data name="SettingHint_Site_Name" xml:space="preserve">
+    <value>My Company</value>
+  </data>
+  <data name="SettingHint_Site_SupportEmail" xml:space="preserve">
+    <value>support@mycompany.com</value>
+  </data>
+  <data name="SettingHint_Site_SupportPhone" xml:space="preserve">
+    <value>+970 59 123 4567</value>
+  </data>
+  <data name="SettingHint_Social_Facebook" xml:space="preserve">
+    <value>https://facebook.com/mycompany</value>
+  </data>
+  <data name="SettingHint_Social_Instagram" xml:space="preserve">
+    <value>https://instagram.com/mycompany</value>
+  </data>
+  <data name="SettingHint_Social_X" xml:space="preserve">
+    <value>https://x.com/mycompany</value>
+  </data>
+  <data name="Setting_Site_Name" xml:space="preserve">
+    <value>Site name</value>
+  </data>
+  <data name="Setting_Site_SupportEmail" xml:space="preserve">
+    <value>Support email</value>
+  </data>
+  <data name="Setting_Site_SupportPhone" xml:space="preserve">
+    <value>Support phone</value>
+  </data>
+  <data name="Setting_Social_Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="Setting_Social_Instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="Setting_Social_X" xml:space="preserve">
+    <value>X (Twitter)</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsGroup_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsGroup_Social" xml:space="preserve">
+    <value>Social media</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="SignInSubtitle" xml:space="preserve">
+    <value>Sign in to continue.</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="SiteSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="StaffUsers" xml:space="preserve">
+    <value>Staff users</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StringLengthValidation" xml:space="preserve">
+    <value>{0} must be between {2} and {1} characters long</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="TooManyRequests" xml:space="preserve">
+    <value>Too many requests. Please wait a minute and try again.</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>You are not authorized to do this.</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Unexpected error</value>
+  </data>
+  <data name="UnexpectedErrorMessage" xml:space="preserve">
+    <value>An unexpected error occurred. Please try again later.</value>
+  </data>
+  <data name="UserManagement" xml:space="preserve">
+    <value>User Management</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>User name</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="UserRole" xml:space="preserve">
+    <value>User role</value>
+  </data>
+  <data name="UserRoles" xml:space="preserve">
+    <value>User Roles</value>
+  </data>
+  <data name="UsernameAlreadyTaken" xml:space="preserve">
+    <value>User name is already taken</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="UsersPermissions" xml:space="preserve">
+    <value>Users Permissions</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="WelcomeToAdminPanel" xml:space="preserve">
+    <value>Welcome to the admin panel</value>
+  </data>
+  <data name="LearningGuide" xml:space="preserve">
+    <value>Learning guide</value>
+  </data>
+</root>

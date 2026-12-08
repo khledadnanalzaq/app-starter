@@ -1,0 +1,20 @@
+@using AppStarter.Application.Services.SiteSettings
+@using AppStarter.Domain.Constants
+@inject ISiteSettingsService SiteSettings
+@{
+    // Example of reading a setting in a view: the site name comes from the Settings screen.
+    var siteName = await SiteSettings.GetAsync(SiteSettingKeys.SiteName);
+}
+<!--begin::Footer-->
+<div class="footer py-4 d-flex flex-lg-column" id="kt_footer">
+	<div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between">
+		<div class="text-gray-700 order-2 order-md-1">
+			<span class="text-gray-600 fw-bolder">@siteName</span>
+			<span class="text-muted fw-bold ms-1">&copy; @DateTime.UtcNow.Year</span>
+		</div>
+		<div class="text-muted fs-7 order-1 order-md-2">
+			Starter template by Eng. Mahmoud Murtaja
+		</div>
+	</div>
+</div>
+<!--end::Footer-->

@@ -1,0 +1,58 @@
+@model AppStarter.Application.Dtos.Dashboard.DashboardDto
+@using AppStarter.Domain.Constants
+@using AppStarter.Web.Extensions
+@{
+    ViewData["Title"] = Global.Dashboard;
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+
+    // One small card per number. A new module adds one line here (and its number in DashboardService).
+    var cards = new[]
+    {
+        new { Title = Global.StaffUsers, Value = Model.StaffCount,         Icon = "communication/com014", Color = "primary", Url = "Admin/User/Index",   Permission = PermissionNames.Users.View },
+        new { Title = Global.AppUsers, Value = Model.EndUsersCount,      Icon = "communication/com006", Color = "info",    Url = "",                   Permission = PermissionNames.Users.View },
+        new { Title = Global.Roles, Value = Model.RolesCount,         Icon = "general/gen047",       Color = "warning", Url = "Admin/Role/Index",   Permission = PermissionNames.UserRoles.View },
+        new { Title = Global.ActiveBanners, Value = Model.ActiveBannersCount, Icon = "files/fil012",       Color = "success", Url = "Admin/Banner/Index", Permission = PermissionNames.Banners.View },
+    };
+}
+
+<div class="row g-5 g-xl-8">
+    <!--begin::Welcome-->
+    <div class="col-12">
+        <div class="card card-flush bgi-no-repeat bgi-size-cover bgi-position-x-end" style="background-image:url('assets/media/svg/shapes/top-green.png')">
+            <div class="card-body py-10">
+                <h2 class="text-white fw-bolder fs-2x mb-2">@Global.Hello@(LocalizationSetup.IsRightToLeft ? "،" : ",") <span id="user-full-name-dashboard">@Model.UserFullName</span></h2>
+                <div class="text-white opacity-75 fs-5">@Global.DashboardSubtitle</div>
+            </div>
+        </div>
+    </div>
+    <!--end::Welcome-->
+
+    @foreach (var card in cards.Where(c => userPermissions.Contains(c.Permission)))
+    {
+        <div class="col-sm-6 col-xl-3">
+            <a href="@(string.IsNullOrEmpty(card.Url) ? "javascript:;" : card.Url)" class="card card-flush h-100 hoverable">
+                <div class="card-body d-flex align-items-center">
+                    <div class="symbol symbol-50px me-5">
+                        <span class="symbol-label bg-light-@card.Color">
+                            @Html.DuotuneIcon(card.Icon, $"svg-icon-2x svg-icon-{card.Color}")
+                        </span>
+                    </div>
+                    <div>
+                        <div class="fs-2hx fw-bolder text-gray-800 lh-1">@card.Value</div>
+                        <div class="fs-6 fw-bold text-gray-500 mt-1">@card.Title</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+@* An empty system looks lonely: a friendly picture and one line under the cards. Replace it with real widgets
+   (charts, latest items...) as the project grows. Other Metronic pictures: assets/media/illustrations/sigma-1. *@
+<div class="card card-flush mt-5 mt-xl-8">
+    <div class="card-body text-center py-15">
+        <img src="~/assets/media/illustrations/sigma-1/17.png" alt="" class="mw-100 h-200px h-lg-250px mb-8" />
+        <div class="fs-3 fw-bolder text-gray-800 mb-2">@Global.DashboardWelcomeTitle</div>
+        <div class="fs-5 text-gray-500">@Global.DashboardWelcomeText</div>
+    </div>
+</div>

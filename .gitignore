@@ -1,0 +1,29 @@
+## Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+## Logs and uploaded files (never in git)
+[Ll]ogs/
+uploads/
+
+## Packages
+*.nupkg
+*.snupkg
+
+## Secrets (use dotnet user-secrets on your machine, environment variables on the server)
+appsettings.*.local.json
+secrets.json
+*.pfx
+.env
+
+## OS files
+.DS_Store
+Thumbs.db
+*.log

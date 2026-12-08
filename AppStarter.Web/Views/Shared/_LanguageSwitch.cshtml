@@ -1,0 +1,41 @@
+@using AppStarter.Web.Extensions
+@*
+    The language menu: a Metronic header icon button that opens a Metronic dropdown (data-kt-menu).
+    Each item calls LanguageController.Set, which saves the choice in a cookie and comes back to the same page.
+    To add a language: add it to LocalizationSetup.SupportedCultures, add Global.xx.resx, and add one line below.
+*@
+@{
+    var current = LocalizationSetup.CurrentLanguage;
+    var returnUrl = Uri.EscapeDataString(Context.Request.Path + Context.Request.QueryString);
+    var languages = new[]
+    {
+        new { Culture = LocalizationSetup.English, Name = "English" },
+        new { Culture = LocalizationSetup.Arabic,  Name = "العربية" },
+    };
+}
+<div class="d-flex align-items-center">
+    <div class="btn btn-icon btn-active-light-primary position-relative w-30px h-30px w-md-40px h-md-40px"
+         data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="@(LocalizationSetup.IsRightToLeft ? "bottom-start" : "bottom-end")"
+         title="@Global.Language">
+        @Html.DuotuneIcon("maps/map004", "svg-icon-1")
+    </div>
+
+    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-700 menu-state-bg menu-state-primary fw-bold py-4 fs-6 w-175px" data-kt-menu="true">
+        <div class="menu-item px-3">
+            <div class="menu-content fs-7 text-muted text-uppercase px-3">@Global.Language</div>
+        </div>
+        @foreach (var language in languages)
+        {
+            <div class="menu-item px-3">
+                <a href="~/Language/Set?culture=@language.Culture&returnUrl=@returnUrl"
+                   class="menu-link px-5 @(language.Culture == current ? "active" : "")">
+                    <span class="menu-title">@language.Name</span>
+                    @if (language.Culture == current)
+                    {
+                        @Html.DuotuneIcon("arrows/arr085", "svg-icon-3 svg-icon-primary ms-2")
+                    }
+                </a>
+            </div>
+        }
+    </div>
+</div>

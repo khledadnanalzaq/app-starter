@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AppStarter.Application/AppStarter.Application.csproj" />
+  <Project Path="AppStarter.Domain/AppStarter.Domain.csproj" />
+  <Project Path="AppStarter.Infrastructure/AppStarter.Infrastructure.csproj" />
+  <Project Path="AppStarter.Web/AppStarter.Web.csproj" />
+  <Project Path="AppStarter.Api/AppStarter.Api.csproj" />
+  <Project Path="AppStarter.Tests/AppStarter.Tests.csproj" />
+</Solution>

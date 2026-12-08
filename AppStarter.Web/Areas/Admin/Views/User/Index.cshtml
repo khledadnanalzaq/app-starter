@@ -1,0 +1,141 @@
+@using AppStarter.Application.Resources
+@using AppStarter.Domain.Constants
+@using AppStarter.Domain.Enums
+@using AppStarter.Web.ViewModel.User
+@model IndexUserVM
+
+@{
+    ViewData["Title"] = Global.Users;
+
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? [];
+
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title fw-bolder fs-2">
+            <span class="card-icon">
+                <span class="svg-icon svg-icon-1 text-dark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path opacity="0.3" d="M22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2C17.5 2 22 6.5 22 12ZM12 7C10.3 7 9 8.3 9 10C9 11.7 10.3 13 12 13C13.7 13 15 11.7 15 10C15 8.3 13.7 7 12 7Z" fill="currentColor" />
+                        <path d="M12 22C14.6 22 17 21 18.7 19.4C17.9 16.9 15.2 15 12 15C8.8 15 6.09999 16.9 5.29999 19.4C6.99999 21 9.4 22 12 22Z" fill="currentColor" />
+                    </svg>
+                </span>
+            </span>
+            @Global.Users
+        </div>
+    </div>
+
+    <form id="SearchForm" onsubmit="return(false);">
+        <!--begin::Wrapper Search -->
+        <div class="card-header border-0 pt-5">
+            <!--begin::Search-->
+            <div class="card-title">
+                <!--begin::Search Input-->
+                @await Html.PartialAsync("_SearchInputPartial")
+                <!--end::Search Input-->
+            </div>
+
+            <!--begin::Card toolbar-->
+            <div class="card-toolbar flex-row-fluid justify-content-end gap-2">
+                <!--begin::Filter-->
+                <div class="w-200px">
+                    <!--begin::Select2-->
+                    <select name="RoleId"
+                    class="form-select form-select-solid fs-5"
+                    data-dropdown-css-class="fs-5"
+                    data-control="select2"
+                    data-allow-clear="true"
+                    data-placeholder="@Global.SelectRole">
+                        <option></option>
+                        @foreach (var item in Model.Roles)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="w-150px">
+                    <!--begin::Select2-->
+                    <select name="Gender"
+                    class="form-select form-select-solid fs-5"
+                    data-dropdown-css-class="fs-5"
+                    data-control="select2"
+                    data-allow-clear="true"
+                    data-placeholder="@Global.SelectGender"
+                    data-hide-search="true">
+                        <option></option>
+                        <option value="@Gender.Male">@Global.Male</option>
+                        <option value="@Gender.Female">@Global.Female</option>
+                    </select>
+                </div>
+
+                <div class="w-150px">
+                    <!--begin::Select2-->
+                    <select name="IsActive" 
+                    class="form-select form-select-solid fs-5" 
+                    data-dropdown-css-class="fs-5" 
+                    data-control="select2" 
+                    data-hide-search="true"
+                    data-allow-clear="true"
+                    data-placeholder="@Global.SelectStatus">
+                        <option></option>
+                        <option value="true">@Global.Active</option>
+                        <option value="false">@Global.Inactive</option>
+                    </select>
+                </div>
+                <!--end::Filter-->
+                <!-- Button submit Search-->
+                <button type="submit" class="btnSearch btn btn-sm btn-icon btn-success fs-5 ms-1">
+                    <span class="svg-icon svg-icon-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="17.0365" y="15.1223" width="8.15546" height="2" rx="1" transform="rotate(45 17.0365 15.1223)" fill="currentColor"></rect>
+                            <path d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z" fill="currentColor"></path>
+                        </svg>
+                    </span>
+                </button>
+                <!-- Button Create -->
+                @if (userPermissions.Contains(PermissionNames.Users.Create))
+                {
+                    <button type="button" class="openModal btnAdd-hk btn btn-sm btn-icon btn-primary fs-5">
+                        <i class="bi bi-plus fs-1"></i>
+                    </button>
+                }
+            </div>
+            <!--end::Card toolbar-->
+        </div>
+        <!--end::Wrapper Search-->
+    </form>
+
+    <div class="card-body pt-2">
+        <div class="table-responsive">
+            <!--begin::DataTable-->
+            <table id="Users" class="table table-hover table-striped table-row-bordered table-rounded border gy-5 gs-5 dataTable">
+                <thead>
+                    <tr class="fw-bold fs-6 text-gray-800 border-bottom border-gray-200">
+                        <th class="fw-bolder fs-4">#</th>
+                        <th class="fw-bolder fs-4">@Global.Image</th>
+                        <th class="fw-bolder fs-4">@Global.Name</th>
+                        <th class="fw-bolder fs-4">@Global.UserName</th>
+                        <th class="fw-bolder fs-4">@Global.UserRole</th>
+                        <th class="fw-bolder fs-4">@Global.Gender</th>
+                        <th class="fw-bolder fs-4">@Global.Status</th>
+                        <th class="fw-bolder fs-4">@Global.Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-5">
+                </tbody>
+            </table>
+            <!--end::DataTable-->
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="~/js/Users.js" asp-append-version="true"></script>
+}
+
+@section onReadyScript {
+    users.init();
+}

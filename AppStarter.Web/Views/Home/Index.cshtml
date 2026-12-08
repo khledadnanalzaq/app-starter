@@ -1,0 +1,65 @@
+@*
+    The public home page ("/"): open to everyone, no sign in. It is a simple "Coming soon" page.
+    This is where a project's public website starts. It lives OUTSIDE the Admin area (Controllers/HomeController),
+    uses its own layout (Layout = null) and the same Metronic styles, fonts, languages and illustrations as the panel.
+    Metronic's other illustrations: wwwroot/assets/media/illustrations/sigma-1 (and dozzy-1, sketchy-1, unitedpalms-1 in
+    the Metronic download under assets/media/illustrations).
+*@
+@using AppStarter.Application.Services.SiteSettings
+@using AppStarter.Domain.Constants
+@using AppStarter.Web.Extensions
+@inject ISiteSettingsService SiteSettings
+@{
+    Layout = null;
+    var siteName = await SiteSettings.GetAsync(SiteSettingKeys.SiteName);
+    ViewData["Title"] = Global.ComingSoon;
+}
+<!DOCTYPE html>
+<html lang="@LocalizationSetup.CurrentLanguage" dir="@(LocalizationSetup.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <base href="~/">
+    <title>@siteName | @Global.ComingSoon</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="@siteName - @Global.ComingSoon" />
+    <link rel="shortcut icon" href="~/favicon.ico" />
+    <partial name="_Styles" />
+</head>
+<body id="kt_body" class="app-blank">
+    <!-- Language switch (top corner) -->
+    <div class="position-fixed top-0 end-0 m-5 bg-body rounded shadow-sm" style="z-index: 10;"><partial name="_LanguageSwitch" /></div>
+
+    <div class="home-hero d-flex flex-column flex-center p-5 p-lg-10">
+        <div class="bg-body rounded-4 shadow-lg w-100 mw-1000px overflow-hidden">
+            <div class="row g-0 align-items-center">
+                <!--begin::Text-->
+                <div class="col-lg-6 order-2 order-lg-1 p-10 p-lg-15 text-center text-lg-start">
+                    @* Put your project's logo here (e.g. <img src="~/images/logo.svg" class="h-35px mb-10" />). The site name below is the text brand until then. *@
+
+                    <div class="mb-5"><span class="badge badge-light-primary fs-6 fw-bolder px-4 py-3">@Global.ComingSoon</span></div>
+
+                    <h1 class="text-gray-900 fw-bolder display-5 mb-5">@siteName</h1>
+
+                    <p class="text-gray-600 fs-4 fw-semibold mb-10">@Global.ComingSoonText</p>
+
+                    <a href="~/Admin" class="btn btn-primary btn-lg fw-bolder px-8">
+                        @Html.DuotuneIcon("arrows/arr092", "svg-icon-2 me-2")
+                        @Global.AdminPanel
+                    </a>
+                </div>
+                <!--end::Text-->
+                <!--begin::Illustration-->
+                <div class="col-lg-6 order-1 order-lg-2 p-10 text-center">
+                    <img src="~/assets/media/illustrations/sigma-1/13.png" alt="" class="home-illustration mw-100 h-200px h-lg-300px" />
+                </div>
+                <!--end::Illustration-->
+            </div>
+        </div>
+
+        <div class="text-gray-700 fw-semibold fs-6 mt-8">@siteName <span class="text-gray-600">&copy; @DateTime.UtcNow.Year</span></div>
+    </div>
+
+    <script src="~/assets/plugins/global/plugins.bundle.js" asp-append-version="true"></script>
+    <script src="~/assets/js/scripts.bundle.js" asp-append-version="true"></script>
+</body>
+</html>

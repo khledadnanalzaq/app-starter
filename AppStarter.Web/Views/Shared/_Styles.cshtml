@@ -1,0 +1,17 @@
+@*
+    Fonts + Metronic stylesheets for every page.
+    Arabic pages load the RTL ("right to left") versions of the same files, which Metronic ships ready-made.
+    Usage:  <partial name="_Styles" />          (add  view-data='new ViewDataDictionary(ViewData) { ["DataTables"] = true }'  for list pages)
+*@
+@{
+    var rtl = LocalizationSetup.IsRightToLeft ? ".rtl" : "";
+    var withDataTables = ViewData["DataTables"] as bool? == true;
+}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" />
+@if (withDataTables)
+{
+    <link href="~/assets/plugins/custom/datatables/datatables.bundle@(rtl).css" asp-append-version="true" rel="stylesheet" type="text/css" />
+}
+<link href="~/assets/plugins/global/plugins.bundle@(rtl).css" asp-append-version="true" rel="stylesheet" type="text/css" />
+<link href="~/assets/css/style.bundle@(rtl).css" asp-append-version="true" rel="stylesheet" type="text/css" />
+<link href="~/assets/css/custom.css" asp-append-version="true" rel="stylesheet" type="text/css" />

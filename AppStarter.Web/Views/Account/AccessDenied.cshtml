@@ -1,0 +1,98 @@
+@{
+	Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="@LocalizationSetup.CurrentLanguage" dir="@(LocalizationSetup.IsRightToLeft ? "rtl" : "ltr")">
+<!--begin::Head-->
+<head>
+	<base href="../../../">
+	<title>AccessDenied | AppStarter</title>
+	<meta charset="utf-8" />
+	<meta name="description" content="AppStarter - admin panel" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="AccessDenied" />
+	<meta property="og:site_name" content="AppStarter" />
+	<link rel="shortcut icon" href="~/favicon.ico" />
+	<!--begin::Fonts-->
+	<partial name="_Styles" />
+	<!--end::Fonts-->
+	<!--begin::Global Stylesheets Bundle(used by all pages)-->
+	<!--end::Global Stylesheets Bundle-->
+</head>
+<!--end::Head-->
+<!--begin::Body-->
+<body id="kt_body" class="bgi-size-cover bgi-attachment-fixed bgi-position-center">
+	<!--begin::Main-->
+	<!--begin::Root-->
+	<div class="d-flex flex-column flex-root">
+		<style>
+			body {
+				background-image: url('/assets/media/auth/bg10.jpeg');
+			}
+		</style>
+		<!--begin::Authentication - Error 500 -->
+		<div class="d-flex flex-column flex-column-fluid">
+			<!--begin::Content-->
+			<div class="d-flex flex-column flex-column-fluid text-center pt-10">
+				<!--begin::Logo-->
+				<span class="mb-5">
+					<img alt="Logo" src="~/assets/media/logo-1.svg" class="h-70px">
+				</span>
+				<!--end::Logo-->
+				<!--begin::Wrapper-->
+				<div class="pt-lg-10 mb-5">
+					<!--begin::Logo-->
+					<h1 class="fw-bolder fs-2qx text-gray-800 mb-8">@Global.AccessDenied</h1>
+					<!--end::Logo-->
+					<!--begin::Message-->
+					<div class="fw-bold fs-3 text-muted mb-10">
+						@Global.AccessDeniedMessage
+						<br />
+					</div>
+					<!--end::Message-->
+					<!--begin::Action-->
+					<div class="text-center">
+						<a href="@Url.Action("Index", "Home")" class="btn btn-lg btn-primary fw-bolder">@Global.GoToHomepage</a>
+					</div>
+					<!--end::Action-->
+				</div>
+				<!--end::Wrapper-->
+				<!--begin::Illustration-->
+				<div class="d-flex flex-row-auto bgi-no-repeat bgi-position-x-center bgi-size-contain bgi-position-y-bottom min-h-100px min-h-lg-375px" style="background-image: url(assets/media/illustrations/sigma-1/9.png"></div>
+				<!--end::Illustration-->
+			</div>
+			<!--end::Content-->
+			<!--begin::Footer-->
+			<div class="d-flex flex-center flex-column-auto p-10">
+				<div class="text-gray-500 text-center fw-semibold fs-6">
+					
+					<a href="#" class="text-gray-600 text-hover-primary fw-bolder">
+						AppStarter
+					</a>
+
+					<span class="text-muted fw-bold me-1">
+						<script>
+							document.write("© " + new Date().getFullYear());
+						</script>
+					</span>
+				</div>
+			</div>
+			<!--end::Footer-->
+		</div>
+		<!--end::Authentication - Error 500-->
+	</div>
+	<!--end::Root-->
+	<!--end::Main-->
+	<!--begin::Javascript-->
+	<script>var hostUrl = "assets/";</script>
+	<!--begin::Global Javascript Bundle(used by all pages)-->
+	<script src="~/assets/plugins/global/plugins.bundle.js" asp-append-version="true"></script>
+	<script src="~/assets/js/scripts.bundle.js" asp-append-version="true"></script>
+	<!--end::Global Javascript Bundle-->
+	<!--end::Javascript-->
+</body>
+<!--end::Body-->
+</html>

@@ -1,0 +1,61 @@
+@model IReadOnlyDictionary<string, string?>
+@using AppStarter.Domain.Constants
+@using AppStarter.Web.Extensions
+@{
+    ViewData["Title"] = Global.Settings;
+    HashSet<string> userPermissions = (HashSet<string>?)ViewData["UserPermissions"] ?? new HashSet<string>();
+    var canEdit = userPermissions.Contains(PermissionNames.SiteSettings.Edit);
+
+    // The screen is built from the definitions: a new setting in SiteSettingKeys.All appears here by itself.
+    var groups = SiteSettingKeys.All.GroupBy(d => d.Group);
+
+    string InputType(SettingInputType type) => type switch
+    {
+        SettingInputType.Email => "email",
+        SettingInputType.Url => "url",
+        SettingInputType.Phone => "tel",
+        SettingInputType.Number => "number",
+        _ => "text",
+    };
+}
+
+<form id="settingsForm" autocomplete="off">
+    <div class="validation alert alert-danger d-none"></div>
+
+    @foreach (var group in groups)
+    {
+        <div class="card mb-5">
+            <div class="card-header">
+                <h3 class="card-title fw-bolder">@(Global.ResourceManager.GetString("SettingsGroup_" + group.Key) ?? group.Key)</h3>
+            </div>
+            <div class="card-body">
+                @foreach (var setting in group)
+                {
+                    var value = Model.TryGetValue(setting.Key, out var v) ? v : setting.DefaultValue;
+                    var label = Global.ResourceManager.GetString(setting.LabelResourceKey) ?? setting.Key;
+                    var hint = Global.ResourceManager.GetString(setting.HintResourceKey) ?? "";
+
+                    <div class="row mb-6 align-items-center">
+                        <label class="col-lg-3 col-form-label fw-bold fs-6" for="@setting.Key">@label</label>
+                        <div class="col-lg-9">
+                            <input type="@InputType(setting.InputType)" id="@setting.Key" name="settings[@setting.Key]"
+                                   value="@value" placeholder="@hint" class="form-control form-control-solid"
+                                   @(canEdit ? "" : "disabled") />
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (canEdit)
+    {
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary">@Global.Save</button>
+        </div>
+    }
+</form>
+
+@section scripts {
+    <script src="~/js/SiteSettings.js" asp-append-version="true"></script>
+}

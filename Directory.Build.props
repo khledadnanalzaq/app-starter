@@ -1,0 +1,11 @@
+<Project>
+  <!-- Shared by every project in the solution. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>Eng. Mahmoud Murtaja</Authors>
+    <Copyright>Copyright (c) 2026 Mahmoud Murtaja</Copyright>
+    <Product>AppStarter</Product>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,37 @@
+@model AppStarter.Web.ViewModel.ImageInputViewModel
+@*
+    Metronic "image input" (same markup as Metronic's account settings page).
+    The chosen file is uploaded at once (initImageInput in General.js) and its path goes into the hidden field;
+    the form saves that path. Removing the image empties the hidden field.
+*@
+@{
+    var hasImage = !string.IsNullOrEmpty(Model.CurrentPath);
+}
+<div id="@Model.Id" class="image-input image-input-outline @(hasImage ? "" : "image-input-empty") @Model.ExtraClasses"
+     data-kt-image-input="true" data-upload-target="@Model.Target"
+     style="background-image: url('@Model.EmptyImage')">
+
+    <div class="image-input-wrapper @Model.SizeClasses" style="background-image: @(hasImage ? $"url('{Model.CurrentPath}')" : "none")"></div>
+
+    <label class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+           data-kt-image-input-action="change" data-bs-toggle="tooltip" title="@(hasImage ? Global.ChangeImage : Global.ChooseImage)">
+        <i class="bi bi-pencil-fill fs-7"></i>
+        <input type="file" id="@(Model.Id)File" accept=".png, .jpg, .jpeg, .gif, .webp" />
+    </label>
+
+    <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+          data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title="@Global.CancelImage">
+        <i class="bi bi-x fs-2"></i>
+    </span>
+
+    @if (Model.AllowRemove)
+    {
+        <span class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+              data-kt-image-input-action="remove" data-bs-toggle="tooltip" title="@Global.RemoveImage">
+            <i class="bi bi-x fs-2"></i>
+        </span>
+    }
+
+    <input type="hidden" id="@(Model.Id)Path" name="@Model.FieldName" value="@Model.CurrentPath" />
+</div>
+<div class="form-text">@Global.AllowedImageTypes</div>

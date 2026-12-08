@@ -1,0 +1,14 @@
+@*
+    Texts used by JavaScript, in the current language:
+      Messages.X   -> wwwroot/js/General/Messages_en.js  /  Messages_ar.js
+      Language     -> DataTables texts (search, paging...)  dataTables.en.js / dataTables.ar.js
+    A new JS text is added to BOTH Messages files.
+*@
+@{
+    var lang = LocalizationSetup.IsRightToLeft ? "ar" : "en";
+}
+<script src="~/js/General/Messages_@(lang).js" asp-append-version="true"></script>
+@if (ViewData["DataTables"] as bool? == true)
+{
+    <script src="~/assets/plugins/custom/datatables/dataTables.@(lang).js" asp-append-version="true"></script>
+}

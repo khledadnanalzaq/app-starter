@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Eng. Mahmoud Murtaja",
+  "classifications": [ "Web", "Web API", "Admin Panel", "Clean Architecture" ],
+  "identity": "Murtaja.Starter",
+  "name": "Murtaja Starter (admin panel + REST API)",
+  "description": "ASP.NET Core 10 starter: admin panel (Metronic, Arabic/English, RTL), users, roles and permissions, JWT REST API with refresh tokens, site settings, tests.",
+  "shortName": "murtaja",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "AppStarter",
+  "defaultName": "MyApp",
+  "preferNameDirectory": true,
+
+  "guids": [
+    "53f86719-7fa7-4dd5-bd1b-dbb56cb25281",
+    "49ce296e-9c40-486e-9a05-e10fede60a69"
+  ],
+
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            ".template.config/**",
+            ".git/**",
+            ".vs/**",
+            "**/bin/**",
+            "**/obj/**",
+            "**/Logs/**",
+            "uploads/**",
+            "**/*.user",
+            "**/*.log",
+            "**/*.local.*",
+            "**/secrets.json",
+            "**/appsettings.*.local.json"
+          ]
+        }
+      ]
+    }
+  ]
+}
