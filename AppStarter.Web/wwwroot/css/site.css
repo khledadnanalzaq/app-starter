@@ -29,3 +29,18 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* Category icon - Normal */
+.menu-link .menu-icon {
+    color: #A1A5B7;
+    transition: color 0.2s ease;
+}
+
+/* Category icon - Hover */
+.menu-link:hover .menu-icon {
+    color: #009EF7;
+}
+
+/* Category icon - Active */
+.menu-link.active .menu-icon {
+    color: #009EF7;
+}
