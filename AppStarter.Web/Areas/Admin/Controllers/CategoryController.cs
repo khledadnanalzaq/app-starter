@@ -1,13 +1,10 @@
-using AppStarter.Application.Dtos.Banners;
 using AppStarter.Application.Dtos.Category;
 using AppStarter.Application.Dtos.Common.Pagination;
 using AppStarter.Application.Resources;
 using AppStarter.Application.Services;
-using AppStarter.Application.Services.Banners;
 using AppStarter.Application.Services.Categories;
 using AppStarter.Application.Services.PermissionService;
 using AppStarter.Domain.Constants;
-using AppStarter.Infrastructure.Services.Banners;
 using AppStarter.Web.Controllers;
 using AppStarter.Web.Filters;
 using AppStarter.Web.ViewModel;
