@@ -1,7 +1,5 @@
 ﻿using AppStarter.Application.Dtos.Common;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace AppStarter.Application.Dtos.Category
 {

@@ -1,9 +1,6 @@
-﻿using AppStarter.Application.Dtos.Banners;
-using AppStarter.Application.Dtos.Category;
+﻿using AppStarter.Application.Dtos.Category;
 using AppStarter.Application.Dtos.Common.Pagination;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace AppStarter.Application.Services.Categories
 {

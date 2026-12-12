@@ -4,18 +4,13 @@ using AppStarter.Application.Dtos.Common.Pagination;
 using AppStarter.Application.Resources;
 using AppStarter.Application.Services;
 using AppStarter.Application.Services.Categories;
-using AppStarter.Domain.Constants;
 using AppStarter.Domain.Extensions;
 using AppStarter.Domain.Models;
 using AppStarter.Infrastructure.DbContext;
-using AppStarter.Infrastructure.Services.Banners;
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
 using System.Linq.Dynamic.Core;
-using System.Text;
 
 namespace AppStarter.Infrastructure.Services.Categories
 {

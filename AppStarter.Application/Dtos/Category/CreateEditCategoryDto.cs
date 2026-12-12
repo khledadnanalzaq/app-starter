@@ -1,10 +1,6 @@
 ﻿using AppStarter.Application.Resources;
 using AppStarter.Domain.Constants;
-using Microsoft.AspNetCore.Routing.Constraints;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace AppStarter.Application.Dtos.Category
 {
