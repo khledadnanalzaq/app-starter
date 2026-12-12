@@ -11,5 +11,6 @@ namespace AppStarter.Application.Dtos.Category
         public string Name { get; set; }
         public string? Description { get; set; }
         public bool? IsActive { get; set; }
+        public int DisplayOrder { get; set; }
     }
 }

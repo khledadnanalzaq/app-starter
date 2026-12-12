@@ -45,7 +45,7 @@ namespace AppStarter.Web.Areas.Admin.Controllers
 
         [Authorize(Policy = Categories.View)]
         [AjaxOnly]
-        [HttpPost] // display Banners DateTable
+        [HttpPost] // display Categories DateTable
         public async Task<IActionResult> GetAll()
         {
             var inputSearch = Request.Form["search[value]"].ToString().Trim();
@@ -67,6 +67,7 @@ namespace AppStarter.Web.Areas.Admin.Controllers
                 category.Id,
                 category.Name,
                 category.Description,
+                category.DisplayOrder,
                 category.IsActive,
                 Actions = RenderPartialViewToString("_TableActionsPartial", new TableActionViewModel
                 {

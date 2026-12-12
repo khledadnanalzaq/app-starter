@@ -295,6 +295,15 @@ namespace AppStarter.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Category Name Already Exist.
+        /// </summary>
+        public static string CategoryNameAlreadyExist {
+            get {
+                return ResourceManager.GetString("CategoryNameAlreadyExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Change image.
         /// </summary>
         public static string ChangeImage {
@@ -453,6 +462,24 @@ namespace AppStarter.Application.Resources {
         public static string Description {
             get {
                 return ResourceManager.GetString("Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Display Order.
+        /// </summary>
+        public static string DisplayOrder {
+            get {
+                return ResourceManager.GetString("DisplayOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Display Order must be between 0 and 1000.
+        /// </summary>
+        public static string DisplayOrderError {
+            get {
+                return ResourceManager.GetString("DisplayOrderError", resourceCulture);
             }
         }
         
@@ -1308,15 +1335,6 @@ namespace AppStarter.Application.Resources {
         public static string Status {
             get {
                 return ResourceManager.GetString("Status", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to .
-        /// </summary>
-        public static string String1 {
-            get {
-                return ResourceManager.GetString("String1", resourceCulture);
             }
         }
         

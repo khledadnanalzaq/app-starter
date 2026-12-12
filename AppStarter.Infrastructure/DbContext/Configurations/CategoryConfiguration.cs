@@ -15,8 +15,10 @@ namespace AppStarter.Infrastructure.DbContext.Configurations
 
             builder.Property(x => x.Description)
                 .HasMaxLength(ApplicationConstant.MaxStringDescription);
+            builder.Property(x => x.Name)
+                .HasMaxLength(ApplicationConstant.MaxStringDisplayOrder)
+                .IsRequired();
 
-            // Soft delete: a deleted banner disappears from every query automatically.
             builder.HasQueryFilter(x => !x.IsDeleted);
         }
     }

@@ -13,7 +13,7 @@
                 datatype: "json",
                 data: { "search[value]": serializeArrayToObject("SearchForm") }
             },
-            order: [[1, 'asc']],
+            order: [[3, 'asc']],
             columnDefs: [{
                 targets: [0],
                 visible: true,
@@ -29,6 +29,7 @@
                 },
                 { data: "name", name: "Name", autowidth: true, render: $.fn.dataTable.render.text() },
                 { data: "description", name: "Description", autowidth: true, render: $.fn.dataTable.render.text() },
+                { data: "displayOrder", name: "DisplayOrder", autowidth: true, render: $.fn.dataTable.render.text() },
                 {
                     data: "isActive", name: "isActive", width: "10%",
                     render: function (data, type, row) {
@@ -97,9 +98,9 @@
                 }
 
                 // الحالة: الرد HTML => عرض المودال
-                $('#modal-lg .modal-content').html(result);
-                $('#modal-lg').modal('show');
-                $('#modal-lg').on('shown.bs.modal', function () {
+                $('#modal .modal-content').html(result);
+                $('#modal').modal('show');
+                $('#modal').on('shown.bs.modal', function () {
                     $('input[type="text"]:first', this).focus();
                 });
 

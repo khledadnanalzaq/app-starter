@@ -21,7 +21,7 @@ namespace AppStarter.Infrastructure.Services.Categories
 {
     public class CategoryService: ICategoryService
     {
-        private static readonly string[] SortableColumns = ["Name", "Description", "IsActive", "DateCreated"];
+        private static readonly string[] SortableColumns = ["Name", "Description", "IsActive", "DateCreated","DisplayOrder"];
 
         private readonly ApplicationDbContext _context;
         private readonly IMapper _mapper;
@@ -44,7 +44,7 @@ namespace AppStarter.Infrastructure.Services.Categories
 
             IQueryable<Category> category = _context.Categories
                 .AsNoTracking()
-                .WhereIf(!string.IsNullOrEmpty(keyword), x => x.Name.ToLower().Contains(keyword!))
+                .WhereIf(!string.IsNullOrEmpty(keyword), x => x.Name.ToLower().Contains(keyword!) || x.Description.ToLower().Contains(keyword!))
                 .WhereIf(input.SearchValue.IsActive != null, x => x.IsActive == input.SearchValue.IsActive);
 
             // Sorting. The column comes from the client, so it is NEVER put into the query as it is:
@@ -53,11 +53,11 @@ namespace AppStarter.Infrastructure.Services.Categories
             if (sortColumn != null)
             {
                 var sortDirection = string.Equals(input.SortColumnDirection, "desc", StringComparison.OrdinalIgnoreCase) ? "descending" : "ascending";
-                category = category.OrderBy($"{sortColumn} {sortDirection}");
+                category = category.OrderBy($"{sortColumn} {sortDirection} , Id");
             }
             else
             {
-                category = category.OrderBy(x => x.DateCreated);
+                category = category.OrderBy(x => x.DisplayOrder).ThenBy(c => c.Name);
             }
 
             return new PagedResultDto<List<CategoryDto>>()
@@ -83,7 +83,7 @@ namespace AppStarter.Infrastructure.Services.Categories
             {
                 var conflict = _context.Categories.Any(x => x.Name == input.Name);
                 if (conflict) {
-                    throw new Exception();
+                    return OperationResult.Conflict(Global.CategoryNameAlreadyExist);
                 }
 
                 var category = _mapper.Map<Category>(input);
@@ -96,7 +96,7 @@ namespace AppStarter.Infrastructure.Services.Categories
             catch (Exception ex)
             {
 
-                _logger.LogError(ex, "Error occurred while creating a banner.");
+                _logger.LogError(ex, "This name is already Exist!");
                 return OperationResult.Failure();
             }
         }
@@ -105,9 +105,9 @@ namespace AppStarter.Infrastructure.Services.Categories
         {
             try
             {
-                var conflict = _context.Categories.Any(x => x.Name == input.Name);
+                var conflict = _context.Categories.Any(x => x.Name == input.Name && x.Id !=input.Id);
                 if (conflict)
-                    throw new Exception();
+                    return OperationResult.Conflict(Global.CategoryNameAlreadyExist);
 
                 var existingCategory = await _context.Categories.FindAsync(input.Id);
 

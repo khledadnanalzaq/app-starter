@@ -132,7 +132,7 @@
                         <label class="control-label fw-bolder mt-2 fs-4 required">@Global.UserRole</label>
                     </div>
                     <div class="col-md-8">
-                        <select name="RoleId" asp-for="User.RoleId" class="form-select form-select-solid me-3" data-control="select2" data-dropdown-parent="#modal-lg" data-dropdown-css-class="fs-4">
+                        <select name="RoleId" asp-for="User.RoleId" class="form-select form-select-solid me-3" data-control="select2" data-dropdown-parent="#modal" data-dropdown-css-class="fs-4">
                             <option value="" selected="@selectStatus" disabled>@Global.UserRole</option>
                             @foreach (var item in Model.Roles)
                             {
