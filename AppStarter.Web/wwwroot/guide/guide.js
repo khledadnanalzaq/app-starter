@@ -17,6 +17,7 @@
     // Collapsible menu items (data-group on each <section>).
     var GROUPS = {
         crud: { ar: "كرد البنر من الصفر", en: "Banner CRUD from zero" },
+        flow: { ar: "كيف تشتغل الشاشة", en: "How a screen works" },
         users: { ar: "المستخدمين والصلاحيات", en: "Users and permissions" },
         screens: { ar: "باقي الشاشات", en: "Other screens" },
         api: { ar: "الـ API", en: "The API" },

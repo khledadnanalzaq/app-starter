@@ -1,5 +1,4 @@
-﻿using AppStarter.Application.Dtos.Banners;
-using AppStarter.Application.Dtos.Category;
+﻿using AppStarter.Application.Dtos.Category;
 using AppStarter.Application.Dtos.Common.Pagination;
 using AppStarter.Application.Resources;
 using AppStarter.Application.Services;
@@ -120,7 +119,7 @@ namespace AppStarter.Infrastructure.Services.Categories
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error occurred while editing banner {BannerId}.", input.Id);
+                _logger.LogError(ex, "Error occurred while editing Category {CategoryId}.", input.Id);
                 return OperationResult.Failure();
             }
         }
@@ -142,7 +141,7 @@ namespace AppStarter.Infrastructure.Services.Categories
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error occurred while toggling activation for banner {BannerId}.", id);
+                _logger.LogError(ex, "Error occurred while toggling activation for Category {CategoryId}.", id);
                 return OperationResult.Failure();
             }
         }
@@ -166,7 +165,7 @@ namespace AppStarter.Infrastructure.Services.Categories
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error occurred while deleting banner {BannerId}.", id);
+                _logger.LogError(ex, "Error occurred while deleting Category {CategoryId}.", id);
                 return OperationResult.Failure();
             }
         }

@@ -125,7 +125,7 @@
 
             saveOrUpdate(url, data, form)
                 .then(function (result) {
-                    $('#modal-lg').modal('hide');
+                    $('#modal').modal('hide');
                     dt.ajax.reload(null, false);
                 })
                 .catch(function () {

@@ -14,14 +14,14 @@ namespace AppStarter.Application.Dtos.Category
         [StringLength(ApplicationConstant.MaxStringName)]
         public string Name { get; set; }
         [Display(Name = nameof(Global.Description), ResourceType = typeof(Global))]
-        [StringLength(ApplicationConstant.MaxStringDescription,MinimumLength = ApplicationConstant.MinStringDescription)]
+        [StringLength(ApplicationConstant.MaxStringDescription)]
         public string? Description { get; set; }
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
 
         [Display(Name = nameof(Global.DisplayOrder), ResourceType = typeof(Global))]
         [Required(ErrorMessageResourceName = "Required", ErrorMessageResourceType = typeof(Global))]
         [Range(0 , 1000,ErrorMessageResourceType =typeof(Global),ErrorMessageResourceName = "DisplayOrderError")]
-        public int DisplayOrder { get; set; }
+        public int? DisplayOrder { get; set; }
         
     }
 }

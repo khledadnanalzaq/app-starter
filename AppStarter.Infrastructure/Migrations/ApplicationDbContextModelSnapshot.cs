@@ -85,6 +85,7 @@ namespace AppStarter.Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<int>("DisplayOrder")
+                        .HasMaxLength(1000)
                         .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
@@ -95,8 +96,8 @@ namespace AppStarter.Infrastructure.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasMaxLength(180)
+                        .HasColumnType("nvarchar(180)");
 
                     b.HasKey("Id");
 

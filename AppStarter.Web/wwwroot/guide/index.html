@@ -105,7 +105,7 @@
         <p class="lead-text">قالب جاهز لأي مشروع: لوحة تحكم و REST API بيشاركوا نفس قاعدة البيانات والـ Services. الدليل بيعلّمك تشتغل عليه من البداية للنهاية، على مثال حقيقي من المشروع: <strong>البانرات</strong>.</p>
         <h2>كيف الدليل مرتب</h2>
         <ol class="guide-steps">
-            <li><strong>الجزء 1:</strong> الهيكل، وكرد البنر من الصفر بالترتيب. بعده التكليف 1.</li>
+            <li><strong>الجزء 1:</strong> الهيكل، وكرد البنر من الصفر بالترتيب، وبعدها كيف تشتغل الشاشة من الطلب للجدول. بعده التكليف 1.</li>
             <li><strong>الجزء 2:</strong> المستخدمين والأدوار والصلاحيات وتسجيل الدخول. بعده التكليف 2.</li>
             <li><strong>الجزء 3:</strong> تبديل اللغة وباقي الشاشات ونقاط سريعة. بعده التكليف 3.</li>
             <li><strong>الجزء 4:</strong> الـ API والاختبارات. بعده التكليف 4.</li>
@@ -130,7 +130,7 @@ dotnet user-secrets set "Seed:SuperAdminPassword" "ChooseAStrongPassword1"
         <p class="lead-text">A starter for any project: an admin panel and a REST API that share one database and one set of services. This guide teaches you to work with it from start to finish, on a real example from the project: <strong>Banners</strong>.</p>
         <h2>How the guide is organised</h2>
         <ol class="guide-steps">
-            <li><strong>Part 1:</strong> the structure, and the Banner CRUD from zero, step by step. Then task 1.</li>
+            <li><strong>Part 1:</strong> the structure, the Banner CRUD from zero step by step, and then how a screen works from the request to the table. Then task 1.</li>
             <li><strong>Part 2:</strong> users, roles, permissions and signing in. Then task 2.</li>
             <li><strong>Part 3:</strong> switching languages, the other screens and quick topics. Then task 3.</li>
             <li><strong>Part 4:</strong> the API and tests. Then task 4.</li>
@@ -880,6 +880,478 @@ var banners = function () {
             <li>Put a breakpoint in <code>BannerController.Edit</code> and follow the request to <code>BannersService.UpdateAsync</code>.</li>
         </ol>
         <div class="guide-note"><p>The same service serves the API: <span class="path">AppStarter.Api/Controllers/BannersController.cs</span> calls the same <code>IBannersService</code>. We cover it <a href="#api-rest">in part 4</a>.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="flow-request" data-group="flow" data-part="1" data-title-ar="من الرابط لحد ما يظهر الجدول" data-title-en="From the URL to the table">
+    <div data-lang="ar">
+        <h1>من الرابط لحد ما يظهر الجدول</h1>
+        <p class="lead-text">لما تفتح <code>/Admin/Banner/Index</code> بيصير ست خطوات بالترتيب. افهمهم مرة وحدة، وكل شاشة بالمشروع بتشتغل بنفس الشكل.</p>
+        <ol class="guide-steps">
+            <li><strong>المتصفح</strong> بيبعت طلب GET لـ <code>/Admin/Banner/Index</code>. الـ Routing بيختار <code>BannerController.Index</code> (الـ Area اسمها Admin).</li>
+            <li><strong>الصلاحية:</strong> قبل ما يشتغل الـ Action، الكوكي بيتأكد إنك مسجّل دخول، و<code>[Authorize(Policy = AreaPolicies.AdminArea)]</code> على الـ Controller و<code>[Authorize(Policy = Banners.View)]</code> على الـ Action. إذا ما عندك صلاحية بيرجّعك لصفحة الدخول أو لصفحة المنع.</li>
+            <li><strong>الـ Action فاضي:</strong> <code>Index()</code> بس بيعمل <code>return View();</code>. ما بيجيب أي بيانات.</li>
+            <li><strong>Razor</strong> بيلاقي <span class="path">Areas/Admin/Views/Banner/Index.cshtml</span>. قبلها بيشغّل <span class="path">Areas/Admin/Views/_ViewStart.cshtml</span> اللي بيحدد الـ Layout وبيجيب صلاحيات المستخدم ويحطها بـ <code>ViewData["UserPermissions"]</code>. عشان هيك الـ View بتعرف تظهر زر الإضافة أو تخفيه. وبعدين الـ View بتنحط داخل <span class="path">Views/Shared/_Layout.cshtml</span>.</li>
+            <li><strong>الجواب:</strong> صفحة HTML فيها هيكل الجدول <strong>فاضي</strong> (<code>&lt;tbody&gt;</code> بدون صفوف) وفورم البحث وزر الإضافة.</li>
+            <li><strong>المتصفح</strong> بيحمّل السكربتات بالترتيب (الجدول تحت). لما الصفحة تجهز (<code>document.ready</code>) بينفّذ <code>banners.init()</code>، ومن هون بيبدأ الجدول يتعبّى. هاد بالصفحة اللي بعدها.</li>
+        </ol>
+        <div class="guide-where"><span data-lang="ar">ترتيب السكربتات بنهاية:</span><span data-lang="en">The script order at the end of:</span> <span class="path">AppStarter.Web/Views/Shared/_Layout.cshtml</span></div>
+        <table class="table">
+            <thead><tr><th>#</th><th>الملف</th><th>ليش بهالمكان</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><code>plugins.bundle.js</code> و <code>datatables.bundle.js</code> و <code>scripts.bundle.js</code></td><td>jQuery و Bootstrap و DataTables وكود Metronic. كل شي بعدهم بيعتمد عليهم.</td></tr>
+                <tr><td>2</td><td><code>js/General/General.js</code></td><td>دوال مشتركة لكل الشاشات (<code>saveOrUpdate</code> و <code>deleteFunction</code> ...).</td></tr>
+                <tr><td>3</td><td><code>_LanguageScripts</code></td><td>بيحمّل <code>Messages_ar.js</code> أو <code>Messages_en.js</code>، ونصوص الجدول <code>dataTables.ar.js</code> أو <code>dataTables.en.js</code>، حسب اللغة.</td></tr>
+                <tr><td>4</td><td><code>@RenderSection("scripts")</code></td><td>هون <code>Banners.js</code> (الـ View حطته بقسم <code>scripts</code>). بيعرّف <code>var banners</code> وما بيشغّل شي لسا.</td></tr>
+                <tr><td>5</td><td><code>$(document).ready(...)</code></td><td>بيحتوي قسم <code>onReadyScript</code> من الـ View: <code>banners.init();</code> وهاد اللي بيشغّل الجدول.</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-warn"><p><strong>الترتيب مهم.</strong> <code>Banners.js</code> بيستعمل <code>saveOrUpdate</code> من <code>General.js</code> و<code>Messages</code> من ملف اللغة، فلازم يكونوا محمّلين قبله.</p></div>
+        <div class="guide-tip"><p><strong>جرّب:</strong> افتح F12 ← Network ← حدّث الصفحة. بتشوف أول شي طلب الصفحة (HTML)، بعدها السكربتات، وبعدها طلب <code>GetAll</code> (POST). هاد هو الترتيب اللي شرحناه.</p></div>
+    </div>
+    <div data-lang="en">
+        <h1>From the URL to the table</h1>
+        <p class="lead-text">When you open <code>/Admin/Banner/Index</code>, six things happen in order. Understand them once and every screen in the project works the same way.</p>
+        <ol class="guide-steps">
+            <li><strong>The browser</strong> sends a GET to <code>/Admin/Banner/Index</code>. Routing picks <code>BannerController.Index</code> (the area is Admin).</li>
+            <li><strong>The permission:</strong> before the action runs, the cookie proves you are signed in, then <code>[Authorize(Policy = AreaPolicies.AdminArea)]</code> on the controller and <code>[Authorize(Policy = Banners.View)]</code> on the action are checked. Without the permission you are sent to the sign-in or the access-denied page.</li>
+            <li><strong>The action is empty:</strong> <code>Index()</code> only does <code>return View();</code>. It loads no data.</li>
+            <li><strong>Razor</strong> finds <span class="path">Areas/Admin/Views/Banner/Index.cshtml</span>. First it runs <span class="path">Areas/Admin/Views/_ViewStart.cshtml</span>, which sets the layout and loads the user's permissions into <code>ViewData["UserPermissions"]</code>. That is how the view knows whether to show the add button. Then the view is placed inside <span class="path">Views/Shared/_Layout.cshtml</span>.</li>
+            <li><strong>The answer:</strong> an HTML page with an <strong>empty</strong> table skeleton (<code>&lt;tbody&gt;</code> without rows), the search form and the add button.</li>
+            <li><strong>The browser</strong> loads the scripts in order (table below). When the page is ready (<code>document.ready</code>) it runs <code>banners.init()</code>, and that is where the table starts to fill. That is the next page.</li>
+        </ol>
+        <div class="guide-where"><span data-lang="ar">ترتيب السكربتات بنهاية:</span><span data-lang="en">The script order at the end of:</span> <span class="path">AppStarter.Web/Views/Shared/_Layout.cshtml</span></div>
+        <table class="table">
+            <thead><tr><th>#</th><th>File</th><th>Why here</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><code>plugins.bundle.js</code>, <code>datatables.bundle.js</code>, <code>scripts.bundle.js</code></td><td>jQuery, Bootstrap, DataTables and the Metronic code. Everything after them depends on these.</td></tr>
+                <tr><td>2</td><td><code>js/General/General.js</code></td><td>Helpers shared by every screen (<code>saveOrUpdate</code>, <code>deleteFunction</code> ...).</td></tr>
+                <tr><td>3</td><td><code>_LanguageScripts</code></td><td>Loads <code>Messages_ar.js</code> or <code>Messages_en.js</code>, and the table texts <code>dataTables.ar.js</code> or <code>dataTables.en.js</code>, by language.</td></tr>
+                <tr><td>4</td><td><code>@RenderSection("scripts")</code></td><td>Here is <code>Banners.js</code> (the view put it in the <code>scripts</code> section). It defines <code>var banners</code> and starts nothing yet.</td></tr>
+                <tr><td>5</td><td><code>$(document).ready(...)</code></td><td>Holds the view's <code>onReadyScript</code> section: <code>banners.init();</code>. This is what starts the table.</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-warn"><p><strong>The order matters.</strong> <code>Banners.js</code> uses <code>saveOrUpdate</code> from <code>General.js</code> and <code>Messages</code> from the language file, so they must be loaded before it.</p></div>
+        <div class="guide-tip"><p><strong>Try it:</strong> open F12, Network, reload the page. You see the page request first (HTML), then the scripts, then the <code>GetAll</code> request (POST). That is the order we described.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="flow-table" data-group="flow" data-part="1" data-title-ar="كيف الجدول بينبني والبحث" data-title-en="How the table is built, and the search">
+    <div data-lang="ar">
+        <h1>كيف الجدول بينبني والبحث</h1>
+        <p class="lead-text">الصفوف ما بتنكتب بالـ View. الـ DataTables بيبعت POST لـ <code>GetAll</code> وبيرسم الصفوف من الجواب.</p>
+    </div>
+    <div data-lang="en">
+        <h1>How the table is built, and the search</h1>
+        <p class="lead-text">The rows are not written in the view. DataTables sends a POST to <code>GetAll</code> and draws the rows from the answer.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/wwwroot/js/Banners.js</span></div>
+    <textarea class="code" data-code="javascript">
+var initDataTable = function () {
+    dt = $('#Banners').DataTable({
+        processing: true,
+        serverSide: true,                    // the server does the paging, sorting and search
+        ajax: {
+            url: `/${controller}/GetAll`,    // controller = 'Admin/Banner'
+            type: "POST",
+            data: { "search[value]": serializeArrayToObject("SearchForm") }   // the search form as JSON
+        },
+        order: [[1, 'asc']],                 // the table opens sorted by column number 1 (0 is the # column)
+        columns: [
+            {                                // column 0: the row number
+                render: function (data, type, row, meta) {
+                    return meta.settings._iDisplayStart + meta.row + 1;
+                },
+                orderable: false
+            },
+            { data: "title", name: "Title", render: $.fn.dataTable.render.text() },
+            { data: "isActive", name: "isActive", render: function (data, type, row) { /* the badge */ } },
+            { data: "actions", orderable: false, searchable: false }
+        ],
+        language: Language                   // the table's own texts (dataTables.ar.js / dataTables.en.js)
+    });
+
+    dt.on('draw', function () {              // after EVERY draw: new rows, so wire them again
+        KTMenu.createInstances();            // start the dropdown menus of the new rows
+        deleteElement();
+        openEditModal();
+        toggleActivation();
+    });
+};
+    </textarea>
+    <div data-lang="ar">
+        <h2>شو بيبعت الـ DataTables؟</h2>
+        <p>مع كل رسم (فتح، تغيير صفحة، ترتيب، بحث) بيبعت POST فيه:</p>
+        <table class="table">
+            <thead><tr><th>الحقل</th><th>شو معناه</th></tr></thead>
+            <tbody>
+                <tr><td><code>start</code> و <code>length</code></td><td>من أي صف نبدأ وكم صف (الـ Controller بيحوّلهم لـ <code>Skip</code> و <code>PageSize</code>).</td></tr>
+                <tr><td><code>order[0][column]</code> و <code>order[0][dir]</code></td><td>رقم العمود المرتّب والاتجاه (<code>asc</code> أو <code>desc</code>).</td></tr>
+                <tr><td><code>columns[n][name]</code></td><td>اسم كل عمود. الـ Controller بيقرأ <code>columns[رقم العمود المرتّب][name]</code> ليعرف بأي حقل يرتّب.</td></tr>
+                <tr><td><code>search[value]</code></td><td>هون بنحط <strong>نص JSON</strong> فيه الفلاتر (الكلمة والحالة). شرحه تحت.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div data-lang="en">
+        <h2>What does DataTables send?</h2>
+        <p>On every draw (open, change page, sort, search) it sends a POST with:</p>
+        <table class="table">
+            <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+            <tbody>
+                <tr><td><code>start</code> and <code>length</code></td><td>The first row and how many rows (the controller turns them into <code>Skip</code> and <code>PageSize</code>).</td></tr>
+                <tr><td><code>order[0][column]</code> and <code>order[0][dir]</code></td><td>The sorted column number and the direction (<code>asc</code> or <code>desc</code>).</td></tr>
+                <tr><td><code>columns[n][name]</code></td><td>The name of every column. The controller reads <code>columns[the sorted column number][name]</code> to know which field to sort by.</td></tr>
+                <tr><td><code>search[value]</code></td><td>Here we put a <strong>JSON text</strong> with the filters (the keyword and the status). Explained below.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الـ Controller:</span><span data-lang="en">The controller:</span> <span class="path">AppStarter.Web/Areas/Admin/Controllers/BannerController.cs</span></div>
+    <textarea class="code" data-code="csharp">
+[Authorize(Policy = Banners.View)]
+[AjaxOnly]
+[HttpPost]
+public async Task<IActionResult> GetAll()
+{
+    // 1. the JSON text from search[value] becomes a BannerDto (Keyword, IsActive)
+    var inputSearch = Request.Form["search[value]"].ToString().Trim();
+    var obj = !string.IsNullOrEmpty(inputSearch)
+        ? JsonConvert.DeserializeObject<BannerDto>(inputSearch) : new BannerDto();
+
+    // 2. ask the service for ONE page
+    var result = await _bannersService.GetAllAsync(new PagedResultRequestDto<BannerDto>
+    {
+        SearchValue = obj,
+        SortColumn = Request.Form[string.Concat("columns[", Request.Form["order[0][column]"], "][name]")],
+        SortColumnDirection = Request.Form["order[0][dir]"],
+        PageSize = int.Parse(Request.Form["length"]),
+        Skip = int.Parse(Request.Form["start"])
+    });
+
+    // 3. the answer: the rows + the total
+    var data = result.Data.Select(banner => new {
+        banner.Id, banner.Title, banner.Description, banner.OptionalLink, banner.IsActive,
+        Actions = RenderPartialViewToString("_TableActionsPartial", new TableActionViewModel { /* see below */ })
+    });
+
+    return Ok(new { recordsFiltered = result.TotalCount, result.TotalCount, data });
+}
+    </textarea>
+    <div data-lang="ar">
+        <p>وهيك بيرجع الجواب (JSON). لاحظ إن أسماء الحقول بتنقلب لـ camelCase: <code>Title</code> بتصير <code>title</code>، وعشان هيك الـ JS بيكتب <code>data: "title"</code>:</p>
+    </div>
+    <div data-lang="en">
+        <p>This is the answer (JSON). Notice the field names become camelCase: <code>Title</code> becomes <code>title</code>, which is why the JS writes <code>data: "title"</code>:</p>
+    </div>
+    <textarea class="code" data-code="json">
+{
+  "recordsFiltered": 2,
+  "totalCount": 2,
+  "data": [
+    { "id": 1, "title": "Summer sale", "description": "...", "optionalLink": null, "isActive": true,
+      "actions": "&lt;div class=\"text-center\"&gt; ... the buttons as HTML ... &lt;/div&gt;" }
+  ]
+}
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li><code>data</code> = اسم الحقل بالـ JSON. <code>name</code> = اسم العمود اللي بيرجع للـ Controller عند الترتيب، ولازم يكون ضمن <code>SortableColumns</code> بالـ Service (قائمة بيضاء).</li>
+            <li><code>order: [[1, 'asc']]</code>: الرقم <strong>رقم العمود</strong> بالجدول (0 هو عمود #). لما تضيف عمود جديد وبدك الجدول يفتح مرتّب فيه، غيّر هالرقم.</li>
+            <li><code>render.text()</code> على أعمدة النص بيمنع XSS (النص بيظهر كنص ولو فيه <code>&lt;script&gt;</code>). عمود <code>actions</code> ما عليه <code>render.text()</code> لأنه HTML إحنا ولّدناه، ومحتاج يظهر كأزرار.</li>
+        </ul>
+        <h2>البحث والفلتر</h2>
+        <ol class="guide-steps">
+            <li>الفورم <code>#SearchForm</code> فيه حقل <code>Keyword</code> (من <span class="path">_SearchInputPartial</span>) و<code>IsActive</code> (الـ Select).</li>
+            <li><code>serializeArrayToObject("SearchForm")</code> بتحوّلهم لنص JSON: <code>{"Keyword":"sale","IsActive":"true"}</code>، وهاد بينحط بـ <code>search[value]</code>.</li>
+            <li>الـ Controller بيحوّله لـ <code>BannerDto</code> بـ <code>JsonConvert</code>، والـ Service بتفلتر على <code>Keyword</code> و<code>IsActive</code>.</li>
+        </ol>
+        <div class="guide-warn"><p><strong>نقطة بتخبّص كتير:</strong> السطر <code>data: { "search[value]": serializeArrayToObject(...) }</code> بيشتغل <strong>مرة وحدة</strong>، لما الجدول ينبني، فبيقرأ قيم الفورم هديك اللحظة. عشان هيك زر البحث بيعمل <code>dt.destroy(); initDataTable();</code>: بيهدم الجدول وبيبنيه من جديد ليقرأ القيم الجديدة.</p></div>
+        <p>الدالة <code>search(...)</code> من <code>General.js</code> بتربط: إظهار زر المسح (X) لما تكتب، وتفريغ الحقل لما تضغط X، وزر البحث (بيعمل <code>Trim</code> للنص وبينفّذ الدالة اللي بنعطيها).</p>
+        <h2>عمود الأزرار: الـ Partial والـ ViewModel</h2>
+        <p>قائمة الأزرار (تعديل، تفعيل، حذف) نفسها بكل الشاشات، فما بنكتبها بكل View. بدل هيك:</p>
+        <ol class="guide-steps">
+            <li><span class="path">Views/Shared/_TableActionsPartial.cshtml</span> هي <strong>Partial View</strong>: قطعة HTML جاهزة للقائمة، بتاخد Model.</li>
+            <li>الـ Model هو <span class="path">ViewModel/TableActionViewModel.cs</span> (<strong>ViewModel</strong>: كلاس بيجمع بالضبط اللي الـ Partial بدها). فيه <code>Id</code> (رقم الصف) و<code>UserPermissions</code> (صلاحيات المستخدم) و<code>Actions</code>.</li>
+            <li>كل <code>TableActionItem</code> فيه: <code>Text</code> (النص) و<code>IconSvg</code> (الأيقونة) و<code>CssClass</code> (اللون) و<code>ActionClass</code> (اسم كلاس بيربطه الـ JS، مثل <code>btnEdit</code>) و<code>PermissionName</code> (الصلاحية المطلوبة).</li>
+            <li>الـ Partial بتمر على <code>Actions</code>: إذا عند المستخدم <code>PermissionName</code> بترسم رابط عادي عليه <code>element-id="@Model.Id"</code> وكلاس <code>ActionClass</code>، وإلا بترسم زر <strong>معطّل</strong>.</li>
+            <li>الـ Controller بيحوّل الـ Partial لنص HTML بـ <code>RenderPartialViewToString</code> (من <code>BaseController</code>) وبيحطه بالحقل <code>actions</code> بالـ JSON. والـ JS بيعرضه كما هو بالعمود الأخير.</li>
+        </ol>
+        <p>وبعد كل رسم، الحدث <code>draw</code> بيشغّل <code>KTMenu.createInstances()</code> ليشتغل الـ Dropdown بالصفوف الجديدة، وبيربط الأزرار بالكلاس: <code>$(".btnEdit").off("click").on("click", ...)</code>. الـ <code>off("click")</code> قبل <code>on</code> عشان ما يصير الحدث مربوط مرتين.</p>
+        <div class="guide-tip"><p><strong>جرّب:</strong> F12 ← Network ← اضغط على طلب <code>GetAll</code>. من <strong>Payload</strong> شوف <code>start</code> و<code>length</code> و<code>search[value]</code>، ومن <strong>Response</strong> شوف الـ JSON وحقل <code>actions</code>. بعدها اضغط على عمود لترتيبه وشوف كيف تغيّر <code>order[0][column]</code>.</p></div>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li><code>data</code> = the JSON field name. <code>name</code> = the column name sent back to the controller when sorting; it must be in <code>SortableColumns</code> in the service (an allow-list).</li>
+            <li><code>order: [[1, 'asc']]</code>: the number is the <strong>column number</strong> in the table (0 is the # column). When you add a column and want the table to open sorted by it, change this number.</li>
+            <li><code>render.text()</code> on the text columns blocks XSS (the text shows as text even with a <code>&lt;script&gt;</code> in it). The <code>actions</code> column has no <code>render.text()</code> because it is HTML we generated and it must show as buttons.</li>
+        </ul>
+        <h2>The search and the filter</h2>
+        <ol class="guide-steps">
+            <li>The form <code>#SearchForm</code> has the <code>Keyword</code> field (from <span class="path">_SearchInputPartial</span>) and <code>IsActive</code> (the Select).</li>
+            <li><code>serializeArrayToObject("SearchForm")</code> turns them into a JSON text: <code>{"Keyword":"sale","IsActive":"true"}</code>, which is put in <code>search[value]</code>.</li>
+            <li>The controller turns it into a <code>BannerDto</code> with <code>JsonConvert</code>, and the service filters by <code>Keyword</code> and <code>IsActive</code>.</li>
+        </ol>
+        <div class="guide-warn"><p><strong>A point that confuses many:</strong> the line <code>data: { "search[value]": serializeArrayToObject(...) }</code> runs <strong>once</strong>, when the table is built, so it reads the form values of that moment. That is why the search button does <code>dt.destroy(); initDataTable();</code>: it destroys the table and builds it again so it reads the new values.</p></div>
+        <p>The <code>search(...)</code> helper from <code>General.js</code> wires: showing the clear button (X) while you type, emptying the field when you press X, and the search button (it trims the text and runs the function we give it).</p>
+        <h2>The actions column: the partial and the view model</h2>
+        <p>The actions menu (edit, activate, delete) is the same on every screen, so we do not write it in every view. Instead:</p>
+        <ol class="guide-steps">
+            <li><span class="path">Views/Shared/_TableActionsPartial.cshtml</span> is a <strong>partial view</strong>: a ready piece of HTML for the menu that takes a model.</li>
+            <li>The model is <span class="path">ViewModel/TableActionViewModel.cs</span> (a <strong>view model</strong>: a class that gathers exactly what the partial needs). It has <code>Id</code> (the row id), <code>UserPermissions</code> (the user's permissions) and <code>Actions</code>.</li>
+            <li>Every <code>TableActionItem</code> has: <code>Text</code>, <code>IconSvg</code> (the icon), <code>CssClass</code> (the colour), <code>ActionClass</code> (a class name the JS binds to, like <code>btnEdit</code>) and <code>PermissionName</code> (the permission required).</li>
+            <li>The partial loops over <code>Actions</code>: if the user has the <code>PermissionName</code> it draws a normal link with <code>element-id="@Model.Id"</code> and the <code>ActionClass</code>; otherwise it draws a <strong>disabled</strong> button.</li>
+            <li>The controller turns the partial into an HTML string with <code>RenderPartialViewToString</code> (from <code>BaseController</code>) and puts it in the <code>actions</code> field of the JSON. The JS shows it as it is in the last column.</li>
+        </ol>
+        <p>After every draw, the <code>draw</code> event runs <code>KTMenu.createInstances()</code> so the dropdown works in the new rows, and binds the buttons by class: <code>$(".btnEdit").off("click").on("click", ...)</code>. The <code>off("click")</code> before <code>on</code> stops the event from being bound twice.</p>
+        <div class="guide-tip"><p><strong>Try it:</strong> F12, Network, click the <code>GetAll</code> request. In <strong>Payload</strong> look at <code>start</code>, <code>length</code> and <code>search[value]</code>; in <strong>Response</strong> look at the JSON and the <code>actions</code> field. Then click a column header to sort and watch <code>order[0][column]</code> change.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="flow-modal" data-group="flow" data-part="1" data-title-ar="الإضافة والتعديل والتفعيل والحذف" data-title-en="Create, edit, activate and delete">
+    <div data-lang="ar">
+        <h1>الإضافة والتعديل والتفعيل والحذف</h1>
+        <p class="lead-text">النافذة (Modal) بتيجي من السيرفر كـ HTML جاهز. والحفظ بيرجع JSON. هاد الفرق الأساسي بين الاثنين.</p>
+        <h2>الإضافة والتعديل خطوة خطوة</h2>
+        <ol class="guide-steps">
+            <li>الضغط على <strong>+</strong> بينفّذ <code>getModal("CreateModal", 0, "create")</code>. والضغط على تعديل بينفّذ <code>getModal("EditModal", id, "edit")</code>. الـ <code>id</code> جاي من <code>element-id</code> على الزر.</li>
+            <li>الـ JS بيبعت GET لـ <code>/Admin/Banner/EditModal/5</code>. الـ Controller بيجيب الصف بـ <code>GetByIdOrDefaultAsync</code> وبيرجّع <code>PartialView("_CreateEditModal", dto)</code>: <strong>HTML</strong> للنافذة وحقولها معبّاة. (الإضافة نفس الشي بـ DTO فاضي.)</li>
+            <li>إذا الصف ما انوجد، بيرجّع <code>Json(OperationResult.NotFound())</code>. عشان هيك الـ JS بيفحص نوع الجواب (<code>content-type</code>): JSON ← رسالة خطأ، وHTML ← بيعرض النافذة.</li>
+            <li>الـ JS بيحط الـ HTML داخل <code>#modal-lg .modal-content</code> (موجودة بـ <code>_Layout</code>) وبيفتح النافذة، وبينادي <code>submitForm(mode)</code>.</li>
+            <li><code>submitForm</code> بيربط حدث الـ submit على <code>#form</code>. <code>e.preventDefault()</code> بيمنع الصفحة تتحدّث، وبيستدعي <code>saveOrUpdate(url, form.serialize(), form)</code> اللي بيبعت POST لـ <code>Create</code> أو <code>Edit</code>.</li>
+            <li>الـ Controller (<code>[AjaxOnly]</code>): إذا <code>!ModelState.IsValid</code> بيرجّع <code>OperationResult.Failure(GetModelErrors())</code>، وإلا بينادي الـ Service. الجواب JSON: <code>{ "success": true, "message": "...", ... }</code>.</li>
+            <li><code>saveOrUpdate</code> بيشوف <code>success</code>: <strong>صح</strong> ← رسالة Toastr خضراء، وبيكمل <code>.then</code> اللي بيسكّر النافذة وبيعمل <code>dt.ajax.reload(null, false)</code> (بيعيد تحميل الصفحة الحالية من الجدول بدون الرجوع للصفحة الأولى). <strong>غلط</strong> ← <code>showValidationErrors</code> بيعرض الرسالة داخل مربع الخطأ بالنافذة، والنافذة بتضل مفتوحة.</li>
+        </ol>
+    </div>
+    <div data-lang="en">
+        <h1>Create, edit, activate and delete</h1>
+        <p class="lead-text">The modal comes from the server as ready HTML. Saving returns JSON. That is the main difference between the two.</p>
+        <h2>Create and edit, step by step</h2>
+        <ol class="guide-steps">
+            <li>Clicking <strong>+</strong> runs <code>getModal("CreateModal", 0, "create")</code>. Clicking edit runs <code>getModal("EditModal", id, "edit")</code>. The <code>id</code> comes from the <code>element-id</code> on the button.</li>
+            <li>The JS sends a GET to <code>/Admin/Banner/EditModal/5</code>. The controller loads the row with <code>GetByIdOrDefaultAsync</code> and returns <code>PartialView("_CreateEditModal", dto)</code>: <strong>HTML</strong> for the modal with the fields filled. (Create is the same with an empty DTO.)</li>
+            <li>If the row is not found, it returns <code>Json(OperationResult.NotFound())</code>. That is why the JS checks the answer type (<code>content-type</code>): JSON means an error message, HTML means show the modal.</li>
+            <li>The JS puts the HTML inside <code>#modal-lg .modal-content</code> (it lives in <code>_Layout</code>), opens the modal, and calls <code>submitForm(mode)</code>.</li>
+            <li><code>submitForm</code> binds the submit event on <code>#form</code>. <code>e.preventDefault()</code> stops the page from reloading, and it calls <code>saveOrUpdate(url, form.serialize(), form)</code> which sends a POST to <code>Create</code> or <code>Edit</code>.</li>
+            <li>The controller (<code>[AjaxOnly]</code>): if <code>!ModelState.IsValid</code> it returns <code>OperationResult.Failure(GetModelErrors())</code>, otherwise it calls the service. The answer is JSON: <code>{ "success": true, "message": "...", ... }</code>.</li>
+            <li><code>saveOrUpdate</code> looks at <code>success</code>: <strong>true</strong> means a green Toastr message and the <code>.then</code> runs: it closes the modal and calls <code>dt.ajax.reload(null, false)</code> (reloads the current page of the table without going back to page one). <strong>false</strong> means <code>showValidationErrors</code> shows the message in the error box inside the modal, and the modal stays open.</li>
+        </ol>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/wwwroot/js/Banners.js</span></div>
+    <textarea class="code" data-code="javascript">
+var getModal = function (action, elementId, mode) {
+    $.ajax({
+        url: `/${controller}/${action}/${elementId}`,
+        type: 'GET',
+        success: function (result, status, xhr) {
+            var contentType = xhr.getResponseHeader("content-type") || "";
+            if (contentType.indexOf("application/json") > -1) {   // JSON = an error (not found)
+                if (!result.success) toastr.error(result.message);
+                return;
+            }
+            $('#modal-lg .modal-content').html(result);           // HTML = the modal
+            $('#modal-lg').modal('show');
+            submitForm(mode);
+        },
+        error: function () { toastr.error(Messages.AlertMessage, Messages.OperationFailed); }
+    });
+};
+
+var submitForm = function (mode) {
+    $("#form").on("submit", function (e) {
+        e.preventDefault();
+        const form = $(this);
+        const url = mode === "edit" ? `/${controller}/Edit/` : `/${controller}/Create/`;
+
+        saveOrUpdate(url, form.serialize(), form)
+            .then(function () {                    // success: true
+                $('#modal-lg').modal('hide');
+                dt.ajax.reload(null, false);
+            })
+            .catch(function () { return; });       // success: false: the message is already in the modal
+    });
+};
+    </textarea>
+    <div data-lang="ar">
+        <h2>التفعيل والحذف</h2>
+        <table class="table">
+            <thead><tr><th>الزر</th><th>الدالة</th><th>الطلب</th><th>الـ Action</th></tr></thead>
+            <tbody>
+                <tr><td><code>.btnToggleActivation</code></td><td><code>postData(url, onSuccess)</code></td><td>POST بدون جسم</td><td><code>ToggleActivation(int id)</code></td></tr>
+                <tr><td><code>.btnDelete</code></td><td><code>deleteFunction(url)</code> (بيسأل بنافذة SweetAlert أول)</td><td>DELETE بعد التأكيد</td><td><code>Delete(int id)</code> (حذف ناعم)</td></tr>
+            </tbody>
+        </table>
+        <p>الاثنين بيرجّعوا <code>OperationResult</code> (JSON). إذا <code>success</code> الجدول بيعمل <code>dt.ajax.reload(null, false)</code>.</p>
+        <h2>ليش <code>[AjaxOnly]</code> بيشتغل؟</h2>
+        <p>jQuery بيضيف تلقائياً الهيدر <code>X-Requested-With: XMLHttpRequest</code> على كل طلب <code>$.ajax</code>. الـ Attribute <code>[AjaxOnly]</code> بيفحص هالهيدر. لو كتبت رابط الـ Action بالمتصفح مباشرة ما في هيدر، فبيرجّعك للصفحة السابقة مع رسالة خطأ. <strong>هاد مش حماية:</strong> أي حد بيقدر يبعت الهيدر. الحماية الحقيقية هي <code>[Authorize]</code>.</p>
+        <h2>أي نافذة أستعمل؟</h2>
+        <p>بـ <span class="path">_Layout.cshtml</span> في أربع نوافذ فاضية جاهزة. اختار حسب حجم الفورم:</p>
+        <table class="table">
+            <thead><tr><th>العنصر</th><th>الحجم</th><th>متى</th></tr></thead>
+            <tbody>
+                <tr><td><code>#modal</code></td><td>عادي</td><td>فورم قصير (حقلين أو ثلاثة)</td></tr>
+                <tr><td><code>#modal-lg</code></td><td>كبير</td><td>فورم فيه صورة أو أعمدة كتير (مثل البانر)</td></tr>
+                <tr><td><code>#modal-xl</code></td><td>كبير جداً</td><td>فورم طويل</td></tr>
+                <tr><td><code>#modal-fullscreen-p20</code></td><td>شاشة كاملة</td><td>عرض تفاصيل واسع</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-note"><p>إذا غيّرت النافذة بالـ JS، غيّرها بكل الأماكن: <code>.html(result)</code> و<code>.modal('show')</code> و<code>.modal('hide')</code>.</p></div>
+        <div class="guide-tip"><p><strong>جرّب:</strong> افتح F12 ← Network وفلتر <strong>Fetch/XHR</strong>. اضغط تعديل: شوف طلب <code>EditModal</code> (الجواب HTML). احفظ: شوف طلب <code>Edit</code> (الجواب JSON). جرّب تحفظ عنوان فاضي وشوف الجواب.</p></div>
+    </div>
+    <div data-lang="en">
+        <h2>Activate and delete</h2>
+        <table class="table">
+            <thead><tr><th>Button</th><th>Function</th><th>Request</th><th>Action</th></tr></thead>
+            <tbody>
+                <tr><td><code>.btnToggleActivation</code></td><td><code>postData(url, onSuccess)</code></td><td>POST without a body</td><td><code>ToggleActivation(int id)</code></td></tr>
+                <tr><td><code>.btnDelete</code></td><td><code>deleteFunction(url)</code> (it asks first with a SweetAlert)</td><td>DELETE after the confirmation</td><td><code>Delete(int id)</code> (soft delete)</td></tr>
+            </tbody>
+        </table>
+        <p>Both return an <code>OperationResult</code> (JSON). When <code>success</code> is true the table runs <code>dt.ajax.reload(null, false)</code>.</p>
+        <h2>Why does <code>[AjaxOnly]</code> work?</h2>
+        <p>jQuery automatically adds the header <code>X-Requested-With: XMLHttpRequest</code> to every <code>$.ajax</code> request. The <code>[AjaxOnly]</code> attribute checks that header. If you type the action URL in the browser there is no header, so it sends you back to the previous page with an error message. <strong>It is not security:</strong> anyone can send the header. The real protection is <code>[Authorize]</code>.</p>
+        <h2>Which modal should I use?</h2>
+        <p><span class="path">_Layout.cshtml</span> has four ready empty modals. Pick by the size of the form:</p>
+        <table class="table">
+            <thead><tr><th>Element</th><th>Size</th><th>When</th></tr></thead>
+            <tbody>
+                <tr><td><code>#modal</code></td><td>Normal</td><td>A short form (two or three fields)</td></tr>
+                <tr><td><code>#modal-lg</code></td><td>Large</td><td>A form with an image or many columns (like the banner)</td></tr>
+                <tr><td><code>#modal-xl</code></td><td>Extra large</td><td>A long form</td></tr>
+                <tr><td><code>#modal-fullscreen-p20</code></td><td>Full screen</td><td>A wide details view</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-note"><p>If you change the modal in the JS, change it everywhere: <code>.html(result)</code>, <code>.modal('show')</code> and <code>.modal('hide')</code>.</p></div>
+        <div class="guide-tip"><p><strong>Try it:</strong> open F12, Network and filter <strong>Fetch/XHR</strong>. Click edit: look at the <code>EditModal</code> request (the answer is HTML). Save: look at the <code>Edit</code> request (the answer is JSON). Try saving an empty title and look at the answer.</p></div>
+    </div>
+</section>
+
+<section class="guide-topic" id="flow-general-js" data-group="flow" data-part="1" data-title-ar="General.js ونصوص الـ JS (Messages)" data-title-en="General.js and the JS texts (Messages)">
+    <div data-lang="ar">
+        <h1>General.js ونصوص الـ JS (Messages)</h1>
+        <p class="lead-text">دوال جاهزة بتشتغلها كل الشاشات، ونصوص الـ JS بالعربي والإنجليزي. بدل ما تكتب نفس الكود بكل شاشة.</p>
+    </div>
+    <div data-lang="en">
+        <h1>General.js and the JS texts (Messages)</h1>
+        <p class="lead-text">Ready functions every screen uses, and the JS texts in Arabic and English. So you do not write the same code in every screen.</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملف:</span><span data-lang="en">File:</span> <span class="path">AppStarter.Web/wwwroot/js/General/General.js</span></div>
+    <div data-lang="ar">
+        <table class="table">
+            <thead><tr><th>الدالة</th><th>شو بتعمل</th><th>متى بتستعملها</th></tr></thead>
+            <tbody>
+                <tr><td><code>serializeArrayToObject(formId)</code></td><td>بتحوّل حقول فورم لنص JSON (وبتدعم الأسماء المتداخلة مثل <code>a[b]</code>).</td><td>لإرسال فلاتر البحث بـ <code>search[value]</code> بجدول <code>DataTables</code>.</td></tr>
+                <tr><td><code>search(input, clearBtn, searchBtn, callback)</code></td><td>بتربط حقل البحث: زر المسح، وزر البحث بيعمل Trim وبينفّذ الـ callback.</td><td>بكل شاشة فيها بحث، والـ callback هو <code>dt.destroy(); initDataTable();</code>.</td></tr>
+                <tr><td><code>saveOrUpdate(url, data, form)</code></td><td>POST للفورم. نجاح: Toastr وبترجع <code>Promise</code> ناجح. فشل منطقي: بتعرض الرسالة بالنافذة (<code>showValidationErrors</code>) وبترفض الـ <code>Promise</code>.</td><td>حفظ فورم (إضافة وتعديل). بترجع الـ Promise عشان تكمّل بـ <code>.then(...)</code>.</td></tr>
+                <tr><td><code>postData(url, onSuccess, onError)</code></td><td>POST بسيط بدون فورم، مع Toastr للنتيجة، وبينفّذ <code>onSuccess</code> إذا نجح.</td><td>التفعيل والتعطيل، وأي زر بدو طلب سريع بدون نافذة.</td></tr>
+                <tr><td><code>deleteFunction(url)</code></td><td>بتفتح نافذة تأكيد (SweetAlert)، وإذا أكدت بتبعت DELETE وبترجع <code>Promise</code> فيه النتيجة.</td><td>زر الحذف. بعدها <code>.then</code> بتعيد تحميل الجدول إذا نجح.</td></tr>
+                <tr><td><code>showValidationErrors(form, message)</code></td><td>بتعرض الرسالة بمربع الخطأ داخل الفورم (<code>.validation</code>)، وبتعمل Scroll لفوق إذا الفورم مش بنافذة.</td><td>بتنادي من <code>saveOrUpdate</code>، وبتقدر تناديها بنفسك لخطأ من الـ JS.</td></tr>
+                <tr><td><code>handleAjaxError(xhr)</code></td><td>لما الطلب نفسه يفشل (خطأ 500 أو انقطاع نت): Toastr برسالة الخطأ أو <code>Messages.NetworkError</code>.</td><td>جوّا <code>error:</code> بأي <code>$.ajax</code>.</td></tr>
+                <tr><td><code>uploadImage(...)</code> و <code>initImageInput(...)</code></td><td>رفع الصورة ومعاينتها.</td><td>الشاشات اللي فيها صورة. شوف <a href="#uploads">رفع الصور</a>.</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-note"><p><strong>الفرق بين الخطأين:</strong> <code>success: false</code> = السيرفر رد وقال "الاسم مكرر" (<code>showValidationErrors</code>). أما <code>error:</code> = الطلب نفسه فشل (<code>handleAjaxError</code>).</p></div>
+        <h2>نصوص الـ JS: Messages_ar.js و Messages_en.js</h2>
+        <p>نصوص الـ C# والـ Razor بتجي من <span class="path">Global.resx</span> (ممكن تراجع <a href="#step-translation">الترجمة</a>). أما نصوص الـ JS فمش ممكن تقراها من الـ resx، فعندنا ملفين:</p>
+    </div>
+    <div data-lang="en">
+        <table class="table">
+            <thead><tr><th>Function</th><th>What it does</th><th>When to use it</th></tr></thead>
+            <tbody>
+                <tr><td><code>serializeArrayToObject(formId)</code></td><td>Turns the fields of a form into a JSON text (it supports nested names like <code>a[b]</code>).</td><td>To send the search filters in <code>search[value]</code> of a <code>DataTables</code> table.</td></tr>
+                <tr><td><code>search(input, clearBtn, searchBtn, callback)</code></td><td>Wires the search field: the clear button, and the search button trims and runs the callback.</td><td>In every screen with a search. The callback is <code>dt.destroy(); initDataTable();</code>.</td></tr>
+                <tr><td><code>saveOrUpdate(url, data, form)</code></td><td>POSTs the form. Success: a Toastr and a resolved <code>Promise</code>. A logical failure: it shows the message in the modal (<code>showValidationErrors</code>) and rejects the <code>Promise</code>.</td><td>Saving a form (create and edit). It returns the Promise so you continue with <code>.then(...)</code>.</td></tr>
+                <tr><td><code>postData(url, onSuccess, onError)</code></td><td>A simple POST without a form, with a Toastr for the result, and it runs <code>onSuccess</code> on success.</td><td>Activate and deactivate, and any button that needs a quick request without a modal.</td></tr>
+                <tr><td><code>deleteFunction(url)</code></td><td>Opens a confirmation (SweetAlert); if you confirm it sends DELETE and returns a <code>Promise</code> with the result.</td><td>The delete button. Then <code>.then</code> reloads the table on success.</td></tr>
+                <tr><td><code>showValidationErrors(form, message)</code></td><td>Shows the message in the error box inside the form (<code>.validation</code>), and scrolls up if the form is not in a modal.</td><td>Called by <code>saveOrUpdate</code>; you can call it yourself for a JS error.</td></tr>
+                <tr><td><code>handleAjaxError(xhr)</code></td><td>When the request itself fails (a 500 error or no network): a Toastr with the error message or <code>Messages.NetworkError</code>.</td><td>Inside <code>error:</code> of any <code>$.ajax</code>.</td></tr>
+                <tr><td><code>uploadImage(...)</code> and <code>initImageInput(...)</code></td><td>Upload and preview an image.</td><td>Screens with an image. See <a href="#uploads">Uploading pictures</a>.</td></tr>
+            </tbody>
+        </table>
+        <div class="guide-note"><p><strong>The difference between the two errors:</strong> <code>success: false</code> = the server answered and said "the name is a duplicate" (<code>showValidationErrors</code>). <code>error:</code> = the request itself failed (<code>handleAjaxError</code>).</p></div>
+        <h2>The JS texts: Messages_ar.js and Messages_en.js</h2>
+        <p>C# and Razor texts come from <span class="path">Global.resx</span> (see <a href="#step-translation">Translations</a>). JS cannot read the resx, so we have two files:</p>
+    </div>
+    <div class="guide-where"><span data-lang="ar">الملفات:</span><span data-lang="en">Files:</span> <span class="path">wwwroot/js/General/Messages_en.js</span> <span class="path">wwwroot/js/General/Messages_ar.js</span></div>
+    <textarea class="code" data-code="javascript">
+// Messages_en.js
+var Messages = {
+    Active: "Active",
+    Delete: "Delete",
+    DeleteConfirmation: "Are you sure you want to delete?",
+    NetworkError: "Connection failed. Check your network and try again."
+};
+    </textarea>
+    <textarea class="code" data-code="javascript">
+// Messages_ar.js  (the same names, the Arabic texts)
+var Messages = {
+    Active: "نشط",
+    Delete: "حذف",
+    DeleteConfirmation: "هل أنت متأكد من الحذف؟",
+    NetworkError: "فشل الاتصال. تأكد من الشبكة وأعد المحاولة."
+};
+    </textarea>
+    <div data-lang="ar"><p>وبالكود بنستعملهم بالاسم بس:</p></div>
+    <div data-lang="en"><p>And in the code we use them by name only:</p></div>
+    <textarea class="code" data-code="javascript">
+return `&lt;span class="badge badge-light-success"&gt;${Messages.Active}&lt;/span&gt;`;
+toastr.error(Messages.AlertMessage, Messages.OperationFailed);
+    </textarea>
+    <div data-lang="ar">
+        <ul>
+            <li>بـ <span class="path">Views/Shared/_LanguageScripts.cshtml</span> بيحمّل <strong>ملف واحد بس</strong> حسب لغة الصفحة (<code>LocalizationSetup.IsRightToLeft</code>): <code>Messages_ar.js</code> أو <code>Messages_en.js</code>. الاثنين بيعرّفوا نفس المتغير <code>Messages</code>، فالكود بيكتب <code>Messages.Active</code> بدون ما يهتم باللغة.</li>
+            <li>نفس الشي لنصوص الجدول (بحث، "لا يوجد بيانات"، التنقل بين الصفحات): <code>dataTables.ar.js</code> أو <code>dataTables.en.js</code> بيعرّفوا المتغير <code>Language</code>، واللي بنعطيه للجدول بـ <code>language: Language</code>.</li>
+            <li><strong>أي نص جديد بالـ JS لازم ينضاف بالملفين</strong> بنفس الاسم، وإلا بتظهر <code>undefined</code> بلغة من اللغتين.</li>
+        </ul>
+        <table class="table">
+            <thead><tr><th>النص بيظهر من...</th><th>بيجي من</th></tr></thead>
+            <tbody>
+                <tr><td>Razor (<code>.cshtml</code>) أو C# (Controller وService وDTO)</td><td><code>Global.resx</code> و <code>Global.ar.resx</code> (<code>@Global.Name</code>)</td></tr>
+                <tr><td>ملف JS</td><td><code>Messages_en.js</code> و <code>Messages_ar.js</code> (<code>Messages.Name</code>)</td></tr>
+            </tbody>
+        </table>
+        <h2>شاشة جديدة: شو بتنسخ وشو بتغيّر؟</h2>
+        <p>لما تعمل شاشة جديدة (مثل التصنيفات) على نمط البانر، هاي اللي بتتغيّر بالـ JS والـ View:</p>
+        <table class="table">
+            <thead><tr><th>الشي</th><th>بالبانر</th><th>بشاشتك</th></tr></thead>
+            <tbody>
+                <tr><td>اسم الكائن بالـ JS</td><td><code>var banners</code></td><td><code>var categories</code></td></tr>
+                <tr><td>الـ Controller</td><td><code>'Admin/Banner'</code></td><td><code>'Admin/Category'</code></td></tr>
+                <tr><td>id الجدول</td><td><code>#Banners</code> بالـ View وبالـ JS</td><td><code>#Categories</code> بالاثنين</td></tr>
+                <tr><td>الأعمدة</td><td><code>data: "title", name: "Title"</code></td><td>حقولك. و<code>name</code> لازم يكون ضمن <code>SortableColumns</code></td></tr>
+                <tr><td>رقم عمود الترتيب</td><td><code>order: [[1, 'asc']]</code></td><td>رقم العمود اللي بدك ترتّب فيه</td></tr>
+                <tr><td>تشغيل الشاشة</td><td><code>banners.init();</code> بقسم <code>onReadyScript</code></td><td><code>categories.init();</code></td></tr>
+                <tr><td>ملف الـ JS</td><td><code>&lt;script src="~/js/Banners.js"&gt;</code> بقسم <code>scripts</code></td><td>ملفك بنفس القسم</td></tr>
+                <tr><td>أسماء كلاسات الأزرار</td><td><code>btnEdit</code> و <code>btnToggleActivation</code> و <code>btnDelete</code></td><td>نفسها (الـ JS والـ Controller لازم يتفقوا عليها)</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div data-lang="en">
+        <ul>
+            <li><span class="path">Views/Shared/_LanguageScripts.cshtml</span> loads <strong>only one file</strong> by the page language (<code>LocalizationSetup.IsRightToLeft</code>): <code>Messages_ar.js</code> or <code>Messages_en.js</code>. Both define the same variable <code>Messages</code>, so the code writes <code>Messages.Active</code> without caring about the language.</li>
+            <li>The same for the table's texts (search, "no data", paging): <code>dataTables.ar.js</code> or <code>dataTables.en.js</code> define the variable <code>Language</code>, which we give to the table with <code>language: Language</code>.</li>
+            <li><strong>Every new JS text must be added to both files</strong> with the same name, otherwise <code>undefined</code> shows in one of the languages.</li>
+        </ul>
+        <table class="table">
+            <thead><tr><th>The text is shown by...</th><th>It comes from</th></tr></thead>
+            <tbody>
+                <tr><td>Razor (<code>.cshtml</code>) or C# (controller, service, DTO)</td><td><code>Global.resx</code> and <code>Global.ar.resx</code> (<code>@Global.Name</code>)</td></tr>
+                <tr><td>A JS file</td><td><code>Messages_en.js</code> and <code>Messages_ar.js</code> (<code>Messages.Name</code>)</td></tr>
+            </tbody>
+        </table>
+        <h2>A new screen: what do I copy and what do I change?</h2>
+        <p>When you build a new screen (like Categories) on the banner pattern, these are the things that change in the JS and the view:</p>
+        <table class="table">
+            <thead><tr><th>Thing</th><th>In the banner</th><th>In your screen</th></tr></thead>
+            <tbody>
+                <tr><td>The JS object name</td><td><code>var banners</code></td><td><code>var categories</code></td></tr>
+                <tr><td>The controller</td><td><code>'Admin/Banner'</code></td><td><code>'Admin/Category'</code></td></tr>
+                <tr><td>The table id</td><td><code>#Banners</code> in the view and in the JS</td><td><code>#Categories</code> in both</td></tr>
+                <tr><td>The columns</td><td><code>data: "title", name: "Title"</code></td><td>Your fields. And <code>name</code> must be in <code>SortableColumns</code></td></tr>
+                <tr><td>The sort column number</td><td><code>order: [[1, 'asc']]</code></td><td>The number of the column you want to sort by</td></tr>
+                <tr><td>Starting the screen</td><td><code>banners.init();</code> in the <code>onReadyScript</code> section</td><td><code>categories.init();</code></td></tr>
+                <tr><td>The JS file</td><td><code>&lt;script src="~/js/Banners.js"&gt;</code> in the <code>scripts</code> section</td><td>Your file in the same section</td></tr>
+                <tr><td>The button class names</td><td><code>btnEdit</code>, <code>btnToggleActivation</code>, <code>btnDelete</code></td><td>The same (the JS and the controller must agree on them)</td></tr>
+            </tbody>
+        </table>
     </div>
 </section>
 
