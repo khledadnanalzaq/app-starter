@@ -90,7 +90,7 @@ namespace AppStarter.Infrastructure.Services.Categories
             catch (Exception ex)
             {
 
-                _logger.LogError(ex, "This name is already Exist!");
+                _logger.LogError(ex, "A Category Has the same name is Exist Please choose another name");
                 return OperationResult.Failure();
             }
         }
@@ -107,8 +107,6 @@ namespace AppStarter.Infrastructure.Services.Categories
 
                 if (existingCategory == null)
                     return OperationResult.NotFound();
-
-                // Keep the current image if a new image is not uploaded.
 
                 _mapper.Map(input, existingCategory);
 

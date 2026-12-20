@@ -11,10 +11,10 @@ namespace AppStarter.Application.Dtos.Category
         public int Id { get; set; }
         [Display(Name = nameof(Global.Name), ResourceType = typeof(Global))]
         [Required(ErrorMessageResourceName = "Required", ErrorMessageResourceType = typeof(Global))]
-        [StringLength(ApplicationConstant.MaxStringName)]
+        [StringLength(ApplicationConstant.MaxStringName,MinimumLength = ApplicationConstant.MinStringName , ErrorMessageResourceName ="StringLengthValidation",ErrorMessageResourceType =typeof(Global))]
         public string Name { get; set; }
         [Display(Name = nameof(Global.Description), ResourceType = typeof(Global))]
-        [StringLength(ApplicationConstant.MaxStringDescription)]
+        [StringLength(ApplicationConstant.MaxStringDescription, ErrorMessageResourceName = "StringLengthValidation", ErrorMessageResourceType = typeof(Global))]
         public string? Description { get; set; }
         public bool IsActive { get; set; } = true;
 

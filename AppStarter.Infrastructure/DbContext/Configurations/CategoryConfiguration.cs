@@ -16,7 +16,6 @@ namespace AppStarter.Infrastructure.DbContext.Configurations
             builder.Property(x => x.Description)
                 .HasMaxLength(ApplicationConstant.MaxStringDescription);
             builder.Property(x => x.DisplayOrder)
-                .HasMaxLength(ApplicationConstant.MaxStringDisplayOrder)
                 .IsRequired();
 
             builder.HasQueryFilter(x => !x.IsDeleted);
