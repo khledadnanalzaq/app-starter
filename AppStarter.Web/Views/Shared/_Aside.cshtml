@@ -123,6 +123,17 @@
                         </a>
                     </div>
                 }
+                @if (userPermissions.Contains(PermissionNames.Categories.View))
+                {
+                    <div class="menu-item">
+                        <a class="menu-link @Html.IsActive("Category")" href="~/Admin/Category/Index">
+                            <span class="menu-icon">
+                                @Html.DuotuneIcon("general/gen028", "svg-icon-2")
+                            </span>
+                            <span class="menu-title fs-5 fw-bolder">@Global.Categories</span>
+                        </a>
+                    </div>
+                }
 
                 @if (userPermissions.Contains(PermissionNames.SiteSettings.View))
                 {

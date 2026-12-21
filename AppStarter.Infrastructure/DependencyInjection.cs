@@ -1,6 +1,7 @@
 ﻿using AppStarter.Application.Services.ApplicationRoles;
 using AppStarter.Application.Services.ApplicationUsers;
 using AppStarter.Application.Services.Banners;
+using AppStarter.Application.Services.Categories;
 using AppStarter.Application.Services.Dashboards;
 using AppStarter.Application.Services.PermissionService;
 using AppStarter.Application.Services.SiteSettings;
@@ -8,15 +9,16 @@ using AppStarter.Application.Services.TimeZoneService;
 using AppStarter.Application.Services.UserPermissions;
 using AppStarter.Infrastructure.DbContext;
 using AppStarter.Infrastructure.Identity.AuthHelpers;
+using AppStarter.Infrastructure.Notifications;
 using AppStarter.Infrastructure.Services.ApplicationRoles;
 using AppStarter.Infrastructure.Services.ApplicationUsers;
 using AppStarter.Infrastructure.Services.Banners;
+using AppStarter.Infrastructure.Services.Categories;
 using AppStarter.Infrastructure.Services.Dashboards;
 using AppStarter.Infrastructure.Services.PermissionService;
 using AppStarter.Infrastructure.Services.SiteSettings;
 using AppStarter.Infrastructure.Services.TimeZoneService;
 using AppStarter.Infrastructure.Services.UserPermissions;
-using AppStarter.Infrastructure.Notifications;
 using AppStarter.Infrastructure.Storage;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
@@ -69,6 +71,7 @@ namespace AppStarter.Infrastructure
             services.AddScoped<IDashboardService, DashboardService>();
             services.AddScoped<IBannersService, BannersService>();
             services.AddScoped<ISiteSettingsService, SiteSettingsService>();
+            services.AddScoped<ICategoryService, CategoryService>();
 
             return services;
         }
