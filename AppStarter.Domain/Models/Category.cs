@@ -8,5 +8,6 @@ namespace AppStarter.Domain.Models
         public int DisplayOrder { get; set; }
         public bool IsActive { get; set; } = true;
         public List<Product> Products { get; set; } = new List<Product>();
+
     }
 }

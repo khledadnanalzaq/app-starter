@@ -153,11 +153,13 @@ namespace AppStarter.Infrastructure.Services.Categories
                 if (category == null)
                     return OperationResult.NotFound();
 
+
                 var hasProduct = await _context.Products.AnyAsync(x => x.CategoryId == id);
                 if (hasProduct)
                 {
                     return OperationResult.Failure(Global.CannotDeleteCategoryHasProduct);
                 }
+
 
                 category.IsDeleted = true;
                 category.IsActive = false;

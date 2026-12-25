@@ -65,8 +65,6 @@ namespace AppStarter.Infrastructure.Migrations
                     b.ToTable("Banners");
                 });
 
-<<<<<<< Updated upstream
-=======
             modelBuilder.Entity("AppStarter.Domain.Models.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -87,6 +85,7 @@ namespace AppStarter.Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<int>("DisplayOrder")
+                        .HasMaxLength(1000)
                         .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
@@ -154,7 +153,6 @@ namespace AppStarter.Infrastructure.Migrations
                     b.ToTable("Products");
                 });
 
->>>>>>> Stashed changes
             modelBuilder.Entity("AppStarter.Domain.Models.RefreshToken", b =>
                 {
                     b.Property<int>("Id")

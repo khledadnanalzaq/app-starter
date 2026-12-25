@@ -3,9 +3,7 @@ using AppStarter.Application.Dtos.Category;
 using AppStarter.Application.Dtos.Product;
 using AppStarter.Domain.Models;
 using AutoMapper;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace AppStarter.Application.AutoMapper
 {
@@ -20,8 +18,7 @@ namespace AppStarter.Application.AutoMapper
                 .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
 
             // Add maps for the other five documented screens here as they're built out.
-<<<<<<< Updated upstream
-=======
+
             CreateMap<Category, CategoryDto>().ReverseMap()
                .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
             CreateMap<CreateEditCategoryDto, Category>().ReverseMap()
@@ -33,7 +30,6 @@ namespace AppStarter.Application.AutoMapper
             CreateMap<CreateEditProductDto, Product>().ReverseMap()
                 .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
 
->>>>>>> Stashed changes
         }
     }
 }

@@ -10,5 +10,10 @@ namespace AppStarter.Domain.Constants
 
         public const int MaxStringPhoneNumber = 15;
         public const int MinStringPhoneNumber = 8;
+
+        public const int MaxStringDisplayOrder = 1000;
+        public const int MinStringDisplayOrder = 0;
+
+
     }
 }

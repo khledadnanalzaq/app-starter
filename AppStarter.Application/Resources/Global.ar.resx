@@ -144,9 +144,6 @@
   <data name="AddNewBanner" xml:space="preserve">
     <value>إضافة بانر جديد</value>
   </data>
-  <data name="AddNewRole" xml:space="preserve">
-    <value>إضافة دور جديد</value>
-  </data>
   <data name="AddNewUser" xml:space="preserve">
     <value>إضافة مستخدم جديد</value>
   </data>
@@ -570,8 +567,6 @@
   <data name="LearningGuide" xml:space="preserve">
     <value>دليل التعلّم</value>
   </data>
-<<<<<<< Updated upstream
-=======
   <data name="AddNewCategory" xml:space="preserve">
     <value>اضافة تصنيف جديد</value>
   </data>
@@ -624,7 +619,6 @@
     <value>تعديل منتج</value>
   </data>
   <data name="ProductNameIsAlreadyExistInThisCategory" xml:space="preserve">
-    <value>اسم المنتج موجود مسبقا في هذا الصنيف</value>
+    <value>اسم المنتج موجود مسبقا في هذا التصنيف</value>
   </data>
->>>>>>> Stashed changes
 </root>

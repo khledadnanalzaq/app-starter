@@ -144,9 +144,6 @@
   <data name="AddNewBanner" xml:space="preserve">
     <value>Add New Banner</value>
   </data>
-  <data name="AddNewRole" xml:space="preserve">
-    <value>Add New Role</value>
-  </data>
   <data name="AddNewUser" xml:space="preserve">
     <value>Add New User</value>
   </data>
@@ -570,8 +567,6 @@
   <data name="LearningGuide" xml:space="preserve">
     <value>Learning guide</value>
   </data>
-<<<<<<< Updated upstream
-=======
   <data name="AddNewCategory" xml:space="preserve">
     <value>Add New Category</value>
   </data>
@@ -626,5 +621,4 @@
   <data name="ProductNameIsAlreadyExistInThisCategory" xml:space="preserve">
     <value>Product Name Is Already Exist In This Category</value>
   </data>
->>>>>>> Stashed changes
 </root>

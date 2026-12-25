@@ -50,7 +50,6 @@ namespace AppStarter.Domain.Constants
                 View, Create, Edit, Delete
             ];
         }
-
         public static class Categories
         {
             public const string View = "Categories.View";
@@ -62,6 +61,7 @@ namespace AppStarter.Domain.Constants
                 View, Create, Edit, Delete
             ];
         }
+
         public static class Products
         {
             public const string View = "Products.View";
