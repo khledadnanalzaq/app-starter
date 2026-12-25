@@ -44,6 +44,7 @@ namespace AppStarter.Application.Services
 
         public static OperationResult Conflict(string? message = null)
             => new(OperationStatus.Conflict, message ?? Global.Failed);
+       
     }
 
     public class OperationResult<T>
@@ -77,5 +78,6 @@ namespace AppStarter.Application.Services
 
         public static OperationResult<T> Conflict(string? message = null)
             => new(OperationStatus.Conflict, message ?? Global.Failed);
+
     }
 }

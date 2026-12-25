@@ -1,0 +1,122 @@
+@model AppStarter.Application.Dtos.Product.CreateEditProductDto
+
+@{
+    var isNew = Model == null || Model.Id == 0;
+}
+
+<div class="modal-header">
+    <div class="modal-title fw-bolder fs-3">
+        <span class="card-icon text-dark me-2">
+            <span class="svg-icon svg-icon-1">
+                <span class="svg-icon svg-icon-2">
+                    @Html.DuotuneIcon("ecommerce/ecm005", "svg-icon-2")
+                </span>
+            </span>
+        </span>
+        @if (isNew)
+        {
+            <span>@Global.AddNewProduct</span>
+        }
+        else
+        {
+            <span>@Global.EditProduct</span>
+        }
+    </div>
+    <!--begin::Close-->
+    <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+        <span class="svg-icon svg-icon-2x">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="currentColor"></rect>
+                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="currentColor"></rect>
+            </svg>
+        </span>
+    </div>
+    <!--end::Close-->
+</div>
+<form id="form" method="post">
+<div class="modal-body block_ui">
+        <!--begin::Validation Alert-->
+        @await Html.PartialAsync("_ValidationAlert")
+        <!--end::Validation Alert-->
+        @if (!isNew)
+        {
+            <input type="hidden" asp-for="Id" name="Id" />
+        }
+  
+            <div class="col-md-12">
+                <div class="row form-group mb-5">
+                    <div class="col-md-4 text-center">
+                        <label class="control-label fw-bolder mt-2 fs-4 required">@Global.Name</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input name="Name" asp-for="Name" type="text" placeholder="@Global.Name" class="form-control form-control-solid" />
+                    </div>
+                </div>
+
+                <div class="row form-group mb-5">
+                    <div class="col-md-4 text-center">
+                        <label class="control-label fw-bolder mt-2 fs-4">@Global.Description</label>
+                    </div>
+                    <div class="col-md-8">
+                        <textarea name="Description" asp-for="Description" placeholder="@Global.Description" class="form-control form-control-solid" rows="2"></textarea>
+                    </div>
+                </div>
+
+            <div class="row form-group mb-5">
+                <div class="col-md-4 text-center">
+                    <label class="control-label fw-bolder mt-2 fs-4 required">@Global.Price</label>
+                </div>
+                <div class="col-md-8">
+                    <input asp-for="Price" type="number" min="0" step="0,01" 
+                           placeholder="@Global.Price" class="form-control form-control-solid" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row form-group mb-5">
+                <div class="col-md-4 text-center">
+                    <label class="control-label fw-bolder mt-2 fs-4 required">@Global.StockQuantity</label>
+                </div>
+                <div class="col-md-8">
+                    <input asp-for="StockQuantity" type="number" min="0" step="1" 
+                           placeholder="@Global.StockQuantity" class="form-control form-control-solid" />
+                    <span asp-validation-for="StockQuantity" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row form-group mb-5">
+                <div class="col-md-4 text-center">
+                    <label class="control-label fw-bolder mt-2 fs-4 required">@Global.CategoryName</label>
+                </div>
+                <div class="col-md-8">
+                    <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select form-select-solid">
+                           <option value="">Select Category</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+            </div>
+
+                <div class="row form-group mb-5">
+                    <div class="col-md-4 text-center">
+                        <label class="control-label fw-bolder  mt-2 fs-4">@Global.Status</label>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="form-check form-check-custom form-check-solid form-check-sm">
+                            <input name="IsActive" asp-for="IsActive" class="form-check-input" type="checkbox" id="IsActive" />
+                            <label class="form-check-label fs-4" for="IsActive">
+                                @Global.Active
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-light fw-bolder fs-4" data-bs-dismiss="modal">@Global.Close</button>
+            <button type="submit" class="btn btn-primary btnSubmit fw-bolder fs-4">@Global.Save</button>
+        </div>
+</div>
+</form>

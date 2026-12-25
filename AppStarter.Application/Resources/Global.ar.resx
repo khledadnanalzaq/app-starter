@@ -570,4 +570,61 @@
   <data name="LearningGuide" xml:space="preserve">
     <value>دليل التعلّم</value>
   </data>
+<<<<<<< Updated upstream
+=======
+  <data name="AddNewCategory" xml:space="preserve">
+    <value>اضافة تصنيف جديد</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>التصنيفات</value>
+  </data>
+  <data name="AddNewRole" xml:space="preserve">
+    <value>إضافة دور جديد</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>تعديل تصنيف</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>تصنيف</value>
+  </data>
+  <data name="CategoryNameAlreadyExist" xml:space="preserve">
+    <value>اسم التصنيف هذا موجود مسبقا</value>
+  </data>
+  <data name="DisplayOrderError" xml:space="preserve">
+    <value>قيمة العرض يجب ان تكون بين 0 , 1000</value>
+  </data>
+  <data name="DisplayOrder" xml:space="preserve">
+    <value>ترتيب العرض</value>
+  </data>
+  <data name="CannotDeleteCategoryHasProduct" xml:space="preserve">
+    <value>لا يمكنك حذف تصنيف يحتوي على منتج</value>
+  </data>
+  <data name="CategoryNotFoundOrInactive" xml:space="preserve">
+    <value>هذا التصنيف غير موجود او غير فعال</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="StockQuantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="CategoryName" xml:space="preserve">
+    <value>اسم التصنيف</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>منتج</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>منتجات</value>
+  </data>
+  <data name="AddNewProduct" xml:space="preserve">
+    <value>اضافة منتج جديد</value>
+  </data>
+  <data name="EditProduct" xml:space="preserve">
+    <value>تعديل منتج</value>
+  </data>
+  <data name="ProductNameIsAlreadyExistInThisCategory" xml:space="preserve">
+    <value>اسم المنتج موجود مسبقا في هذا الصنيف</value>
+  </data>
+>>>>>>> Stashed changes
 </root>

@@ -570,4 +570,61 @@
   <data name="LearningGuide" xml:space="preserve">
     <value>Learning guide</value>
   </data>
+<<<<<<< Updated upstream
+=======
+  <data name="AddNewCategory" xml:space="preserve">
+    <value>Add New Category</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="AddNewRole" xml:space="preserve">
+    <value>Add New Role</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>Edit Category</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="CategoryNameAlreadyExist" xml:space="preserve">
+    <value>Category Name Already Exist</value>
+  </data>
+  <data name="DisplayOrderError" xml:space="preserve">
+    <value>Display Order must be between 0 and 1000</value>
+  </data>
+  <data name="DisplayOrder" xml:space="preserve">
+    <value>Display Order</value>
+  </data>
+  <data name="CannotDeleteCategoryHasProduct" xml:space="preserve">
+    <value>Cannot Delete Category Has a Product</value>
+  </data>
+  <data name="CategoryNotFoundOrInactive" xml:space="preserve">
+    <value>Category Not Found Or In active</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="StockQuantity" xml:space="preserve">
+    <value>Stock Quantity</value>
+  </data>
+  <data name="CategoryName" xml:space="preserve">
+    <value>Category Name</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="AddNewProduct" xml:space="preserve">
+    <value>Add New Product</value>
+  </data>
+  <data name="EditProduct" xml:space="preserve">
+    <value>Edit Product</value>
+  </data>
+  <data name="ProductNameIsAlreadyExistInThisCategory" xml:space="preserve">
+    <value>Product Name Is Already Exist In This Category</value>
+  </data>
+>>>>>>> Stashed changes
 </root>
