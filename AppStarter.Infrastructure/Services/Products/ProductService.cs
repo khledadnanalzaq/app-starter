@@ -112,7 +112,7 @@ namespace AppStarter.Infrastructure.Services.Products
             {
                 var conflict = _context.Products.Any(x => x.Name == input.Name && x.Id !=input.Id && x.CategoryId == input.CategoryId );
                 if (conflict)
-                    return OperationResult.Conflict(Global.CategoryNameAlreadyExist);
+                    return OperationResult.Conflict(Global.ProductNameIsAlreadyExistInThisCategory);
 
                 var categoryIsValid = await IsCategoryValidAsync(input.CategoryId);
                 if (!categoryIsValid)
