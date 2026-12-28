@@ -47,6 +47,7 @@ namespace AppStarter.Infrastructure.Services.Products
             var sortColumn = SortableColumns.FirstOrDefault(c => c.Equals(input.SortColumn, StringComparison.OrdinalIgnoreCase));
             if (input.SortColumn == "CategoryName")
                 sortColumn = "Category.Name";
+
             if (sortColumn != null)
             {
                 var sortDirection = string.Equals(input.SortColumnDirection, "desc", StringComparison.OrdinalIgnoreCase) ? "descending" : "ascending";
@@ -84,6 +85,7 @@ namespace AppStarter.Infrastructure.Services.Products
                 }
 
                 var categoryIsValid =await IsCategoryValidAsync(input.CategoryId);
+
                 if (!categoryIsValid)
                 {
                     return OperationResult.Failure(Global.CategoryNotFoundOrInactive);
