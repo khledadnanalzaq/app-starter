@@ -1,10 +1,9 @@
-﻿using AutoMapper;
-using AppStarter.Application.Dtos.Banners;
-using AppStarter.Domain.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using AppStarter.Application.Dtos.Banners;
 using AppStarter.Application.Dtos.Category;
+using AppStarter.Application.Dtos.Product;
+using AppStarter.Domain.Models;
+using AutoMapper;
+
 
 namespace AppStarter.Application.AutoMapper
 {
@@ -19,9 +18,16 @@ namespace AppStarter.Application.AutoMapper
                 .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
 
             // Add maps for the other five documented screens here as they're built out.
+
             CreateMap<Category, CategoryDto>().ReverseMap()
                .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
             CreateMap<CreateEditCategoryDto, Category>().ReverseMap()
+                .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
+
+            //Product auto mapper
+            CreateMap<Product, ProductDto>().ReverseMap()
+              .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
+            CreateMap<CreateEditProductDto, Product>().ReverseMap()
                 .ForAllMembers(opt => opt.Condition((src, dest, sourceMember) => sourceMember != null));
 
         }

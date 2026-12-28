@@ -151,6 +151,15 @@ namespace AppStarter.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add New Product.
+        /// </summary>
+        public static string AddNewProduct {
+            get {
+                return ResourceManager.GetString("AddNewProduct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add New Role.
         /// </summary>
         public static string AddNewRole {
@@ -232,6 +241,15 @@ namespace AppStarter.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cannot Delete Category Has a Product.
+        /// </summary>
+        public static string CannotDeleteCategoryHasProduct {
+            get {
+                return ResourceManager.GetString("CannotDeleteCategoryHasProduct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cannot delete the last user in the system.
         /// </summary>
         public static string CannotDeleteLastUser {
@@ -295,11 +313,29 @@ namespace AppStarter.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Category Name.
+        /// </summary>
+        public static string CategoryName {
+            get {
+                return ResourceManager.GetString("CategoryName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Category Name Already Exist.
         /// </summary>
         public static string CategoryNameAlreadyExist {
             get {
                 return ResourceManager.GetString("CategoryNameAlreadyExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Category Not Found Or In active.
+        /// </summary>
+        public static string CategoryNotFoundOrInactive {
+            get {
+                return ResourceManager.GetString("CategoryNotFoundOrInactive", resourceCulture);
             }
         }
         
@@ -507,6 +543,15 @@ namespace AppStarter.Application.Resources {
         public static string EditCategory {
             get {
                 return ResourceManager.GetString("EditCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Product.
+        /// </summary>
+        public static string EditProduct {
+            get {
+                return ResourceManager.GetString("EditProduct", resourceCulture);
             }
         }
         
@@ -961,6 +1006,42 @@ namespace AppStarter.Application.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Price.
+        /// </summary>
+        public static string Price {
+            get {
+                return ResourceManager.GetString("Price", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Product.
+        /// </summary>
+        public static string Product {
+            get {
+                return ResourceManager.GetString("Product", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Product Name Is Already Exist In This Category.
+        /// </summary>
+        public static string ProductNameIsAlreadyExistInThisCategory {
+            get {
+                return ResourceManager.GetString("ProductNameIsAlreadyExistInThisCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Products.
+        /// </summary>
+        public static string Products {
+            get {
+                return ResourceManager.GetString("Products", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Remove image.
         /// </summary>
         public static string RemoveImage {
@@ -1335,6 +1416,15 @@ namespace AppStarter.Application.Resources {
         public static string Status {
             get {
                 return ResourceManager.GetString("Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stock Quantity.
+        /// </summary>
+        public static string StockQuantity {
+            get {
+                return ResourceManager.GetString("StockQuantity", resourceCulture);
             }
         }
         

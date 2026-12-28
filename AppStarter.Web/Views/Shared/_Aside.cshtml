@@ -134,7 +134,17 @@
                         </a>
                     </div>
                 }
-
+                @if (userPermissions.Contains(PermissionNames.Products.View))
+                {
+                    <div class="menu-item">
+                        <a class="menu-link @Html.IsActive("Product")" href="~/Admin/Product/Index">
+                            <span class="menu-icon">
+                                @Html.DuotuneIcon("ecommerce/ecm005", "svg-icon-2")
+                            </span>
+                            <span class="menu-title fs-5 fw-bolder">@Global.Products</span>
+                        </a>
+                    </div>
+                }
                 @if (userPermissions.Contains(PermissionNames.SiteSettings.View))
                 {
                     <div class="menu-item">

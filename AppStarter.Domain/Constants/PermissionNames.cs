@@ -62,6 +62,19 @@ namespace AppStarter.Domain.Constants
             ];
         }
 
+        public static class Products
+        {
+            public const string View = "Products.View";
+            public const string Create = "Products.Create";
+            public const string Edit = "Products.Edit";
+            public const string Delete = "Products.Delete";
+            public static List<string> All =>
+            [
+                View, Create, Edit, Delete
+            ];
+        }
+
+
         public static class SiteSettings
         {
             public const string View = "SiteSettings.View";
